@@ -1,0 +1,337 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   FONT IMPORTS
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================
+   CSS CUSTOM PROPERTIES — DESIGN TOKENS
+   ============================================ */
+:root {
+  --bg-0: #030610;
+  --bg-1: #060816;
+  --bg-2: #0B1020;
+  --bg-3: #101828;
+
+  --violet: #7C5CFF;
+  --violet-mid: #8B5CF6;
+  --violet-light: #A78BFA;
+  --violet-pale: #C4B5FD;
+  --violet-glow: rgba(124, 92, 255, 0.3);
+
+  --jade: #22C55E;
+  --amber: #F97316;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #B6BDD1;
+  --text-muted: #8A90A2;
+  --text-ghost: #505A72;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(124, 92, 255, 0.3);
+  --border-hover: rgba(255, 255, 255, 0.14);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-0);
+  color: var(--text-primary);
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(124, 92, 255, 0.35);
+  color: #fff;
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 255, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 92, 255, 0.6);
+}
+
+/* ============================================
+   UTILITY LAYERS
+   ============================================ */
+@layer components {
+
+  /* Glass card */
+  .glass-card {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.045) 0%,
+      rgba(255, 255, 255, 0.015) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition:
+      border-color 0.3s ease,
+      transform 0.5s var(--ease-out),
+      box-shadow 0.5s var(--ease-out),
+      background 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(124, 92, 255, 0.3);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+  }
+
+  .glass-lift:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(124, 92, 255, 0.25);
+  }
+
+  /* Tag / Chip components */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    background: rgba(124, 92, 255, 0.1);
+    border: 1px solid rgba(124, 92, 255, 0.22);
+    color: #A78BFA;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .chip {
+    display: inline-flex;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #B6BDD1;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .chip:hover {
+    background: rgba(124, 92, 255, 0.1);
+    border-color: rgba(124, 92, 255, 0.3);
+    color: #A78BFA;
+    transform: translateY(-1px);
+  }
+
+  /* Eyebrow label */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #A78BFA;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 1px;
+    background: #7C5CFF;
+    flex-shrink: 0;
+  }
+
+  /* Section wrapper */
+  .section-wrapper {
+    padding: 120px 0;
+  }
+
+  .container-lg {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 64px;
+  }
+
+  .container-md {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 64px;
+  }
+
+  /* Hero visual cards */
+  .hv-card {
+    background: rgba(8, 12, 24, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    position: absolute;
+  }
+
+  /* Status badges */
+  .badge-green {
+    background: rgba(34, 197, 94, 0.13);
+    color: #22C55E;
+    border: 1px solid rgba(34, 197, 94, 0.22);
+  }
+
+  .badge-purple {
+    background: rgba(124, 92, 255, 0.14);
+    color: #A78BFA;
+    border: 1px solid rgba(124, 92, 255, 0.3);
+  }
+
+  .badge-orange {
+    background: rgba(249, 115, 22, 0.12);
+    color: #F97316;
+    border: 1px solid rgba(249, 115, 22, 0.22);
+  }
+
+  /* Progress bar */
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7C5CFF, #A78BFA);
+  }
+
+  /* Form inputs */
+  .form-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #E2E8F0;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+    resize: none;
+  }
+
+  .form-input:focus {
+    border-color: rgba(124, 92, 255, 0.5);
+    box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.1);
+  }
+
+  .form-input::placeholder {
+    color: #505A72;
+  }
+
+  /* Noise overlay */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    border-radius: inherit;
+  }
+
+  /* Timeline */
+  .tl-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #7C5CFF;
+    border: 3px solid var(--bg-1);
+    box-shadow: 0 0 16px rgba(124, 92, 255, 0.55);
+    flex-shrink: 0;
+  }
+
+  .tl-dot-muted {
+    background: #505A72;
+    box-shadow: none;
+  }
+}
+
+/* ============================================
+   RESPONSIVE CONTAINER ADJUSTMENTS
+   ============================================ */
+@media (max-width: 1100px) {
+  .container-lg,
+  .container-md {
+    padding: 0 40px;
+  }
+  .section-wrapper {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-lg,
+  .container-md {
+    padding: 0 20px;
+  }
+  .section-wrapper {
+    padding: 60px 0;
+  }
+}
+
+/* ============================================
+   CURSOR
+   ============================================ */
+@media (hover: hover) {
+  body {
+    cursor: none;
+  }
+}
+
+/* ============================================
+   REDUCE MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
