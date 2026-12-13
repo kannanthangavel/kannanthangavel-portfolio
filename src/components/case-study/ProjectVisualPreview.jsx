@@ -40,7 +40,7 @@ export function ProjectVisualPreview({ project, className = '', contain = false 
             International Medical Summit
           </p>
           <h3 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#FFFCE1]">
-            WORLDCon&rsquo;27
+            WORLDCon&apos;27
           </h3>
           <p className="mt-1 text-xs sm:text-sm text-[#BBBAA6]">
             International Summit on Advanced Coloproctology

@@ -28,7 +28,7 @@ function ScreenVisualOrSchematic({ src, alt, schematic }) {
 }
 
 export function CareerConnectAi() {
-  const project = PROJECTS_DATA[0]
+  const project = PROJECTS_DATA.find((p) => p.slug === 'careerconnect-ai')
   const cs = CAREERCONNECT_CASE_STUDY
 
   usePageMeta(
@@ -111,7 +111,7 @@ export function CareerConnectAi() {
             <div className="rounded-[20px] overflow-hidden border border-[#42433D]/70 bg-[#151817] aspect-[16/10]">
               <ScreenVisualOrSchematic
                 src={cs.challenge.imageSrc}
-                alt="CareerConnect AI challenge interface screen"
+                alt="CareerConnect Ai challenge interface screen"
                 schematic={
                   <div className="w-full h-full bg-[#111312] p-6 flex flex-col justify-between">
                     <div className="flex items-center justify-between text-xs text-[#FF8709] font-semibold">
@@ -170,7 +170,7 @@ export function CareerConnectAi() {
             <div className="rounded-[20px] overflow-hidden border border-[#42433D]/70 bg-[#151817] aspect-[16/10]">
               <ScreenVisualOrSchematic
                 src={cs.goal.imageSrc}
-                alt="CareerConnect AI goal flow"
+                alt="CareerConnect Ai goal flow"
                 schematic={
                   <div className="w-full h-full bg-[#111312] p-6 flex flex-col justify-between">
                     <span className="text-xs font-semibold text-[#0AE448]">

@@ -113,7 +113,7 @@ export function AboutBento({ variant = 'home', onDownloadResume }) {
 
           {isResume ? (
             <>
-              <p className="mt-1 text-xs font-medium text-[#42433D]">
+              <p className="mt-1.5 text-xs font-medium text-[#42433D]">
                 {PROFILE_DATA.rolePill}
               </p>
               <button
@@ -177,7 +177,7 @@ export function AboutBento({ variant = 'home', onDownloadResume }) {
         {/* My Design Approach */}
         <div className="bento-card-sm p-5">
           <p className="text-xs font-medium text-[#6B7280] mb-4">
-            My Design Approach
+            Design Approach
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
             {PROFILE_DATA.designApproach.map((item, idx) => {
@@ -205,7 +205,7 @@ export function AboutBento({ variant = 'home', onDownloadResume }) {
         {/* Tools Behind Every Pixel */}
         <div className="bento-card-sm p-5">
           <p className="text-xs font-medium text-[#6B7280] mb-3">
-            The Tools Behind Every Pixel
+            Design &amp; Collaboration Tools
           </p>
           <div className="flex flex-wrap items-center gap-2.5">
             {PROFILE_DATA.tools.map((tool) => (

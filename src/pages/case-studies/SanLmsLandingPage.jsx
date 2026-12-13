@@ -12,7 +12,7 @@ import { animateHeroEntrance } from '../../animations/textAnimations'
 import { registerScrollReveals } from '../../animations/scrollAnimations'
 
 export function SanLmsLandingPage() {
-  const project = PROJECTS_DATA[4]
+  const project = PROJECTS_DATA.find((p) => p.slug === 'san-lms-landing-page')
 
   usePageMeta(
     'SAN LMS Landing Page — Case Study | Kannan Thangavel',

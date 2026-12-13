@@ -16,8 +16,8 @@ export function WorldCon27() {
   const project = PROJECTS_DATA.find((p) => p.slug === 'worldcon27')
 
   usePageMeta(
-    'WORLDCon’27 Case Study — Design & Marketing Lead | Kannan Thangavel',
-    'Case study for WORLDCon’27 — International Summit on Advanced Coloproctology (March 18–21, 2027, NIMHANS Convention Centre, Bengaluru).',
+    "WORLDCon'27 Case Study — Design & Marketing Lead | Kannan Thangavel",
+    "Case study for WORLDCon'27 — International Summit on Advanced Coloproctology (March 18–21, 2027, NIMHANS Convention Centre, Bengaluru).",
     '/projects/worldcon27'
   )
 
@@ -33,71 +33,71 @@ export function WorldCon27() {
   }, [prefersReducedMotion])
 
   const metadata = [
-    { label: 'Event', value: 'WORLDCon’27' },
+    { label: 'Event', value: "WORLDCon'27" },
     { label: 'Dates', value: 'March 18–21, 2027' },
     { label: 'Venue', value: 'NIMHANS Convention Centre, Bengaluru' },
-    { label: 'Category', value: 'Event Branding, Web & Marketing' },
+    { label: 'Category', value: 'Event Design & Digital Marketing' },
     { label: 'Role', value: 'Design and Marketing Lead' },
   ]
 
   const responsibilities = [
     {
       icon: Sparkles,
-      title: 'Branding & Visual Direction',
-      body: 'Establishing a cohesive medical-conference identity balancing scientific credibility with clear multi-channel visual hierarchy.',
+      title: 'Creative Direction & Visual Identity',
+      body: 'Establishing a disciplined visual language suited to an international surgical summit—balancing clinical authority with clean hierarchy across web and print.',
     },
     {
       icon: Globe,
-      title: 'Website Design & Dev Collaboration',
-      body: 'Structuring conference pages, speaker & schedule framing, and collaborating with developers on responsive layout implementation.',
+      title: 'Website & Communication Experience',
+      body: 'Structuring key summit pages, schedule framing, and venue guidance while collaborating closely with developers during layout implementation.',
     },
     {
       icon: Ticket,
-      title: 'Registration Experience',
-      body: 'Designing clear delegate registration pathways so medical professionals understand tiers, dates, and steps with minimal friction.',
+      title: 'Delegate Registration Pathways',
+      body: 'Clarifying registration steps, dates, and category information so attending doctors and delegates can navigate sign-up decisions smoothly.',
     },
     {
       icon: Megaphone,
-      title: 'Digital & Print Campaigns',
-      body: 'Designing social media campaigns, promotional posters, flyers, and conference brochure communication aligned with summit milestones.',
+      title: 'Digital Marketing Approach',
+      body: 'Designing coordinated social media announcements, promotional posters, flyers, and brochure communication aligned with key conference milestones.',
     },
   ]
 
   const collateralSlots = [
     {
       title: 'Conference Website & Schedule UI',
-      caption: 'Asset placeholder — supply WORLDCon’27 website screenshots under src/assets/portfolio/worldcon27/website.png',
+      caption: "Prepared asset slot — add finalized WORLDCon'27 website captures under src/assets/portfolio/worldcon27/website.png",
       src: resolvePortfolioAsset('worldcon27/website.png'),
     },
     {
       title: 'Promotional Posters & Flyers',
-      caption: 'Asset placeholder — supply WORLDCon’27 poster/flyer artwork under src/assets/portfolio/worldcon27/posters.png',
+      caption: "Prepared asset slot — add finalized WORLDCon'27 poster and flyer exports under src/assets/portfolio/worldcon27/posters.png",
       src: resolvePortfolioAsset('worldcon27/posters.png'),
     },
     {
       title: 'Delegate Registration Flow',
-      caption: 'Asset placeholder — supply WORLDCon’27 registration screens under src/assets/portfolio/worldcon27/registration.png',
+      caption: "Prepared asset slot — add finalized WORLDCon'27 registration screens under src/assets/portfolio/worldcon27/registration.png",
       src: resolvePortfolioAsset('worldcon27/registration.png'),
     },
     {
-      title: 'Conference Brochure & Social Kit',
-      caption: 'Asset placeholder — supply WORLDCon’27 brochure/social assets under src/assets/portfolio/worldcon27/brochure.png',
+      title: 'Conference Brochure & Social Creatives',
+      caption: "Prepared asset slot — add finalized WORLDCon'27 brochure and social assets under src/assets/portfolio/worldcon27/brochure.png",
       src: resolvePortfolioAsset('worldcon27/brochure.png'),
     },
   ]
 
   const campaignStages = [
     {
-      phase: 'Phase 01 · Identity & Core Web Presence',
-      focus: 'Visual system, event positioning, primary website structure, and venue/date announcements.',
+      phase: 'Phase 01 · Identity & Core Announcements',
+      focus: 'Visual direction, save-the-date announcements, website architecture, and venue visibility in Bengaluru.',
     },
     {
-      phase: 'Phase 02 · Registration & Delegate Communication',
-      focus: 'Clear registration journey guidance, brochure communication, and scientific session highlights.',
+      phase: 'Phase 02 · Registration & Delegate Information',
+      focus: 'Clear registration pathways, program structure, brochure layout, and speaker spotlight templates.',
     },
     {
-      phase: 'Phase 03 · Multi-Channel Promotional Outreach',
-      focus: 'Coordinated social media assets, speaker spotlights, and promotional posters/flyers leading toward March 2027.',
+      phase: 'Phase 03 · Sustained Outreach Toward March 2027',
+      focus: 'Coordinated campaign visuals across social channels, flyers, and event communication touchpoints.',
     },
   ]
 
@@ -105,21 +105,21 @@ export function WorldCon27() {
     <div ref={pageRef}>
       <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#00BAE2" />
 
-      {/* Overview & Context */}
+      {/* Event Introduction & Conference Background */}
       <section className="section-divider py-16 md:py-24">
         <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-6" data-reveal>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2]">
-              Project Overview &amp; Background
+              Event Introduction &amp; Conference Background
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
-              Coordinating an international medical summit across brand, web, and delegate outreach.
+              Aligning an international medical summit across brand, web, and outreach.
             </h2>
             <p className="mt-4 text-sm text-[#BBBAA6] leading-relaxed">
-              WORLDCon’27 — the International Summit on Advanced Coloproctology — takes place
-              March 18–21, 2027 at NIMHANS Convention Centre, Bengaluru. An international medical
-              conference demands clarity and precision across every touchpoint: from initial brand
-              recognition and digital promotion to website navigation and delegate registration.
+              WORLDCon&apos;27 — the International Summit on Advanced Coloproctology — takes place
+              March 18–21, 2027 at NIMHANS Convention Centre, Bengaluru. Organizing an international
+              medical conference requires clarity across every public touchpoint: from first visual
+              impression and social outreach to website orientation and delegate registration.
             </p>
           </div>
 
@@ -128,35 +128,35 @@ export function WorldCon27() {
             data-reveal
           >
             <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
-              Project Objectives
+              Core Communication Goals
             </p>
             <ul className="space-y-3 text-sm text-[#BBBAA6]">
               <li className="flex items-start gap-2.5">
                 <Calendar className="w-4 h-4 text-[#00BAE2] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Communicate key dates (March 18–21, 2027) and venue details unmistakably.</span>
+                <span>Keep summit dates (March 18–21, 2027) scannable across every digital and print touchpoint.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#00BAE2] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Establish authoritative visual branding tailored for an international medical audience at NIMHANS Convention Centre, Bengaluru.</span>
+                <span>Present clear venue identity for NIMHANS Convention Centre, Bengaluru to domestic and international delegates.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Layers className="w-4 h-4 text-[#00BAE2] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Unify website experience, delegate registration clarity, posters, flyers, and social campaigns under one design system.</span>
+                <span>Maintain one consistent system across website pages, registration guidance, social posts, posters, and brochures.</span>
               </li>
             </ul>
           </div>
         </div>
       </section>
 
-      {/* Role & Responsibilities */}
+      {/* Role as Design & Marketing Lead */}
       <section className="section-divider py-16 md:py-24">
         <div className="portfolio-container">
           <div data-reveal className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
-              My Role &amp; Responsibilities
+              My Role as Design &amp; Marketing Lead
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
-              Design and Marketing Lead across digital and print touchpoints.
+              Connecting creative direction, website UX, and campaign communication.
             </h2>
           </div>
 
@@ -183,19 +183,19 @@ export function WorldCon27() {
         </div>
       </section>
 
-      {/* Collateral & Visual Asset Slots */}
+      {/* Design Deliverables Showcase */}
       <section className="section-divider py-16 md:py-24">
         <div className="portfolio-container">
           <div data-reveal className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#FF8709]">
-              Deliverables &amp; Visual Materials
+              Design Deliverables
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
               Website, Posters, Flyers &amp; Brochure Showcase
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-[#BBBAA6]">
-              Dedicated asset slots prepared for finalized WORLDCon’27 website screens, posters,
-              flyers, and brochure exports.
+              Dedicated frames prepared for finalized WORLDCon&apos;27 website captures, promotional
+              posters, flyers, and brochure communication.
             </p>
           </div>
 
@@ -226,15 +226,15 @@ export function WorldCon27() {
         </div>
       </section>
 
-      {/* Campaign Timeline & Challenges */}
+      {/* Digital Marketing Approach & Learnings */}
       <section className="section-divider py-16 md:py-24">
         <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-6" data-reveal>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2]">
-              Campaign Timeline
+              Digital Marketing Approach
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1] mb-6">
-              Structured rollout toward March 18–21, 2027.
+              Coordinated communication phases leading toward March 2027.
             </h2>
 
             <div className="space-y-4">
@@ -255,29 +255,27 @@ export function WorldCon27() {
           <div className="lg:col-span-6 space-y-6" data-reveal>
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[#FF8709]">
-                Challenges &amp; Design Decisions
+                Website &amp; Communication Decisions
               </p>
               <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
-                Balancing dense scientific information with effortless delegate navigation.
+                Keeping dense conference details calm and easy to navigate.
               </h2>
               <p className="mt-4 text-sm text-[#BBBAA6] leading-relaxed">
-                Medical summits carry large volumes of program dates, institutional affiliations,
-                and registration rules. Keeping typography structured, separating promotional
-                announcements from registration actions, and maintaining visual consistency across
-                social posters and web screens prevented information overload.
+                International medical summits bundle scientific tracks, faculty announcements, and
+                registration rules together. Separating announcement messaging from registration
+                instructions and applying consistent hierarchy across web and print prevented clutter.
               </p>
             </div>
 
             <div className="rounded-2xl border border-[#42433D]/80 bg-[#141716] p-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
-                Scope Distinction &amp; Project Learnings
+                Learnings &amp; Scope Clarity
               </p>
               <p className="mt-2 text-sm text-[#BBBAA6] leading-relaxed">
-                This case study distinguishes planned campaign phases, design deliverables, and
-                website/development collaboration for the upcoming March 2027 summit without
-                claiming post-event delegate counts or conversion metrics. Leading both design and
-                marketing reinforced how closely brand identity, web structure, and campaign assets
-                depend on each other.
+                This case study documents branding direction, communication design, and website
+                collaboration for WORLDCon&apos;27 without inventing post-event registration figures,
+                campaign reach metrics, or attendance numbers. Leading both design and marketing
+                showed how tightly conference usability and visual consistency reinforce each other.
               </p>
             </div>
           </div>

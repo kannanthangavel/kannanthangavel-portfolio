@@ -12,7 +12,7 @@ import { animateHeroEntrance } from '../../animations/textAnimations'
 import { registerScrollReveals } from '../../animations/scrollAnimations'
 
 export function VplsWebsiteDesign() {
-  const project = PROJECTS_DATA[2]
+  const project = PROJECTS_DATA.find((p) => p.slug === 'vpls-website-design')
 
   usePageMeta(
     'VPLS Website Design — Case Study | Kannan Thangavel',
@@ -117,8 +117,8 @@ export function VplsWebsiteDesign() {
               },
               {
                 icon: ShieldCheck,
-                title: 'Quality & Safety Trust',
-                body: 'Dedicated callout cards reinforce 15+ years of experience, quality assurance, and end-to-end delivery.',
+                title: 'Quality & Safety Focus',
+                body: 'Clear capability callout cards highlight engineering standards, operational readiness, and end-to-end project execution.',
               },
               {
                 icon: Compass,
@@ -199,9 +199,9 @@ export function VplsWebsiteDesign() {
             Industrial websites deserve the same visual clarity as modern SaaS products.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#BBBAA6] leading-relaxed">
-            Designing for Vetri Pipeline Systems showed how clean whitespace, structured service
-            categorization, and decisive orange actions make heavy engineering services feel
-            modern, transparent, and easy to engage with.
+            Designing for Vetri Pipeline Systems reinforced how structured whitespace, scannable
+            service categorization, and decisive orange actions make heavy engineering capabilities
+            transparent and straightforward to inquire about.
           </p>
         </div>
       </section>

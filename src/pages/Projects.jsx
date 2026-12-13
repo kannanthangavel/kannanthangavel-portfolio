@@ -10,8 +10,8 @@ import { registerScrollReveals } from '../animations/scrollAnimations'
 
 export function Projects() {
   usePageMeta(
-    'Projects — Kannan Thangavel | UI/UX & Product Design',
-    'Explore selected projects and dedicated case studies by Kannan Thangavel across job portals, corporate web redesigns, industrial sites, IoT mobile controls, and WORLDCon’27.',
+    'Projects — Kannan Thangavel | UI/UX & Product Designer',
+    "Explore nine individual UI/UX, product, web, and brand case studies by Kannan Thangavel, including CareerConnect Ai, SAN Technovation, and WORLDCon'27.",
     '/projects'
   )
 
@@ -36,15 +36,15 @@ export function Projects() {
             data-hero-title
             className="font-display text-3xl sm:text-5xl font-semibold text-[#FFFCE1] leading-[1.18] max-w-3xl mx-auto"
           >
-            Designing solutions through thoughtful exploration.
+            Work built to clarify complex choices.
           </h1>
 
           <p
             data-hero-sub
             className="mt-4 text-sm sm:text-base text-[#BBBAA6] leading-relaxed max-w-2xl mx-auto"
           >
-            Explore selected projects that reflect my approach to user experience, product
-            thinking, interface design, and visual communication.
+            Each case study breaks down a concrete usability or communication problem—showing how
+            research, information hierarchy, and visual restraint lead to clearer interfaces.
           </p>
 
           <div

@@ -11,7 +11,7 @@ import { animateHeroEntrance } from '../../animations/textAnimations'
 import { registerScrollReveals } from '../../animations/scrollAnimations'
 
 export function SunGroupHeroRedesign() {
-  const project = PROJECTS_DATA[6]
+  const project = PROJECTS_DATA.find((p) => p.slug === 'sun-group-hero-section-redesign')
   const [viewMode, setViewMode] = useState('after')
 
   usePageMeta(

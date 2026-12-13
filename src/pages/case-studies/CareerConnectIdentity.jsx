@@ -10,7 +10,7 @@ import { animateHeroEntrance } from '../../animations/textAnimations'
 import { registerScrollReveals } from '../../animations/scrollAnimations'
 
 export function CareerConnectIdentity() {
-  const project = PROJECTS_DATA[5]
+  const project = PROJECTS_DATA.find((p) => p.slug === 'careerconnect-ai-logo-identity')
   const [surface, setSurface] = useState('light')
 
   usePageMeta(
@@ -32,15 +32,15 @@ export function CareerConnectIdentity() {
 
   const metadata = [
     { label: 'Role', value: 'Brand & UI Designer' },
-    { label: 'Brand', value: 'CareerConnect AI' },
+    { label: 'Brand', value: 'CareerConnect Ai' },
     { label: 'Scope', value: 'Logo & Identity System' },
     { label: 'Deliverables', value: 'Mark, Type & Palette' },
     { label: 'Usage', value: 'Web App & Marketing' },
   ]
 
   const brandSwatches = [
-    { name: 'Primary Blue', hex: '#2C25C4', role: 'Connect & Action' },
-    { name: 'Secondary Purple', hex: '#8C18C3', role: 'AI Intelligence' },
+    { name: 'Primary Blue', hex: '#2C25C4', role: 'Connection & Primary Actions' },
+    { name: 'Secondary Violet', hex: '#8C18C3', role: 'Highlight & Brand Accent' },
     { name: 'Deep Navy', hex: '#0D0D1A', role: 'High-Contrast Display' },
     { name: 'Light Gray', hex: '#F5F6FA', role: 'Application Surface' },
   ]
@@ -57,12 +57,12 @@ export function CareerConnectIdentity() {
               Logo Concept
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
-              Human connection paired with quiet intelligence.
+              Human connection paired with structured clarity.
             </h2>
             <p className="mt-4 text-sm text-[#BBBAA6] leading-relaxed">
-              The CareerConnect AI mark needed to feel trustworthy for job seekers while signaling
-              modern technology without leaning on generic robot or brain clichés. Interlocking
-              geometric “C” forms express the bridge between candidate and opportunity.
+              The CareerConnect Ai identity needed to feel credible for experienced job seekers
+              and employers without relying on abstract clichés. Interlocking geometric “C” forms
+              represent two sides meeting cleanly on one platform.
             </p>
           </div>
 
@@ -103,7 +103,7 @@ export function CareerConnectIdentity() {
                   <span className="text-[#8B5CF6] -ml-2">C</span>
                 </div>
                 <p className="mt-2 font-display text-base font-semibold tracking-tight">
-                  CareerConnect AI
+                  CareerConnect Ai
                 </p>
               </div>
             </div>
@@ -170,8 +170,8 @@ export function CareerConnectIdentity() {
             An identity works hardest inside the product UI, not just on a slide deck.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#BBBAA6] leading-relaxed">
-            Testing the CareerConnect AI mark directly inside small navbar slots and onboarding
-            headers ensured the identity scaled cleanly from brand guidelines into actual software.
+            Testing the CareerConnect Ai mark directly inside narrow navbar slots and onboarding
+            headers ensured the identity scaled cleanly from brand boards into real product UI.
           </p>
         </div>
       </section>

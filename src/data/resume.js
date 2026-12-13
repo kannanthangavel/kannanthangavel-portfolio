@@ -1,42 +1,42 @@
 export const RESUME_DATA = {
   hero: {
     name: 'Kannan Thangavel',
-    title: 'UI/UX Designer / Product Designer',
+    title: 'UI/UX Designer & Product Designer',
     intro:
-      'UI/UX and Product Designer transforming complex requirements into clear, structured digital experiences—combining user-centered thinking, business and retail customer insight, and practical visual craft.',
+      'UI/UX and Product Designer creating clear web platforms, core-industry workflows, and visual systems rooted in how real people evaluate choices and act.',
   },
   summary:
-    'UI/UX Designer based in Tamil Nadu, India. Coming from a Business Administration degree (BBA, Periyar University, 2020) and hands-on retail and client-facing experience, I look beyond the interface to understand the people, goals, and decisions behind every screen. My work spans corporate web redesigns, core-industry job portal concepts, IoT mobile utilities, and international event branding.',
+    'UI/UX and Product Designer based in Tamil Nadu, India. Grounded by a Business Administration degree (BBA, Periyar University, 2020) and hands-on retail sales leadership, I bring practical empathy for customer hesitation into digital product design—translating complex workflows into clear interfaces across corporate websites, job portals, connected mobile tools, and international event branding.',
   experience: [
     {
       company: 'SAN Technovation Pvt Ltd.',
       role: 'UI/UX & Product Designer',
       period: '2025 – Present',
-      badge: 'Current',
+      badge: 'Current Role',
       responsibilities: [
-        'Designing user-friendly web interfaces, product workflows, and responsive layouts in close collaboration with engineering teams.',
+        'Designing user-friendly web interfaces, product workflows, and responsive layouts alongside engineering teams from concept through developer handoff.',
         'Led the SAN Technovation Website Redesign, organizing Digital Product Platforms, Enterprise Web & Mobile Systems, Automation, and Connected IoT services.',
-        'Designed the SAN LMS Landing Page to communicate course offerings and platform structure clearly.',
+        'Designed the SAN LMS Landing Page to explain platform features clearly to educators and institutional decision-makers.',
       ],
     },
     {
-      company: 'WORLDCon’27 — International Summit on Advanced Coloproctology',
+      company: "WORLDCon'27 — International Summit on Advanced Coloproctology",
       role: 'Design and Marketing Lead',
       period: '2026 – 2027 (Event: March 18–21, 2027 · Bengaluru)',
-      badge: 'Lead Role',
+      badge: 'Event Lead',
       responsibilities: [
-        'Leading branding, coordinated digital presence, website collaboration, and promotional campaign design for an international medical summit at NIMHANS Convention Centre, Bengaluru.',
-        'Shaping registration journey clarity, social media campaign visuals, posters, flyers, and conference brochure communication.',
+        'Leading visual branding, digital communication, website design collaboration, and promotional asset direction for the summit at NIMHANS Convention Centre, Bengaluru.',
+        'Coordinating registration flow clarity, social media campaign creatives, posters, flyers, and conference brochure design.',
       ],
     },
     {
-      company: 'Retail & Business Operations',
-      role: 'Client-Facing Operations',
+      company: 'Retail Sales & Floor Operations',
+      role: 'Retail Sales & Team Leadership',
       period: '2023',
       badge: 'Foundation',
       responsibilities: [
-        'Worked directly with customers in retail and operational roles, observing where hesitation and unclear information slowed decision-making.',
-        'Translated real-world customer behavior insights into user-first digital flows and UI/UX problem framing.',
+        'Advised customers directly on the retail floor and coordinated daily team execution—learning where unclear information slows decisions.',
+        'Turned hands-on customer listening and sales problem-solving into user-centered UI/UX flows and plain-language microcopy.',
       ],
     },
   ],
@@ -47,15 +47,7 @@ export const RESUME_DATA = {
       period: 'July – Aug 2025',
       to: '/projects/careerconnect-ai',
       summary:
-        'Job portal concept for experienced professionals across Mechanical, IT, Embedded, and Electrical domains—restructuring candidate onboarding and recruiter dashboards.',
-    },
-    {
-      title: 'WORLDCon’27',
-      role: 'Design and Marketing Lead',
-      period: '2026 – 2027',
-      to: '/projects/worldcon27',
-      summary:
-        'Event branding, website design collaboration, registration flow, and promotional campaign direction for NIMHANS Convention Centre, Bengaluru.',
+        'Job portal concept for experienced Mechanical, IT, Embedded, and Electrical professionals—simplifying candidate onboarding and employer applicant views.',
     },
     {
       title: 'SAN Technovation Website Redesign',
@@ -63,7 +55,15 @@ export const RESUME_DATA = {
       period: '2025',
       to: '/projects/san-technovation-website-redesign',
       summary:
-        'Corporate website redesign structuring enterprise technology services, navigation hierarchy, and responsive layouts.',
+        'Corporate website redesign organizing technical service lines, clear navigation hierarchy, and responsive layouts.',
+    },
+    {
+      title: "WORLDCon'27",
+      role: 'Design and Marketing Lead',
+      period: '2026 – 2027',
+      to: '/projects/worldcon27',
+      summary:
+        'Event branding, website direction, delegate registration UX, and multi-channel promotional materials for NIMHANS Convention Centre, Bengaluru.',
     },
     {
       title: 'VPLS Website Design (Vetri Pipeline Systems)',
@@ -71,7 +71,7 @@ export const RESUME_DATA = {
       period: '2025',
       to: '/projects/vpls-website-design',
       summary:
-        'Industrial corporate website (vpls.in) organizing fabrication, pipeline erection, and engineering inquiry workflows.',
+        'Industrial service website (vpls.in) structuring fabrication, pipeline erection, and quote inquiry pathways.',
     },
     {
       title: 'Mobile Motor Controller App',
@@ -79,7 +79,7 @@ export const RESUME_DATA = {
       period: '2025',
       to: '/projects/mobile-motor-controller-app',
       summary:
-        '4-screen IoT mobile controller interface focused on clear active/idle status cues and thumb-zone ergonomics.',
+        'Four-screen connected IoT app interface focused on immediate running/idle feedback and thumb-zone operation.',
     },
     {
       title: 'Amazon Out for Delivery UX Redesign',
@@ -87,7 +87,7 @@ export const RESUME_DATA = {
       period: '2025',
       to: '/projects/amazon-out-for-delivery-ux-redesign',
       summary:
-        'Mobile tracking exploration addressing the post-dispatch visibility gap with clear arrival windows and status cues.',
+        'Mobile tracking exploration narrowing the post-dispatch uncertainty gap with clearer arrival windows and status cues.',
     },
   ],
   skillCategories: [
@@ -123,7 +123,7 @@ export const RESUME_DATA = {
       ],
     },
     {
-      category: 'Technical Understanding',
+      category: 'Technical Knowledge',
       skills: [
         'HTML',
         'CSS',
@@ -146,7 +146,7 @@ export const RESUME_DATA = {
       degree: 'Bachelor of Business Administration (BBA)',
       institution: 'Periyar University',
       year: '2020',
-      note: 'Studied business operations, customer behavior, and decision-making frameworks.',
+      note: 'Studied business operations, buyer decision-making, and organizational fundamentals.',
     },
   ],
   certifications: [
@@ -167,8 +167,8 @@ export const RESUME_DATA = {
     },
   ],
   additionalInfo: [
-    { label: 'Location', value: 'Perundurai, Erode, Tamil Nadu – 638052, India' },
-    { label: 'Availability', value: 'Open to full-time UI/UX roles & selected freelance collaborations' },
-    { label: 'Design Approach', value: 'Empathize → Define → Ideate → Design → Test & Validate' },
+    { label: 'Location', value: 'Perundurai, Erode, Tamil Nadu 638052, India' },
+    { label: 'Availability', value: 'Open to full-time UI/UX roles and select product collaborations' },
+    { label: 'Design Process', value: 'Empathize → Define → Ideate → Design → Validate' },
   ],
 }

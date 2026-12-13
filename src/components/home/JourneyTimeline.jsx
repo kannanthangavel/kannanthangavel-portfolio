@@ -125,7 +125,7 @@ export function JourneyTimeline() {
       <div className="portfolio-container">
         <div className="text-center max-w-2xl mx-auto mb-10" data-reveal>
           <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448] mb-2">
-            Design Journey Timeline
+            {PROFILE_DATA.journeyIntro.eyebrow}
           </p>
           <h2
             id="home-journey-heading"

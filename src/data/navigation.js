@@ -4,9 +4,9 @@ export const SITE_META = {
   siteUrl: 'https://kannanthangavel.vercel.app',
   email: 'kannanthangavel.work@gmail.com',
   phone: '+91 95146 98072',
-  location: '224/4, Ashok Nagar, Perundurai, Erode, Tamil Nadu. - 638052',
-  announcementLead: 'Available for new opportunities',
-  announcementText: 'Open to full-time roles and selected freelance collaborations.',
+  location: 'Perundurai, Erode, Tamil Nadu 638052, India',
+  announcementLead: 'Open to UI/UX & Product Design roles',
+  announcementText: 'Available for full-time teams and select product collaborations.',
   socials: {
     behance: {
       label: 'Behance',

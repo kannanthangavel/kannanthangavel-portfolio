@@ -3,33 +3,33 @@ import { resolvePortfolioAsset } from '../utils/assetLoader'
 export const HOME_JOURNEY_TIMELINE = [
   {
     year: '2020',
-    title: 'The Business Years',
+    title: 'The Business Foundation',
     description:
-      'Completed BBA from Periyar University. Studied how businesses operate, how customers evaluate value, and how decisions get made. That foundation stayed central to how I think about products.',
+      'Completed a Bachelor of Business Administration (BBA) at Periyar University. Learned how businesses structure offers, how buyers weigh choices, and why clear communication drives decisions.',
   },
   {
     year: '2023',
-    title: 'Retail & Customer Observation',
+    title: 'Retail Sales & Team Leadership',
     description:
-      'Spent time in retail, business operations, and client-facing environments. Seeing firsthand why people hesitate, compare, or abandon tasks revealed how directly clarity shapes trust.',
+      'Worked on the floor in retail sales and team leadership roles. Watching real customers pause over unclear details and supporting teammates daily showed me how small friction points decide whether people stay or leave.',
   },
   {
     year: '2024',
-    title: 'The Transition to UI/UX',
+    title: 'Stepping Into UI/UX Design',
     description:
-      'Completed UI/UX Designer Certification at Fortune Innovatives, turning years of customer observation into structured research, wireframing, and interface craft.',
+      'Earned UI/UX Designer Certification at Fortune Innovatives. Translated years of customer observation into user research, information architecture, wireframing, and interface craft.',
   },
   {
     year: '2025',
-    title: 'Product & Web Design Practice',
+    title: 'Product & Web Design in Practice',
     description:
-      'Joined SAN Technovation Pvt Ltd as a UI/UX & Product Designer—collaborating with developers on web redesigns, LMS interfaces, IoT mobile controls, and product case studies.',
+      'Joined SAN Technovation Pvt Ltd as a UI/UX & Product Designer—partnering with engineers on corporate web redesigns, learning platforms, mobile IoT controls, and product concepts including CareerConnect Ai.',
   },
   {
     year: '2026',
-    title: 'Growing as a Systems Thinker',
+    title: 'Systems Thinking & Brand Leadership',
     description:
-      'Completed UX Design Fundamentals through IBM SkillsBuild and took on Design and Marketing Lead responsibilities for WORLDCon’27 while deepening design system and UX writing rigor.',
+      "Completed UX Design Fundamentals with IBM SkillsBuild and stepped into Design and Marketing Lead duties for WORLDCon'27 while strengthening design systems and UX writing practice.",
   },
 ]
 
@@ -58,34 +58,34 @@ export const ABOUT_STORY = {
   heroImageSrc: resolvePortfolioAsset('about-hero-backpose.png'),
   templeImageSrc: resolvePortfolioAsset('about-temple.png'),
   heroTitle: "You've seen the work.",
-  heroSubtitle: 'Now meet the person behind the decisions.',
-  sectionEyebrow: 'Real Story',
-  sectionSubtitle: 'From business and retail conversations to intentional digital product design.',
+  heroSubtitle: 'Here is how business, retail conversations, and curiosity shaped my approach to design.',
+  sectionEyebrow: 'Background',
+  sectionSubtitle: 'From customer conversations on the sales floor to structured digital interfaces.',
   greeting: "Hello, I'm",
   headlineName: 'Kannan Thangavel.',
   locationLabel: 'Perundurai, Erode · Tamil Nadu, India',
   paragraphs: [
-    "I'm a UI/UX Designer who enjoys understanding how people interact with products and how thoughtful design can make those experiences better.",
-    'My journey combines business education (BBA, Periyar University, 2020), retail and client-facing experience, and digital product design. That background shapes how I work: I look beyond the screen to understand the people, questions, and trade-offs behind every interaction.',
+    "I'm a UI/UX and Product Designer focused on making websites and digital workflows feel clearer, calmer, and easier to act on.",
+    'Before working in Figma, I completed my BBA at Periyar University in 2020 and spent time in retail sales and client-facing roles. That experience taught me to read people closely—noticing where explanations fall short and turning those moments into simpler product decisions.',
   ],
 }
 
 export const ABOUT_RETAIL_BRIDGE = {
-  eyebrow: 'Business & Retail Foundation',
-  headline: 'What retail and client conversations taught me about usability.',
-  body: 'Working directly with customers in retail and business operations taught me that people rarely read instructions—they scan for reassurance, ask practical questions, and leave when an option feels unclear. When I moved into UI/UX design, those same instincts translated naturally into cleaner information hierarchy, honest microcopy, and calmer user flows.',
+  eyebrow: 'Business & Retail Roots',
+  headline: 'What retail sales and leadership taught me about usability.',
+  body: 'On a busy retail floor, you quickly learn that customers rarely ask a second time if an answer feels vague. Supporting buyers and guiding teammates required listening first, organizing options honestly, and removing doubt step by step—habits I carry directly into user flows and interface design.',
   pillars: [
     {
-      title: 'Listening Before Solving',
-      note: 'In retail, you watch where customers pause before they even ask for help—the same signal user flows reveal.',
+      title: 'Listening Before Suggesting',
+      note: 'Good sales and good UX start with the same skill: noticing where someone hesitates before proposing an answer.',
     },
     {
-      title: 'Reducing Decision Fatigue',
-      note: 'Presenting the right choice at the right moment builds trust faster than crowding every detail upfront.',
+      title: 'Guiding Without Pressure',
+      note: 'Ordering information clearly builds confidence faster than crowding every detail onto one screen.',
     },
     {
-      title: 'Speaking Human Language',
-      note: 'Clear, direct wording removes doubt far better than technical labels.',
+      title: 'Writing in Plain English',
+      note: 'Direct labels and honest guidance remove friction far better than technical jargon.',
     },
   ],
 }
@@ -116,95 +116,95 @@ export const ABOUT_EXPERIENCE_CARDS = [
     company: 'SAN Technovation Pvt Ltd.',
     role: 'UI/UX & Product Designer',
     period: '2025 – Present',
-    badge: 'Current',
+    badge: 'Current Role',
     accentColor: '#00BAE2',
     summary:
-      'Designing practical web interfaces, product workflows, and responsive design layouts while collaborating closely with developers from early structure through handoff.',
-    tags: ['UI/UX Design', 'Web Redesign', 'Product Thinking', 'Design Systems', 'Developer Handoff'],
+      'Designing responsive web experiences, structured service architectures, learning platform pages, and IoT interface concepts in close coordination with engineering teams.',
+    tags: ['UI/UX Design', 'Corporate Web Redesign', 'Product Flows', 'Responsive Systems'],
   },
   {
-    company: 'WORLDCon’27 — International Summit on Advanced Coloproctology',
+    company: "WORLDCon'27 — International Summit on Advanced Coloproctology",
     role: 'Design and Marketing Lead',
     period: '2026 – 2027 (Event: March 18–21, 2027)',
-    badge: 'Lead Role',
+    badge: 'Event Lead',
     accentColor: '#0AE448',
     summary:
-      'Leading event visual direction, website collaboration, delegate registration UX, and coordinated digital and print campaign design for NIMHANS Convention Centre, Bengaluru.',
+      "Shaping event visual direction, website collaboration, delegate registration pathways, and multi-channel promotional materials for the summit at NIMHANS Convention Centre, Bengaluru.",
     tags: ['Event Branding', 'Website Direction', 'Registration UX', 'Digital Marketing'],
   },
   {
-    company: 'Business Operations & Retail Customer Experience',
-    role: 'Client-Facing Operations',
+    company: 'Retail Sales & Team Operations',
+    role: 'Retail Sales & Leadership',
     period: '2023',
     badge: 'Foundation',
     accentColor: '#FF8709',
     summary:
-      'Worked directly with customers and operational workflows, spotting where unclear digital tools slowed people down—motivating my formal shift into UI/UX design.',
-    tags: ['Customer Behavior', 'Workflow Analysis', 'Problem Discovery'],
+      'Handled direct customer consultations, sales workflows, and floor team coordination—building practical empathy for how real people evaluate information and make decisions.',
+    tags: ['Customer Understanding', 'Team Leadership', 'Communication Clarity'],
   },
 ]
 
 export const ABOUT_TIMELINE_MILESTONES = [
   {
     year: '2020',
-    eyebrow: 'Business Foundation',
+    eyebrow: 'Academic Grounding',
     title: 'BBA — Periyar University',
     description:
-      'Completed Bachelor of Business Administration, building a strong grounding in how organizations operate and how buyers evaluate choices.',
+      'Studied business operations, organizational principles, and consumer behavior.',
   },
   {
     year: '2023',
-    eyebrow: 'Retail & Client Context',
-    title: 'Customer-Facing & Operations Experience',
+    eyebrow: 'Customer Reality',
+    title: 'Retail Sales & Leadership Experience',
     description:
-      'Observed everyday customer hesitation and workflow friction up close—shaping a user-first perspective before touching design tools.',
+      'Learned firsthand what slows people down when comparing options and why trust starts with clear communication.',
   },
   {
     year: '2024',
-    eyebrow: 'Transition to Design',
+    eyebrow: 'Formal Training',
     title: 'UI/UX Designer Certification — Fortune Innovatives',
     description:
-      'Formalized research, wireframing, user flows, and visual design skills to step into digital product design.',
+      'Built core foundations in user flows, wireframing, visual hierarchy, and interface design in Figma.',
   },
   {
     year: '2025',
-    eyebrow: 'Product Delivery',
+    eyebrow: 'Applied Practice',
     title: 'UI/UX & Product Designer — SAN Technovation Pvt Ltd',
     description:
-      'Worked across corporate web redesigns, LMS landing experiences, industrial service websites, IoT mobile controls, and CareerConnect Ai.',
+      'Designed corporate websites, client industrial portals, LMS pages, IoT mobile controls, and the CareerConnect Ai portal concept.',
   },
   {
     year: '2026',
-    eyebrow: 'Systems & Leadership',
-    title: 'IBM SkillsBuild & WORLDCon’27 Design Lead',
+    eyebrow: 'Systems & Brand Scope',
+    title: "IBM SkillsBuild & WORLDCon'27 Lead",
     description:
-      'Earned IBM SkillsBuild UX Design Fundamentals and took on Design and Marketing Lead duties for WORLDCon’27 Bengaluru.',
+      "Completed UX Design Fundamentals via IBM SkillsBuild and began leading design and marketing direction for WORLDCon'27 in Bengaluru.",
   },
 ]
 
 export const DESIGN_PRINCIPLES = [
   {
     number: '01',
-    title: 'Clarity beats cleverness every single time.',
+    title: 'Clarity earns attention faster than ornament.',
     description:
-      'Interfaces should guide decisions immediately without forcing users to decode unfamiliar patterns.',
+      'People come to digital products to finish a job or answer a question—never to admire decoration.',
   },
   {
     number: '02',
-    title: 'Structure solves problems before visuals do.',
+    title: 'Structure solves the problem before visuals refine it.',
     description:
-      'A clear flow and information hierarchy carry more weight than surface polish alone.',
+      'If information architecture and task sequence are confusing, typography and color cannot hide it.',
   },
   {
     number: '03',
-    title: 'Every screen must earn the user’s attention.',
+    title: 'Respect the user at every step.',
     description:
-      'Removing friction and redundant steps often creates more value than adding new features.',
+      'Asking only for what is needed right now reduces drop-off and builds trust naturally.',
   },
   {
     number: '04',
-    title: 'Design with empathy, validate with reality.',
+    title: 'Design belongs in conversation with engineering.',
     description:
-      'Assumptions are starting points; user feedback and developer collaboration shape real products.',
+      'Clean component states, realistic spacing, and developer handoff keep the original UX intact in production.',
   },
 ]

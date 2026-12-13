@@ -53,8 +53,8 @@ export function Footer() {
         </div>
 
         <div className="pt-6 border-t border-[#42433D]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#BBBAA6]">
-          <p className="italic">
-            Crafted by {SITE_META.owner} · {SITE_META.year}
+          <p>
+            Designed by {SITE_META.owner} · {SITE_META.year}
           </p>
 
           <div className="flex flex-wrap items-center gap-6 sm:gap-8">

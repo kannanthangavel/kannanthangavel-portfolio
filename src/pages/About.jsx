@@ -20,7 +20,7 @@ import { registerScrollReveals } from '../animations/scrollAnimations'
 export function About() {
   usePageMeta(
     'About Me — Kannan Thangavel | UI/UX & Product Designer',
-    'Learn about Kannan Thangavel: business background, retail and customer understanding, transition to UI/UX product design, experience timeline, and design principles.',
+    'How business foundations, retail sales leadership, and human curiosity led Kannan Thangavel into UI/UX and product design.',
     '/about'
   )
 
@@ -298,7 +298,7 @@ export function About() {
             data-reveal
             className="mt-1 font-display text-2xl sm:text-4xl font-semibold text-[#FFFCE1] mb-8"
           >
-            Where the work happened.
+            Where the work takes shape.
           </h2>
 
           <div data-stagger-group className="space-y-5">
@@ -362,7 +362,7 @@ export function About() {
             data-reveal
             className="mt-1 font-display text-2xl sm:text-4xl font-semibold text-[#FFFCE1] mb-12"
           >
-            Where the work happened.
+            How business curiosity grew into design craft.
           </h2>
 
           <div className="relative pl-6 sm:pl-0 max-w-3xl" data-stagger-group>
@@ -514,6 +514,18 @@ export function About() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div
+            data-reveal
+            className="mt-12 rounded-2xl border border-[#42433D]/80 bg-[#141716] p-6 sm:p-8"
+          >
+            <p className="text-[11px] uppercase tracking-widest text-[#0AE448] font-medium">
+              Closing Perspective
+            </p>
+            <p className="mt-2 font-display text-lg sm:text-xl font-medium text-[#FFFCE1] leading-relaxed">
+              Good design does not call attention to itself—it helps real people feel understood and confident in what they do next.
+            </p>
           </div>
         </div>
       </section>

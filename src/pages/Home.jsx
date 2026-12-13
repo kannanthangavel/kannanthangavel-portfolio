@@ -131,7 +131,7 @@ export function Home({ onDownloadResume }) {
             className="mt-14 flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#BBBAA6]/70"
             aria-hidden="true"
           >
-            <span>Scroll</span>
+            <span>{PROFILE_DATA.hero.scrollLabel}</span>
             <span className="w-[1px] h-9 bg-gradient-to-b from-[#0AE448] to-transparent" />
           </div>
         </div>
@@ -146,7 +146,7 @@ export function Home({ onDownloadResume }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10" data-reveal>
             <div className="lg:col-span-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448] mb-2">
-                About &amp; Philosophy
+                {PROFILE_DATA.philosophy.eyebrow}
               </p>
               <h2
                 id="home-about-heading"
@@ -293,7 +293,7 @@ export function Home({ onDownloadResume }) {
             Learning &amp; Growth
           </h2>
           <p data-reveal className="mt-2 text-sm text-[#BBBAA6] mb-10">
-            I treat learning the same way I treat design — deliberately.
+            I treat continuous learning the same way I approach design: deliberately and in practice.
           </p>
 
           <div

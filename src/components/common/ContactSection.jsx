@@ -96,14 +96,14 @@ export function ContactSection() {
     if (!cleanName || !cleanContact || !cleanDesc) {
       setSubmitted(false)
       setNeedsMailFallback(false)
-      setStatusMessage('Please fill in your name, phone or email, and a short description.')
+      setStatusMessage('Please include your name, email or phone number, and a brief note before sending.')
       return
     }
 
     setSending(true)
     setSubmitted(false)
     setNeedsMailFallback(false)
-    setStatusMessage('Sending your message...')
+    setStatusMessage('Sending your note...')
 
     try {
       const response = await fetch(
@@ -128,7 +128,7 @@ export function ContactSection() {
       if (response.ok && (data.success === 'true' || data.success === true)) {
         setSubmitted(true)
         setStatusMessage(
-          `Message delivered to ${SITE_META.email}. Thank you, ${cleanName}!`
+          `Message sent directly to ${SITE_META.email}. Thank you for reaching out, ${cleanName}.`
         )
         setName('')
         setContactDetail('')
@@ -137,13 +137,13 @@ export function ContactSection() {
         setNeedsMailFallback(true)
         setStatusMessage(
           data.message ||
-            'Form activation or delivery needs confirmation — use "Send via Gmail" or your Mail App below to send directly.'
+            'Could not complete form delivery automatically. Use Send via Gmail or Open Mail App below to message directly.'
         )
       }
     } catch {
       setNeedsMailFallback(true)
       setStatusMessage(
-        'Could not reach mail relay right now — click "Send via Gmail" or "Open Mail App" below to send immediately.'
+        'Network delivery is unavailable right now. Please use Send via Gmail or Open Mail App below to reach me directly.'
       )
     } finally {
       setSending(false)
@@ -185,11 +185,25 @@ export function ContactSection() {
               {PROFILE_DATA.letsTalk.body}
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-3 max-w-lg" noValidate>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] sm:text-xs font-medium text-[#191919]">
+              <a
+                href={`mailto:${SITE_META.email}`}
+                className="underline decoration-[#191919]/35 underline-offset-2 hover:text-[#059669]"
+              >
+                {SITE_META.email}
+              </a>
+              <span className="text-[#42433D]">{SITE_META.phone}</span>
+              <span className="inline-flex items-center gap-1.5 text-[#065F46] font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0AE448]" aria-hidden="true" />
+                {SITE_META.announcementLead}
+              </span>
+            </div>
+
+            <form onSubmit={handleSubmit} className="mt-5 space-y-3 max-w-lg" noValidate>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="contact-name-input" className="block text-[11px] font-semibold text-[#191919] mb-1">
-                    Name
+                    Your Name
                   </label>
                   <input
                     id="contact-name-input"
@@ -207,7 +221,7 @@ export function ContactSection() {
 
                 <div>
                   <label htmlFor="contact-detail-input" className="block text-[11px] font-semibold text-[#191919] mb-1">
-                    Phone Number or Email
+                    Email or Phone Number
                   </label>
                   <input
                     id="contact-detail-input"
@@ -218,7 +232,7 @@ export function ContactSection() {
                       setContactDetail(e.target.value)
                       if (statusMessage) setStatusMessage('')
                     }}
-                    placeholder="+91 ... or you@company.com"
+                    placeholder="you@company.com or +91 ..."
                     className="w-full rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#191919] placeholder:text-[#6B7280] border border-[#0AE448]/35 focus:border-[#0AE448] focus:outline-none shadow-xs"
                   />
                 </div>
@@ -226,7 +240,7 @@ export function ContactSection() {
 
               <div>
                 <label htmlFor="contact-description-input" className="block text-[11px] font-semibold text-[#191919] mb-1">
-                  Description
+                  Project or Role Details
                 </label>
                 <textarea
                   id="contact-description-input"
@@ -237,7 +251,7 @@ export function ContactSection() {
                     setDescription(e.target.value)
                     if (statusMessage) setStatusMessage('')
                   }}
-                  placeholder="Tell me about your product challenge, role, or timeline..."
+                  placeholder="Share your role, project scope, or timeline..."
                   className="w-full rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#191919] placeholder:text-[#6B7280] border border-[#0AE448]/35 focus:border-[#0AE448] focus:outline-none shadow-xs resize-none"
                 />
               </div>

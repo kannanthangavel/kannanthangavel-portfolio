@@ -79,7 +79,7 @@ export function ProjectCard({ project, index }) {
       >
         <Link
           to={project.to}
-          aria-label={`View ${project.title} case study`}
+          aria-label={`Read ${project.title} case study`}
           className="project-card-group block rounded-[24px] focus-visible:outline-none"
         >
           <div

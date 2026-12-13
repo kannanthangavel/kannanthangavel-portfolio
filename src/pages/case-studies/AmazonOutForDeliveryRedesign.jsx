@@ -11,7 +11,7 @@ import { animateHeroEntrance } from '../../animations/textAnimations'
 import { registerScrollReveals } from '../../animations/scrollAnimations'
 
 export function AmazonOutForDeliveryRedesign() {
-  const project = PROJECTS_DATA[7]
+  const project = PROJECTS_DATA.find((p) => p.slug === 'amazon-out-for-delivery-ux-redesign')
   const [screenMode, setScreenMode] = useState('after')
 
   usePageMeta(

@@ -11,7 +11,7 @@ import { animateHeroEntrance } from '../../animations/textAnimations'
 import { registerScrollReveals } from '../../animations/scrollAnimations'
 
 export function MobileMotorControllerApp() {
-  const project = PROJECTS_DATA[3]
+  const project = PROJECTS_DATA.find((p) => p.slug === 'mobile-motor-controller-app')
   const [motorRunning, setMotorRunning] = useState(true)
 
   usePageMeta(
@@ -169,9 +169,9 @@ export function MobileMotorControllerApp() {
             Utility apps demand confidence over ornament.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#BBBAA6] leading-relaxed">
-            Designing hardware-connected interfaces reinforced the value of high-contrast visual
-            states, concise status labels, and predictable screen hierarchy. Every visual token
-            serves immediate operational comprehension.
+            Designing hardware-connected interfaces reinforced why high-contrast status cues, plain
+            operational labels, and predictable screen hierarchy matter more than decoration. Every
+            element serves immediate field comprehension.
           </p>
         </div>
       </section>

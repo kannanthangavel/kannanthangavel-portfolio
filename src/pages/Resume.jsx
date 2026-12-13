@@ -26,7 +26,7 @@ import { registerScrollReveals } from '../animations/scrollAnimations'
 export function Resume({ onDownloadResume }) {
   usePageMeta(
     'Resume — Kannan Thangavel | UI/UX & Product Designer',
-    'Complete editorial resume of Kannan Thangavel: work experience, selected projects including CareerConnect Ai and WORLDCon’27, skills, tools, education, certifications, and downloadable PDF.',
+    "Curriculum Vitae of Kannan Thangavel: UI/UX design at SAN Technovation, retail sales leadership roots, CareerConnect Ai, WORLDCon'27, skills, certifications, and PDF download.",
     '/resume'
   )
 

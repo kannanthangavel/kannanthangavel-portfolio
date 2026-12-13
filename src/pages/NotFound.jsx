@@ -16,10 +16,10 @@ export function NotFound() {
           404
         </p>
         <h1 className="mt-3 font-display text-3xl sm:text-4xl font-semibold text-[#FFFCE1]">
-          Page not found
+          This page could not be found
         </h1>
         <p className="mt-3 text-sm text-[#BBBAA6]">
-          The page you are looking for does not exist or has been moved.
+          The URL may have changed or the page may not exist. Head back to explore my work or view my resume.
         </p>
         <Link
           to="/"
