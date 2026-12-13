@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { PROFILE_DATA } from '../../data/profile'
-import { AmbientBackground } from '../motion/AmbientBackground'
-import { AnimatedDivider } from '../motion/AnimatedDivider'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap, ScrollTrigger } from '../../animations/gsapConfig'
 
@@ -25,8 +23,8 @@ export function DesignStatement() {
       const items = lineRefs.current.filter(Boolean)
       if (!items.length || !pinStageRef.current) return undefined
 
-      gsap.set(items[0], { opacity: 1, y: 0, scale: 1 })
-      gsap.set(items.slice(1), { opacity: 0, y: 36, scale: 0.97 })
+      gsap.set(items[0], { opacity: 1, y: 0 })
+      gsap.set(items.slice(1), { opacity: 0, y: 20 })
 
       if (progressBarRef.current) {
         gsap.set(progressBarRef.current, { scaleY: 1 / items.length })
@@ -36,8 +34,8 @@ export function DesignStatement() {
         scrollTrigger: {
           trigger: pinStageRef.current,
           start: 'top 76px',
-          end: `+=${items.length * 360}`,
-          scrub: 0.6,
+          end: `+=${items.length * 320}`,
+          scrub: 0.4,
           pin: true,
           anticipatePin: 1,
           onUpdate: (self) => {
@@ -54,15 +52,14 @@ export function DesignStatement() {
         },
       })
 
-      tl.to({}, { duration: 0.35 })
+      tl.to({}, { duration: 0.25 })
 
       items.slice(1).forEach((nextEl, idx) => {
         const currentEl = items[idx]
         tl.to(currentEl, {
           opacity: 0,
-          y: -24,
-          scale: 0.985,
-          duration: 0.32,
+          y: -16,
+          duration: 0.28,
           ease: 'power2.in',
         })
           .to(
@@ -70,13 +67,12 @@ export function DesignStatement() {
             {
               opacity: 1,
               y: 0,
-              scale: 1,
-              duration: 0.42,
+              duration: 0.36,
               ease: 'power3.out',
             },
             '>'
           )
-          .to({}, { duration: 0.48 })
+          .to({}, { duration: 0.38 })
       })
 
       return () => {
@@ -91,16 +87,16 @@ export function DesignStatement() {
         if (idx === 0) return
         gsap.fromTo(
           el,
-          { opacity: 0, y: 28 },
+          { opacity: 0, y: 20 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.7,
+            duration: 0.65,
             ease: 'power3.out',
             clearProps: 'transform',
             scrollTrigger: {
               trigger: el,
-              start: 'top 84%',
+              start: 'top 86%',
               once: true,
               onEnter: () => setActiveLine(idx),
             },
@@ -116,20 +112,13 @@ export function DesignStatement() {
     <section
       ref={sectionRef}
       aria-label="Personal Story"
-      className="relative overflow-hidden py-12 md:py-0"
+      className="section-divider bg-[#0E100F] py-12 md:py-0"
     >
-      <AmbientBackground
-        variant={inDesignPhase ? 'emerald' : 'amber'}
-        pattern="dots"
-        className="transition-opacity duration-500"
-      />
-
       <div
         ref={pinStageRef}
-        className="portfolio-container md:min-h-[calc(100vh-76px)] flex flex-col items-center justify-center relative z-10 py-16 md:py-12"
+        className="portfolio-container md:min-h-[calc(100vh-76px)] flex flex-col items-center justify-center relative py-16 md:py-12"
       >
-        {/* Business -> Design transition badge & 2020 marker */}
-        <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#42433D]/75 bg-[#121514]/85 px-4 py-1.5 text-[11px] font-mono backdrop-blur-xs">
+        <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#42433D]/70 bg-[#141716] px-4 py-1.5 text-[11px] font-mono">
           <span className="text-[#FF8709] font-semibold">2020 · Business</span>
           <span className="w-8 h-[1.5px] bg-[#42433D] relative overflow-hidden inline-block">
             <span
@@ -146,7 +135,6 @@ export function DesignStatement() {
           </span>
         </div>
 
-        {/* Centered 8-line editorial heading sequence */}
         <div
           className={`w-full max-w-4xl mx-auto text-center ${
             prefersReducedMotion
@@ -173,7 +161,6 @@ export function DesignStatement() {
           })}
         </div>
 
-        {/* Desktop Scroll Sequence Indicator */}
         {!prefersReducedMotion && (
           <div
             aria-hidden="true"
@@ -182,17 +169,15 @@ export function DesignStatement() {
             <span className="text-[11px] font-mono text-[#0AE448] tracking-wider">
               0{activeLine + 1} / 0{lines.length}
             </span>
-            <div className="w-[2px] h-36 rounded-full bg-[#42433D]/60 overflow-hidden">
+            <div className="w-[2px] h-36 rounded-full bg-[#42433D]/55 overflow-hidden">
               <div
                 ref={progressBarRef}
-                className="w-full h-full origin-top rounded-full bg-gradient-to-b from-[#FF8709] via-[#0AE448] to-[#00BAE2]"
+                className="w-full h-full origin-top rounded-full bg-gradient-to-b from-[#0AE448] to-[#00BAE2]"
               />
             </div>
           </div>
         )}
       </div>
-
-      <AnimatedDivider accent="emerald" label="Practice in Motion" />
     </section>
   )
 }

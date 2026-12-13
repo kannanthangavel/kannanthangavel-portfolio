@@ -1,17 +1,18 @@
-/* Cinematic CSS interaction & atmospheric texture helpers */
+/* Precision animation curves & subtle ambient textures */
 .pill-btn {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.25s ease,
               background-color 0.25s ease,
-              box-shadow 0.28s ease;
+              color 0.25s ease,
+              box-shadow 0.34s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pill-btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
 }
 
 .pill-btn:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.99);
 }
 
 .nav-underline {
@@ -25,10 +26,10 @@
   bottom: -2px;
   width: 100%;
   height: 1.5px;
-  background: linear-gradient(90deg, #0AE448 0%, #00BAE2 100%);
+  background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-underline:hover::after {
@@ -36,96 +37,94 @@
 }
 
 .glow-card {
-  position: relative;
-  transition: border-color 0.35s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.32s ease,
+              box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glow-card:hover {
-  border-color: rgba(10, 228, 72, 0.55);
-  box-shadow: 0 0 30px rgba(10, 228, 72, 0.13), 0 0 14px rgba(0, 186, 226, 0.09);
+  transform: translateY(-3px);
+  border-color: rgba(10, 228, 72, 0.42);
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55), 0 0 24px rgba(10, 228, 72, 0.08);
 }
 
 .cta-glow {
-  box-shadow: 0 0 22px rgba(10, 228, 72, 0.24);
-  transition: box-shadow 0.35s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 4px 20px rgba(10, 228, 72, 0.22);
+  transition: box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cta-glow:hover {
-  box-shadow: 0 0 36px rgba(10, 228, 72, 0.42), 0 0 16px rgba(0, 186, 226, 0.22);
+  box-shadow: 0 8px 30px rgba(10, 228, 72, 0.36);
 }
 
 .project-thumb-wrap img,
 .project-thumb-wrap .thumb-inner {
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-card-group:hover .project-thumb-wrap img,
 .project-card-group:hover .project-thumb-wrap .thumb-inner {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
-.bg-editorial-grid {
+.bg-subtle-architecture {
   background-image:
-    linear-gradient(to right, rgba(255, 252, 225, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 252, 225, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.bg-editorial-dots {
-  background-image: radial-gradient(rgba(255, 252, 225, 0.09) 1px, transparent 1px);
-  background-size: 26px 26px;
+    linear-gradient(to right, rgba(255, 252, 225, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 252, 225, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 .bg-film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
 }
 
-@keyframes ambientDrift {
+@keyframes slowAmbientShift {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(18px, -14px, 0) scale(1.06);
+    transform: translate3d(0, -10px, 0) scale(1.03);
   }
 }
 
 @keyframes scrollLinePulse {
   0% {
     transform: scaleY(0.35);
-    opacity: 0.4;
+    opacity: 0.35;
   }
   50% {
     transform: scaleY(1);
-    opacity: 1;
+    opacity: 0.95;
   }
   100% {
     transform: scaleY(0.35);
-    opacity: 0.4;
+    opacity: 0.35;
   }
 }
 
-@keyframes breathPulse {
+@keyframes breathGlow {
   0%, 100% {
-    transform: scale(1);
+    opacity: 1;
     box-shadow: 0 0 0 0 rgba(10, 228, 72, 0.55);
   }
   50% {
-    transform: scale(1.15);
-    box-shadow: 0 0 0 6px rgba(10, 228, 72, 0);
+    opacity: 0.72;
+    box-shadow: 0 0 0 5px rgba(10, 228, 72, 0);
   }
 }
 
-.ambient-orb-drift {
-  animation: ambientDrift 14s ease-in-out infinite;
+.ambient-slow-drift {
+  animation: slowAmbientShift 16s ease-in-out infinite;
 }
 
 .scroll-line-pulse {
   transform-origin: top center;
-  animation: scrollLinePulse 2.4s ease-in-out infinite;
+  animation: scrollLinePulse 2.6s ease-in-out infinite;
 }
 
 .availability-pulse {
-  animation: breathPulse 2.2s ease-in-out infinite;
+  animation: breathGlow 2.4s ease-in-out infinite;
 }
 
 .reveal-mask {
@@ -134,13 +133,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pill-btn,
+  .glow-card,
   .nav-underline::after,
   .project-thumb-wrap img,
   .project-thumb-wrap .thumb-inner {
     transition: none !important;
     transform: none !important;
   }
-  .ambient-orb-drift,
+  .ambient-slow-drift,
   .scroll-line-pulse,
   .availability-pulse {
     animation: none !important;

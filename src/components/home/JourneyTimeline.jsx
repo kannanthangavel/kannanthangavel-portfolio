@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { PROFILE_DATA } from '../../data/profile'
 import { HOME_JOURNEY_TIMELINE } from '../../data/experience'
-import { AmbientBackground } from '../motion/AmbientBackground'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap, ScrollTrigger } from '../../animations/gsapConfig'
 
@@ -120,11 +119,10 @@ export function JourneyTimeline() {
 
   return (
     <section
-      className="relative overflow-hidden py-20 md:py-28"
+      className="section-divider py-20 md:py-28 bg-[#0E100F]"
       aria-labelledby="home-journey-heading"
     >
-      <AmbientBackground variant="emerald" pattern="dots" />
-      <div className="portfolio-container relative z-10">
+      <div className="portfolio-container">
         <div className="text-center max-w-2xl mx-auto mb-10" data-reveal>
           <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448] mb-2">
             {PROFILE_DATA.journeyIntro.eyebrow}

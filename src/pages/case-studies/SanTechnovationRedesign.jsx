@@ -5,7 +5,6 @@ import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
 import { ProjectGallery } from '../../components/case-study/ProjectGallery'
 import { ContactSection } from '../../components/common/ContactSection'
-import { AmbientBackground, AnimatedDivider } from '../../components/motion'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap } from '../../animations/gsapConfig'
@@ -122,21 +121,16 @@ export function SanTechnovationRedesign() {
         project={project}
         metadata={metadata}
         eyebrowColor="#00BAE2"
-        ambientVariant="cyan"
-        pattern="grid"
       />
 
-      <AnimatedDivider accent="cyan" label="Business Context" />
-
       {/* Business Context & Design Objectives */}
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <AmbientBackground variant="cyan" pattern="dots" />
-        <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-6" data-reveal="left">
+      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
+        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-6" data-reveal>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2]">
               Business Context &amp; Design Challenge
             </p>
-            <h2 data-text-reveal className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
               Turning a broad engineering service list into a credible digital presence.
             </h2>
             <p className="mt-4 text-sm text-[#BBBAA6] leading-relaxed">
@@ -148,8 +142,8 @@ export function SanTechnovationRedesign() {
           </div>
 
           <div
-            className="lg:col-span-6 glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716]/95 p-6 space-y-4"
-            data-reveal="right"
+            className="lg:col-span-6 glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716] p-6 space-y-4"
+            data-reveal
           >
             <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
               Design Objectives
@@ -163,61 +157,44 @@ export function SanTechnovationRedesign() {
         </div>
       </section>
 
-      <AnimatedDivider accent="cyan" label="Architecture" />
-
       {/* Information Architecture */}
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <AmbientBackground variant="emerald" pattern="grid" />
-        <div className="portfolio-container relative z-10">
+      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
+        <div className="portfolio-container">
           <div data-reveal className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2]">
               Information Architecture
             </p>
-            <h2 data-text-reveal className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
               Organizing pages around how B2B buyers evaluate partners.
             </h2>
           </div>
 
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="hidden lg:block absolute left-6 right-6 top-6 h-[1px] bg-[#42433D]/55"
-            >
+          <div data-stagger-group className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {iaNodes.map((node, i) => (
               <div
-                data-draw-line="x"
-                className="h-full w-full origin-left bg-gradient-to-r from-[#00BAE2] via-[#0AE448] to-[#00BAE2]"
-              />
-            </div>
-
-            <div data-stagger-group className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
-              {iaNodes.map((node, i) => (
-                <div
-                  key={node.section}
-                  data-stagger-item
-                  className="glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716]/95 p-5"
-                >
-                  <div className="flex items-center justify-between text-xs text-[#00BAE2] font-bold mb-3">
-                    <span>0{i + 1}</span>
-                    <Layers className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-display text-base font-semibold text-[#FFFCE1]">
-                    {node.section}
-                  </h3>
-                  <p className="mt-2 text-xs text-[#BBBAA6] leading-relaxed">
-                    {node.purpose}
-                  </p>
+                key={node.section}
+                data-stagger-item
+                className="glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716] p-5"
+              >
+                <div className="flex items-center justify-between text-xs text-[#00BAE2] font-bold mb-3">
+                  <span>0{i + 1}</span>
+                  <Layers className="w-4 h-4" aria-hidden="true" />
                 </div>
-              ))}
-            </div>
+                <h3 className="font-display text-base font-semibold text-[#FFFCE1]">
+                  {node.section}
+                </h3>
+                <p className="mt-2 text-xs text-[#BBBAA6] leading-relaxed">
+                  {node.purpose}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Visual Direction — Swatches & Interactive Responsive Frame */}
-      <AnimatedDivider accent="cyan" label="Visual Direction" />
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <AmbientBackground variant="cyan" pattern="dots" />
-        <div className="portfolio-container relative z-10 space-y-12">
+      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
+        <div className="portfolio-container space-y-12">
           <div>
             <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>

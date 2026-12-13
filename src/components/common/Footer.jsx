@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import { NAV_LINKS, SITE_META } from '../../data/navigation'
 import { BrandLogo } from './BrandLogo'
+import { MagneticWrap } from './MagneticWrap'
+import { RadialGlow } from '../motion/BackgroundSystem'
 
 export function Footer() {
   const scrollToTop = () => {
@@ -13,14 +15,16 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-[#42433D]/50 bg-[#0E100F] py-10 md:py-12">
-      <div className="portfolio-container">
+    <footer className="relative overflow-hidden border-t border-[#42433D]/50 bg-[#0E100F] py-10 md:py-12">
+      <RadialGlow color="green" position="50% 100%" opacity={0.045} />
+
+      <div className="portfolio-container relative z-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8">
           <div className="space-y-2">
             <BrandLogo />
             <p className="text-[11px] text-[#0AE448] flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0AE448]" aria-hidden="true" />
-              <span>{SITE_META.announcementLead} · {SITE_META.announcementText}</span>
+              <span>{SITE_META.announcementLead}</span>
             </p>
           </div>
 
@@ -37,14 +41,6 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link
-                    to="/contact"
-                    className="nav-underline text-xs sm:text-sm text-[#FFFCE1]/90 hover:text-[#0AE448] transition-colors"
-                  >
-                    Contact
-                  </Link>
-                </li>
               </ul>
             </nav>
 
@@ -66,17 +62,20 @@ export function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center gap-6 sm:gap-8">
-            <a
-              href={`mailto:${SITE_META.email}`}
-              className="text-[#BBBAA6] hover:text-[#0AE448] transition-colors"
-            >
-              {SITE_META.email}
-            </a>
+            <MagneticWrap>
+              <a
+                href={`mailto:${SITE_META.email}`}
+                data-cursor="copy"
+                className="nav-underline text-[#BBBAA6] hover:text-[#0AE448] transition-colors"
+              >
+                {SITE_META.email}
+              </a>
+            </MagneticWrap>
             <a
               href={SITE_META.socials.behance.href}
               target="_blank"
               rel="noreferrer"
-              className="text-[#FFFCE1] hover:text-[#0AE448] transition-colors"
+              className="nav-underline text-[#FFFCE1] hover:text-[#0AE448] transition-colors"
             >
               {SITE_META.socials.behance.label}
             </a>
@@ -84,7 +83,7 @@ export function Footer() {
               href={SITE_META.socials.linkedin.href}
               target="_blank"
               rel="noreferrer"
-              className="text-[#FFFCE1] hover:text-[#0AE448] transition-colors"
+              className="nav-underline text-[#FFFCE1] hover:text-[#0AE448] transition-colors"
             >
               {SITE_META.socials.linkedin.label}
             </a>
@@ -92,7 +91,7 @@ export function Footer() {
               href={SITE_META.socials.github.href}
               target="_blank"
               rel="noreferrer"
-              className="text-[#FFFCE1] hover:text-[#00BAE2] transition-colors"
+              className="nav-underline text-[#FFFCE1] hover:text-[#00BAE2] transition-colors"
             >
               {SITE_META.socials.github.label}
             </a>

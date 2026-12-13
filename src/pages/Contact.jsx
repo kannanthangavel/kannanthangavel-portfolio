@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import { Check, Copy, ExternalLink, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { SITE_META } from '../data/navigation'
-import { AmbientBackground, AnimatedDivider } from '../components/motion'
+import { AmbientBackground, RadialGlow } from '../components/motion'
 import { MagneticWrap } from '../components/common/MagneticWrap'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -143,8 +143,9 @@ export function Contact() {
   return (
     <div ref={pageRef}>
       {/* Section 01 — Contact Hero */}
-      <section className="relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-20">
-        <AmbientBackground variant="emerald" pattern="grid" />
+      <section className="relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-20 bg-[#0E100F]">
+        <AmbientBackground variant="contact" showGrid />
+        <RadialGlow color="green" position="50% 20%" opacity={0.075} />
 
         <div className="portfolio-container relative z-10 text-center max-w-3xl">
           <div
@@ -173,7 +174,7 @@ export function Contact() {
             <MagneticWrap>
               <a
                 href={`mailto:${SITE_META.email}`}
-                data-cursor-label="Email"
+                data-cursor="copy"
                 className="pill-btn inline-flex items-center gap-2 rounded-full border border-[#42433D] bg-[#121514] px-5 py-2.5 text-xs sm:text-sm font-medium text-[#FFFCE1] hover:border-[#0AE448]"
               >
                 <Mail className="w-4 h-4 text-[#0AE448]" aria-hidden="true" />
@@ -184,7 +185,7 @@ export function Contact() {
             <button
               type="button"
               onClick={copyEmail}
-              data-cursor-label="Copy Email"
+              data-cursor="copy"
               className="pill-btn inline-flex items-center gap-2 rounded-full bg-[#0AE448] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0E100F] cursor-pointer"
             >
               {copiedEmail ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
@@ -194,12 +195,9 @@ export function Contact() {
         </div>
       </section>
 
-      <AnimatedDivider accent="emerald" label="Direct Details & Form" />
-
       {/* Section 02 & 03 — Details + Form */}
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <AmbientBackground variant="cyan" pattern="dots" />
-        <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
+        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-4" data-stagger-group>
             <div data-stagger-item className="glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716]/95 p-6 space-y-4">
@@ -254,7 +252,7 @@ export function Contact() {
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7" data-reveal="right">
+          <div className="lg:col-span-7" data-reveal>
             <div className="rounded-[24px] bg-[#F3FFEE] text-[#191919] p-6 sm:p-8 shadow-[0_0_40px_rgba(10,228,72,0.08)]">
               <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#191919]">
                 Send a message
@@ -390,11 +388,9 @@ export function Contact() {
       </section>
 
       {/* Section 04 — Closing Statement */}
-      <AnimatedDivider accent="emerald" />
-      <section className="relative overflow-hidden py-16 md:py-20 text-center">
-        <AmbientBackground variant="emerald" pattern="dots" />
-        <div className="portfolio-container relative z-10 max-w-2xl" data-reveal>
-          <p data-text-reveal className="font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+      <section className="section-divider py-16 md:py-20 text-center bg-[#0E100F]">
+        <div className="portfolio-container max-w-2xl" data-reveal>
+          <p className="font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
             Good conversations lead to clearer products.
           </p>
           <p className="mt-2 text-xs sm:text-sm text-[#BBBAA6]">

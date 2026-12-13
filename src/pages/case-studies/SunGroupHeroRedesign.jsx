@@ -4,7 +4,6 @@ import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
 import { ContactSection } from '../../components/common/ContactSection'
-import { AmbientBackground, AnimatedDivider } from '../../components/motion'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap } from '../../animations/gsapConfig'
@@ -42,14 +41,11 @@ export function SunGroupHeroRedesign() {
 
   return (
     <div ref={pageRef}>
-      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#FF8709" ambientVariant="amber" pattern="grid" />
-
-      <AnimatedDivider accent="amber" />
+      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#FF8709" />
 
       {/* Interactive Before vs After Hero Inspector */}
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <AmbientBackground variant="amber" pattern="dots" />
-        <div className="portfolio-container relative z-10">
+      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
+        <div className="portfolio-container">
           <div
             data-reveal
             className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"

@@ -90,9 +90,9 @@ export const PROFILE_DATA = {
     { name: 'Notion', short: 'N', bg: '#191919', fg: '#FFFFFF', iconSrc: resolvePortfolioAsset('icons/notion.svg') },
   ],
   letsTalk: {
-    heading: "Let's Talk",
-    lead: 'Building a product that needs clearer UX or sharper visual direction?',
-    body: "Whether you're hiring a UI/UX Designer for your product team or scoping a focused website or interface collaboration, I'd love to hear what you're working on.",
+    heading: 'Have a problem worth solving?',
+    lead: "Let's create something meaningful together.",
+    body: "Whether you're hiring a UI/UX Designer for your product team or scoping a clearer website or interface collaboration, reach out directly.",
     placeholder: 'you@company.com',
     buttonLabel: 'Send Message',
   },

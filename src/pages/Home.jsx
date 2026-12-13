@@ -9,7 +9,7 @@ import { AboutBento } from '../components/common/AboutBento'
 import { AssetFrame } from '../components/common/AssetFrame'
 import { ContactSection } from '../components/common/ContactSection'
 import { MagneticWrap } from '../components/common/MagneticWrap'
-import { AmbientBackground, AnimatedDivider } from '../components/motion'
+import { AmbientBackground, RadialGlow, SectionDivider } from '../components/motion'
 import { DesignStatement } from '../components/home/DesignStatement'
 import { JourneyTimeline } from '../components/home/JourneyTimeline'
 import { ProjectVisualPreview } from '../components/case-study/ProjectVisualPreview'
@@ -46,7 +46,6 @@ const PHILOSOPHY_PILLARS = [
       'Locate why people hesitate, pause, or leave before choosing interface patterns.',
     icon: Compass,
     accent: '#0AE448',
-    direction: 'left',
   },
   {
     number: '02',
@@ -56,7 +55,6 @@ const PHILOSOPHY_PILLARS = [
       'Order tasks and plain-language labels so the next decision feels obvious.',
     icon: Layers,
     accent: '#00BAE2',
-    direction: 'up',
   },
   {
     number: '03',
@@ -66,7 +64,6 @@ const PHILOSOPHY_PILLARS = [
       'Bridge user comfort with product clarity alongside engineering and stakeholders.',
     icon: Sparkles,
     accent: '#FF8709',
-    direction: 'right',
   },
 ]
 
@@ -78,8 +75,7 @@ export function Home({ onDownloadResume }) {
   )
 
   const pageRef = useRef(null)
-  const heroSpotlightRef = useRef(null)
-  const heroFloatRef = useRef(null)
+  const heroGlowRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
@@ -92,32 +88,18 @@ export function Home({ onDownloadResume }) {
     return () => ctx.revert()
   }, [prefersReducedMotion])
 
-  const handleHeroPointerMove = (e) => {
-    if (prefersReducedMotion) return
+  const handleHeroMove = (e) => {
+    if (prefersReducedMotion || !heroGlowRef.current) return
     if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) return
     const rect = e.currentTarget.getBoundingClientRect()
     const xPct = ((e.clientX - rect.left) / rect.width) * 100
     const yPct = ((e.clientY - rect.top) / rect.height) * 100
-    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 18
-    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 14
-
-    if (heroSpotlightRef.current) {
-      gsap.to(heroSpotlightRef.current, {
-        background: `radial-gradient(circle 420px at ${xPct}% ${yPct}%, rgba(10, 228, 72, 0.13), rgba(0, 186, 226, 0.06) 45%, transparent 75%)`,
-        duration: 0.45,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      })
-    }
-    if (heroFloatRef.current) {
-      gsap.to(heroFloatRef.current, {
-        x: dx,
-        y: dy,
-        duration: 0.65,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      })
-    }
+    gsap.to(heroGlowRef.current, {
+      background: `radial-gradient(ellipse 52% 48% at ${xPct}% ${yPct}%, rgba(10,228,72,0.095), rgba(0,186,226,0.04) 48%, transparent 78%)`,
+      duration: 0.45,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    })
   }
 
   const featuredProjects = PROJECTS_DATA.filter((p) => p.featured).slice(0, 6)
@@ -136,58 +118,26 @@ export function Home({ onDownloadResume }) {
 
   return (
     <div ref={pageRef}>
-      {/* Hero Section — Editorial Composition with Architectural Grid & Pointer Halo */}
+      {/* Hero Section — Editorial Composition with Subtle Architectural Grid & Pointer Halo */}
       <section
-        onMouseMove={handleHeroPointerMove}
-        className="relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-24"
+        onMouseMove={handleHeroMove}
+        className="relative overflow-hidden pt-20 pb-20 md:pt-28 md:pb-28 bg-[#0E100F]"
       >
-        <AmbientBackground variant="mesh" pattern="grid" />
-
-        {/* Pointer-responsive subtle radial halo */}
+        <AmbientBackground variant="hero" showGrid />
         <div
-          ref={heroSpotlightRef}
+          ref={heroGlowRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle 420px at 50% 25%, rgba(10, 228, 72, 0.11), rgba(0, 186, 226, 0.05) 45%, transparent 75%)',
+              'radial-gradient(ellipse 55% 48% at 50% 25%, rgba(10,228,72,0.08), rgba(0,186,226,0.035) 48%, transparent 78%)',
           }}
         />
-
-        {/* Subtle Abstract Wireframe Composition in Background */}
-        <div
-          ref={heroFloatRef}
-          aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute inset-x-0 top-12 mx-auto max-w-[1240px] h-[360px]"
-        >
-          <div className="absolute left-6 top-6 w-48 rounded-2xl border border-[#42433D]/35 bg-[#121514]/55 p-3.5 backdrop-blur-xs opacity-60">
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#0AE448] mb-2">
-              <span>USER FLOW</span>
-              <span>01</span>
-            </div>
-            <div className="space-y-1.5">
-              <div className="h-1.5 w-3/4 rounded bg-[#FFFCE1]/25" />
-              <div className="h-1.5 w-1/2 rounded bg-[#00BAE2]/40" />
-            </div>
-          </div>
-
-          <div className="absolute right-6 bottom-8 w-52 rounded-2xl border border-[#42433D]/35 bg-[#121514]/55 p-3.5 backdrop-blur-xs opacity-60">
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#00BAE2] mb-2">
-              <span>CLARITY AUDIT</span>
-              <span>99/100</span>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              <div className="h-5 rounded bg-[#0AE448]/20 border border-[#0AE448]/30" />
-              <div className="h-5 rounded bg-[#00BAE2]/20 border border-[#00BAE2]/30" />
-              <div className="h-5 rounded bg-[#FFFCE1]/10" />
-            </div>
-          </div>
-        </div>
 
         <div className="portfolio-container relative z-10 text-center">
           <div
             data-hero-action
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#42433D]/70 bg-[#121514]/85 px-4 py-1 text-[11px] font-medium text-[#BBBAA6]"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#42433D]/65 bg-[#121514] px-4 py-1 text-[11px] font-medium text-[#BBBAA6]"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#0AE448]" aria-hidden="true" />
             <span>UI/UX &amp; Product Designer · Tamil Nadu, India</span>
@@ -213,7 +163,6 @@ export function Home({ onDownloadResume }) {
                 href="#featured-projects"
                 onClick={scrollToFeatured}
                 data-hero-action
-                data-cursor-label="Explore"
                 className="pill-btn inline-flex items-center justify-center gap-2 rounded-full border border-[#42433D] bg-[#0E100F] px-7 py-3 text-sm font-medium text-[#FFFCE1] hover:border-[#0AE448] hover:text-[#0AE448]"
               >
                 <span>{PROFILE_DATA.hero.primaryCta}</span>
@@ -226,7 +175,6 @@ export function Home({ onDownloadResume }) {
                 type="button"
                 onClick={onDownloadResume}
                 data-hero-action
-                data-cursor-label="Download"
                 style={{
                   background: 'linear-gradient(90deg, #0AE448 0%, #6EE7B7 100%)',
                 }}
@@ -237,14 +185,13 @@ export function Home({ onDownloadResume }) {
             </MagneticWrap>
           </div>
 
-          {/* Scroll indicator that draws vertically into the Story Timeline */}
           <div
             data-hero-action
-            className="mt-14 flex flex-col items-center gap-2.5 text-[10px] font-mono uppercase tracking-[0.22em] text-[#BBBAA6]/75"
+            className="mt-14 flex flex-col items-center gap-2.5 text-[10px] font-mono uppercase tracking-[0.22em] text-[#BBBAA6]/70"
             aria-hidden="true"
           >
             <span>{PROFILE_DATA.hero.scrollLabel}</span>
-            <span className="w-[1.5px] h-12 bg-gradient-to-b from-[#0AE448] via-[#00BAE2]/60 to-transparent scroll-line-pulse" />
+            <span className="w-[1.5px] h-10 bg-gradient-to-b from-[#0AE448] to-transparent scroll-line-pulse" />
           </div>
         </div>
       </section>
@@ -255,19 +202,16 @@ export function Home({ onDownloadResume }) {
       {/* Selected Work Showcase */}
       <section
         id="featured-projects"
-        className="relative overflow-hidden py-16 md:py-24"
+        className="section-divider py-16 md:py-24 bg-[#0E100F]"
         aria-labelledby="featured-projects-heading"
       >
-        <AmbientBackground variant="cyan" pattern="grid" />
-
-        <div className="portfolio-container relative z-10">
+        <div className="portfolio-container">
           <div data-reveal className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2] mb-2">
               {PROFILE_DATA.featuredSection.eyebrow}
             </p>
             <h2
               id="featured-projects-heading"
-              data-text-reveal
               className="font-display text-3xl sm:text-4xl font-semibold text-[#FFFCE1]"
             >
               {PROFILE_DATA.featuredSection.headline}
@@ -286,10 +230,10 @@ export function Home({ onDownloadResume }) {
                 key={project.id}
                 to={project.to}
                 data-stagger-item
-                data-cursor-label="View Case Study"
+                data-cursor="project"
                 className="project-card-group group block rounded-[24px] focus-visible:outline-none"
               >
-                <div className="project-thumb-wrap glow-card rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514]/90 p-2.5 backdrop-blur-xs">
+                <div className="project-thumb-wrap glow-card rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514] p-2.5">
                   <div
                     data-image-reveal
                     className="rounded-[18px] overflow-hidden aspect-[1256/844] bg-[#0E100F] flex items-center justify-center relative"
@@ -324,7 +268,6 @@ export function Home({ onDownloadResume }) {
             <MagneticWrap>
               <Link
                 to="/projects"
-                data-cursor-label="All Projects"
                 className="pill-btn inline-flex items-center justify-center gap-2 rounded-full border border-[#42433D] bg-[#121514] px-7 py-3 text-xs sm:text-sm font-medium text-[#FFFCE1] hover:border-[#0AE448] hover:text-[#0AE448]"
               >
                 <span>Explore All 9 Case Studies</span>
@@ -335,12 +278,10 @@ export function Home({ onDownloadResume }) {
         </div>
       </section>
 
-      <AnimatedDivider accent="cyan" label="Design Philosophy" />
-
-      {/* Design Philosophy — Understand, Simplify, Improve + About Bento */}
-      <section className="relative overflow-hidden py-16 md:py-24" aria-labelledby="home-about-heading">
-        <AmbientBackground variant="emerald" pattern="dots" />
-
+      {/* Design Philosophy + About Bento */}
+      <SectionDivider />
+      <section className="relative overflow-hidden py-16 md:py-24 bg-[#0E100F]" aria-labelledby="home-about-heading">
+        <RadialGlow color="cyan" position="80% 15%" opacity={0.04} />
         <div className="portfolio-container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12" data-reveal>
             <div className="lg:col-span-6">
@@ -349,7 +290,6 @@ export function Home({ onDownloadResume }) {
               </p>
               <h2
                 id="home-about-heading"
-                data-text-reveal
                 className="font-display text-2xl sm:text-4xl font-semibold text-[#FFFCE1]"
               >
                 Good design is more than how it looks.
@@ -362,54 +302,41 @@ export function Home({ onDownloadResume }) {
             </div>
           </div>
 
-          {/* Three Principles with connecting scroll-drawn axis */}
-          <div className="relative mb-12">
-            <div
-              aria-hidden="true"
-              className="hidden md:block absolute left-8 right-8 top-6 h-[1px] bg-[#42433D]/55"
-            >
-              <div
-                data-draw-line="x"
-                className="h-full w-full origin-left bg-gradient-to-r from-[#0AE448] via-[#00BAE2] to-[#FF8709]"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 relative z-10">
-              {PHILOSOPHY_PILLARS.map((pillar) => {
-                const Icon = pillar.icon
-                return (
-                  <div
-                    key={pillar.title}
-                    data-reveal={pillar.direction}
-                    className="glow-card rounded-2xl border border-[#42433D]/70 bg-[#121514]/90 p-6 backdrop-blur-xs"
-                  >
-                    <div className="flex items-center justify-between mb-4">
-                      <span
-                        style={{ color: pillar.accent, backgroundColor: `${pillar.accent}1A` }}
-                        className="w-9 h-9 rounded-full flex items-center justify-center border border-white/10"
-                      >
-                        <Icon className="w-4 h-4" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-xs font-bold text-[#BBBAA6]/80">
-                        {pillar.number}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-xl font-semibold text-[#FFFCE1]">
-                      {pillar.title}
-                    </h3>
-                    <p
-                      style={{ color: pillar.accent }}
-                      className="text-[11px] font-medium mt-0.5"
+          <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+            {PHILOSOPHY_PILLARS.map((pillar) => {
+              const Icon = pillar.icon
+              return (
+                <div
+                  key={pillar.title}
+                  data-stagger-item
+                  className="glow-card rounded-2xl border border-[#42433D]/70 bg-[#121514] p-6"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <span
+                      style={{ color: pillar.accent, backgroundColor: `${pillar.accent}1A` }}
+                      className="w-9 h-9 rounded-full flex items-center justify-center border border-white/10"
                     >
-                      {pillar.subtitle}
-                    </p>
-                    <p className="mt-2.5 text-xs sm:text-sm text-[#BBBAA6] leading-relaxed">
-                      {pillar.description}
-                    </p>
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-xs font-bold text-[#BBBAA6]/80">
+                      {pillar.number}
+                    </span>
                   </div>
-                )
-              })}
-            </div>
+                  <h3 className="font-display text-xl font-semibold text-[#FFFCE1]">
+                    {pillar.title}
+                  </h3>
+                  <p
+                    style={{ color: pillar.accent }}
+                    className="text-[11px] font-medium mt-0.5"
+                  >
+                    {pillar.subtitle}
+                  </p>
+                  <p className="mt-2.5 text-xs sm:text-sm text-[#BBBAA6] leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </div>
+              )
+            })}
           </div>
 
           <div data-reveal>
@@ -418,28 +345,21 @@ export function Home({ onDownloadResume }) {
         </div>
       </section>
 
-      <AnimatedDivider accent="mixed" label="Career Journey" />
-
       {/* Design Journey Timeline */}
       <JourneyTimeline />
 
-      <AnimatedDivider accent="emerald" label="Expertise & Tools" />
-
       {/* Skills Section */}
       <section
-        className="relative overflow-hidden py-16 md:py-24"
+        className="section-divider py-16 md:py-24 bg-[#0E100F]"
         aria-labelledby="skills-section-heading"
       >
-        <AmbientBackground variant="amber" pattern="grid" />
-
-        <div className="portfolio-container relative z-10">
+        <div className="portfolio-container">
           <div data-reveal className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448] mb-2">
               {PROFILE_DATA.skillsSection.eyebrow}
             </p>
             <h2
               id="skills-section-heading"
-              data-text-reveal
               className="font-display text-2xl sm:text-4xl font-semibold text-[#FFFCE1]"
             >
               {PROFILE_DATA.skillsSection.headline}
@@ -455,7 +375,7 @@ export function Home({ onDownloadResume }) {
                 <div className="flex flex-wrap items-center gap-3">
                   {group.items.map((skill, index) => (
                     <div key={skill} className="inline-flex items-center gap-3">
-                      <span className="inline-flex items-center rounded-full bg-[#0AE448] px-4 py-1.5 text-xs sm:text-[13px] font-semibold text-[#0E100F] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(10,228,72,0.28)]">
+                      <span className="inline-flex items-center rounded-full bg-[#0AE448] px-4 py-1.5 text-xs sm:text-[13px] font-semibold text-[#0E100F] transition-transform duration-200 hover:-translate-y-0.5">
                         {skill}
                       </span>
                       {index < group.items.length - 1 && <FourPointStar />}
@@ -468,19 +388,15 @@ export function Home({ onDownloadResume }) {
         </div>
       </section>
 
-      <AnimatedDivider accent="cyan" label="Verified Learning" />
-
       {/* Learning & Growth */}
       <section
-        className="relative overflow-hidden py-16 md:py-24"
+        className="section-divider py-16 md:py-24 bg-[#0E100F]"
         aria-labelledby="learning-heading"
       >
-        <AmbientBackground variant="cyan" pattern="dots" />
-
-        <div className="portfolio-container relative z-10">
+        <div className="portfolio-container">
           <h2
             id="learning-heading"
-            data-text-reveal
+            data-reveal
             className="font-display text-3xl sm:text-4xl font-semibold text-[#FFFCE1]"
           >
             Learning &amp; Growth
@@ -549,8 +465,6 @@ export function Home({ onDownloadResume }) {
           </div>
         </div>
       </section>
-
-      <AnimatedDivider accent="mixed" label="Start a Conversation" />
 
       <ContactSection />
     </div>

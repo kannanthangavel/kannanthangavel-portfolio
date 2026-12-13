@@ -1,7 +1,17 @@
 export { ScrollProgress } from './ScrollProgress'
-export { AmbientBackground } from './AmbientBackground'
-export { AnimatedDivider } from './AnimatedDivider'
 export { PageTransition } from './PageTransition'
+export {
+  AmbientBackground,
+  AnimatedGradient,
+  RadialGlow,
+  AnimatedGrid,
+  GrainOverlay,
+  SpotlightEffect,
+  FloatingLight,
+  SectionDivider,
+  BackgroundTransition,
+} from './BackgroundSystem'
+export { AnimatedDivider } from './AnimatedDivider'
 export {
   SectionReveal,
   TextReveal,
@@ -11,5 +21,6 @@ export {
   MagneticButton,
   StackingPanels,
   TimelineReveal,
+  ContactFormAnimation,
   AnimatedCTA,
 } from './MotionPrimitives'

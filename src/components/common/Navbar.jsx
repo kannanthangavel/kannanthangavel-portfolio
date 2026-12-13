@@ -1,8 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { NAV_LINKS, SITE_META } from '../../data/navigation'
 import { BrandLogo } from './BrandLogo'
+import { MagneticWrap } from './MagneticWrap'
+import { gsap } from '../../animations/gsapConfig'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 const LETS_BUILD_MAILTO = `mailto:${SITE_META.email}?subject=${encodeURIComponent(
   "Let's Build — Project / Role Inquiry"
@@ -12,6 +15,9 @@ export function Navbar({ forceProjectsActive = false }) {
   const [openForPath, setOpenForPath] = useState(null)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
+  const navRef = useRef(null)
+  const mobileListRef = useRef(null)
+  const prefersReducedMotion = useReducedMotion()
   const mobileOpen = openForPath === location.pathname
 
   useEffect(() => {
@@ -19,7 +25,7 @@ export function Navbar({ forceProjectsActive = false }) {
       if (e.key === 'Escape') setOpenForPath(null)
     }
     const onScroll = () => {
-      setScrolled(window.scrollY > 24)
+      setScrolled(window.scrollY > 20)
     }
     onScroll()
     window.addEventListener('keydown', onKeyDown)
@@ -30,12 +36,38 @@ export function Navbar({ forceProjectsActive = false }) {
     }
   }, [])
 
+  useEffect(() => {
+    if (prefersReducedMotion || !navRef.current) return undefined
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        navRef.current,
+        { y: -10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform' }
+      )
+    }, navRef)
+    return () => ctx.revert()
+  }, [prefersReducedMotion])
+
+  useEffect(() => {
+    if (!mobileOpen || prefersReducedMotion || !mobileListRef.current) return undefined
+    const items = mobileListRef.current.querySelectorAll('li')
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        items,
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.35, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' }
+      )
+    }, mobileListRef)
+    return () => ctx.revert()
+  }, [mobileOpen, prefersReducedMotion])
+
   return (
     <header
+      ref={navRef}
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#0E100F]/88 backdrop-blur-lg border-b border-[#42433D]/55 shadow-[0_8px_32px_rgba(0,0,0,0.35)]'
-          : 'bg-[#0E100F]/45 backdrop-blur-xs border-b border-[#42433D]/25'
+          ? 'bg-[#0E100F]/88 backdrop-blur-lg border-b border-[#42433D]/55 shadow-[0_8px_30px_rgba(0,0,0,0.35)]'
+          : 'bg-transparent backdrop-blur-xs border-b border-[#42433D]/20'
       }`}
     >
       <nav
@@ -44,7 +76,7 @@ export function Navbar({ forceProjectsActive = false }) {
       >
         <BrandLogo />
 
-        <ul className="hidden md:flex items-center gap-8 lg:gap-10">
+        <ul className="hidden md:flex items-center gap-7 lg:gap-9">
           {NAV_LINKS.map((item) => {
             const isProjectsCaseStudy =
               forceProjectsActive && item.to === '/projects'
@@ -53,7 +85,6 @@ export function Navbar({ forceProjectsActive = false }) {
                 <NavLink
                   to={item.to}
                   end={item.to === '/'}
-                  data-cursor-label="Navigate"
                   className={({ isActive }) =>
                     `relative py-1 text-sm font-medium transition-colors duration-200 nav-underline ${
                       isActive || isProjectsCaseStudy
@@ -68,7 +99,7 @@ export function Navbar({ forceProjectsActive = false }) {
                       {(isActive || isProjectsCaseStudy) && (
                         <span
                           aria-hidden="true"
-                          className="absolute inset-x-0 -bottom-1 h-[2px] rounded-full bg-[#0AE448] shadow-[0_0_12px_rgba(10,228,72,0.85)]"
+                          className="absolute inset-x-0 -bottom-1 h-[2px] rounded-full bg-[#0AE448] shadow-[0_0_10px_rgba(10,228,72,0.75)]"
                         />
                       )}
                     </>
@@ -80,13 +111,14 @@ export function Navbar({ forceProjectsActive = false }) {
         </ul>
 
         <div className="flex items-center gap-3">
-          <a
-            href={LETS_BUILD_MAILTO}
-            data-cursor-label="Mail"
-            className="hidden sm:inline-flex pill-btn items-center justify-center rounded-full border border-[#42433D] bg-[#0E100F] px-5 py-2 text-xs sm:text-sm font-medium text-[#FFFCE1] hover:border-[#0AE448] hover:text-[#0AE448]"
-          >
-            Let&apos;s Build
-          </a>
+          <MagneticWrap>
+            <a
+              href={LETS_BUILD_MAILTO}
+              className="hidden sm:inline-flex pill-btn items-center justify-center rounded-full border border-[#42433D] bg-[#0E100F]/90 px-5 py-2 text-xs sm:text-sm font-medium text-[#FFFCE1] hover:border-[#0AE448] hover:text-[#0AE448]"
+            >
+              Let&apos;s Build
+            </a>
+          </MagneticWrap>
 
           <button
             type="button"
@@ -99,16 +131,14 @@ export function Navbar({ forceProjectsActive = false }) {
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
-            <span className="transition-transform duration-300">
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </span>
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </nav>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#42433D]/50 bg-[#0E100F]/95 backdrop-blur-md px-5 py-5">
-          <ul className="flex flex-col gap-3">
+        <div className="md:hidden border-t border-[#42433D]/50 bg-[#0E100F]/96 backdrop-blur-md px-5 py-5">
+          <ul ref={mobileListRef} className="flex flex-col gap-3">
             {NAV_LINKS.map((item) => {
               const isProjectsCaseStudy =
                 forceProjectsActive && item.to === '/projects'

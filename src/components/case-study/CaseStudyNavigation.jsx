@@ -23,7 +23,7 @@ export function CaseStudyNavigation({ currentSlug }) {
             {prevProject && (
               <Link
                 to={prevProject.to}
-                data-cursor-label="Previous"
+                data-cursor="project"
                 className="glow-card group h-full flex flex-col justify-between rounded-2xl border border-[#42433D]/80 bg-[#141716] p-4 sm:p-5 hover:border-[#00BAE2] transition-colors"
               >
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#BBBAA6] group-hover:text-[#00BAE2]">
@@ -59,7 +59,7 @@ export function CaseStudyNavigation({ currentSlug }) {
             {nextProject && (
               <Link
                 to={nextProject.to}
-                data-cursor-label="Next Project"
+                data-cursor="project"
                 className="glow-card group h-full flex flex-col justify-between items-end text-right rounded-2xl border border-[#42433D]/80 bg-[#141716] p-4 sm:p-5 hover:border-[#0AE448] transition-colors"
               >
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#BBBAA6] group-hover:text-[#0AE448]">

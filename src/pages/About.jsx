@@ -11,7 +11,7 @@ import {
 } from '../data/experience'
 import { ABOUT_SKILLS_SNAPSHOT } from '../data/skills'
 import { ContactSection } from '../components/common/ContactSection'
-import { AmbientBackground, AnimatedDivider } from '../components/motion'
+import { RadialGlow } from '../components/motion'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { gsap } from '../animations/gsapConfig'
@@ -65,13 +65,12 @@ export function About() {
 
   return (
     <div ref={pageRef}>
-      {/* Hero Banner with Back-Pose Sketch & Pointer Parallax */}
-      <section className="relative overflow-hidden py-28 md:py-40 bg-[#0E100F]">
-        <AmbientBackground variant="amber" pattern="grid" />
+      {/* Hero Banner with Back-Pose Sketch */}
+      <section className="relative overflow-hidden py-28 md:py-40 border-b border-[#42433D]/50 bg-[#0E100F]">
+        <RadialGlow color="amber" position="50% 10%" opacity={0.055} />
         {ABOUT_STORY.heroImageSrc && (
           <div
             aria-hidden="true"
-            data-parallax="26"
             className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden"
           >
             <img
@@ -120,11 +119,8 @@ export function About() {
         </div>
       </section>
 
-      <AnimatedDivider accent="amber" label="Real Story" />
-
       {/* Real Story Section with Temple Gopuram & Sanctum Entrance Light */}
-      <section className="relative py-20 md:py-28 overflow-hidden" aria-labelledby="real-story-heading">
-        <AmbientBackground variant="emerald" pattern="dots" />
+      <section className="relative py-20 md:py-28 overflow-hidden bg-[#0E100F]" aria-labelledby="real-story-heading">
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none flex items-center justify-center"
@@ -358,9 +354,8 @@ export function About() {
       </section>
 
       {/* Vertical Timeline */}
-      <section className="relative section-divider py-16 md:py-24 overflow-hidden" aria-labelledby="about-timeline-heading">
-        <AmbientBackground variant="cyan" pattern="grid" />
-        <div className="portfolio-container relative z-10">
+      <section className="section-divider py-16 md:py-24 bg-[#0E100F]" aria-labelledby="about-timeline-heading">
+        <div className="portfolio-container">
           <p className="text-[11px] uppercase tracking-widest text-[#0AE448] font-medium">
             Design Journey
           </p>

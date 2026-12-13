@@ -2,14 +2,9 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { MagneticWrap } from '../common/MagneticWrap'
 
-export function SectionReveal({ children, className = '', direction = 'up', delay = 0 }) {
-  const revealAttr = direction === 'left' || direction === 'right' ? direction : ''
+export function SectionReveal({ children, className = '', delay = 0 }) {
   return (
-    <div
-      data-reveal={revealAttr}
-      data-reveal-delay={delay || undefined}
-      className={className}
-    >
+    <div data-reveal data-reveal-delay={delay || undefined} className={className}>
       {children}
     </div>
   )
@@ -41,7 +36,7 @@ export function ImageReveal({ children, className = '' }) {
   )
 }
 
-export function ParallaxImage({ children, distance = 28, className = '' }) {
+export function ParallaxImage({ children, distance = 18, className = '' }) {
   return (
     <div data-parallax={distance} className={className}>
       {children}
@@ -69,13 +64,20 @@ export function TimelineReveal({ children, className = '' }) {
   )
 }
 
+export function ContactFormAnimation({ children, className = '' }) {
+  return (
+    <div data-reveal className={className}>
+      {children}
+    </div>
+  )
+}
+
 export function AnimatedCTA({
   to,
   href,
   onClick,
   label,
   variant = 'primary',
-  cursorLabel = 'Open',
   className = '',
 }) {
   const baseClass =
@@ -101,12 +103,7 @@ export function AnimatedCTA({
   if (to) {
     return (
       <MagneticWrap>
-        <Link
-          to={to}
-          data-cursor-label={cursorLabel}
-          style={primaryStyle}
-          className={`group ${baseClass} ${className}`}
-        >
+        <Link to={to} style={primaryStyle} className={`group ${baseClass} ${className}`}>
           {inner}
         </Link>
       </MagneticWrap>
@@ -116,12 +113,7 @@ export function AnimatedCTA({
   if (href) {
     return (
       <MagneticWrap>
-        <a
-          href={href}
-          data-cursor-label={cursorLabel}
-          style={primaryStyle}
-          className={`group ${baseClass} ${className}`}
-        >
+        <a href={href} style={primaryStyle} className={`group ${baseClass} ${className}`}>
           {inner}
         </a>
       </MagneticWrap>
@@ -133,7 +125,6 @@ export function AnimatedCTA({
       <button
         type="button"
         onClick={onClick}
-        data-cursor-label={cursorLabel}
         style={primaryStyle}
         className={`group ${baseClass} ${className}`}
       >

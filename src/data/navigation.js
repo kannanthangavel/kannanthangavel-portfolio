@@ -5,8 +5,8 @@ export const SITE_META = {
   email: 'kannanthangavel.work@gmail.com',
   phone: '+91 95146 98072',
   location: 'Perundurai, Erode, Tamil Nadu 638052, India',
-  announcementLead: 'Open to UI/UX & Product Design roles',
-  announcementText: 'Available for full-time teams and select product collaborations.',
+  announcementLead: 'Available for new opportunities.',
+  announcementText: 'Open to full-time roles, freelance projects, and meaningful collaborations.',
   socials: {
     behance: {
       label: 'Behance',
@@ -29,7 +29,8 @@ export const SITE_META = {
 
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'About Me', to: '/about' },
+  { label: 'About', to: '/about' },
   { label: 'Projects', to: '/projects' },
   { label: 'Resume', to: '/resume' },
+  { label: 'Contact', to: '/contact' },
 ]

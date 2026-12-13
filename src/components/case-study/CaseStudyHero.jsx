@@ -1,20 +1,26 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { ProjectVisualPreview } from './ProjectVisualPreview'
-import { AmbientBackground } from '../motion/AmbientBackground'
+import { RadialGlow } from '../motion'
 
 export function CaseStudyHero({
   project,
   metadata = [],
   eyebrowColor = '#0AE448',
-  ambientVariant = 'emerald',
-  pattern = 'grid',
   customVisual = null,
 }) {
-  return (
-    <section className="relative overflow-hidden pt-8 pb-16 md:pb-20">
-      <AmbientBackground variant={ambientVariant} pattern={pattern} />
+  const glowColor =
+    eyebrowColor === '#00BAE2'
+      ? 'cyan'
+      : eyebrowColor === '#FF8709'
+      ? 'amber'
+      : eyebrowColor === '#F100CB'
+      ? 'pink'
+      : 'green'
 
+  return (
+    <section className="relative overflow-hidden pt-8 pb-16 md:pb-20 bg-[#0E100F]">
+      <RadialGlow color={glowColor} position="60% 10%" opacity={0.055} />
       <div className="portfolio-container relative z-10">
         <nav
           aria-label="Breadcrumb"
@@ -63,7 +69,7 @@ export function CaseStudyHero({
           </div>
 
           <div className="lg:col-span-6" data-hero-visual data-image-reveal>
-            <div className="glow-card rounded-[24px] overflow-hidden border border-[#42433D]/60 bg-[#121514]/90 p-1.5 sm:p-2">
+            <div className="glow-card rounded-[24px] overflow-hidden border border-[#42433D]/60 bg-[#121514] p-1.5 sm:p-2">
               {customVisual || <ProjectVisualPreview project={project} />}
             </div>
           </div>
@@ -72,7 +78,7 @@ export function CaseStudyHero({
         {metadata.length > 0 && (
           <div
             data-stagger-group
-            className="mt-12 rounded-2xl border border-[#42433D]/80 bg-[#121514]/90 grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#42433D]/60 backdrop-blur-xs"
+            className="mt-12 rounded-2xl border border-[#42433D]/80 bg-[#121514] grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#42433D]/60"
           >
             {metadata.map((meta) => (
               <div key={meta.label} data-stagger-item className="p-4 sm:p-5">

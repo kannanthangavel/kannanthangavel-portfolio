@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { Check, Copy, ExternalLink, Loader2, Mail, Send } from 'lucide-react'
+import { Check, Copy, ExternalLink, Loader2, Mail, Send, ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { PROFILE_DATA } from '../../data/profile'
 import { SITE_META } from '../../data/navigation'
-import { AmbientBackground } from '../motion/AmbientBackground'
+import { RadialGlow } from '../motion'
+import { MagneticWrap } from './MagneticWrap'
 
 function LetsTalkIllustration() {
   return (
@@ -192,31 +194,43 @@ export function ContactSection() {
     <section
       id="lets-talk"
       aria-labelledby="lets-talk-heading"
-      className="relative overflow-hidden py-16 md:py-24"
+      className="relative overflow-hidden section-divider py-16 md:py-24 bg-[#0E100F]"
     >
-      <AmbientBackground variant="emerald" pattern="dots" />
+      <RadialGlow color="green" position="50% 45%" opacity={0.07} />
+
       <div className="portfolio-container relative z-10">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <h2
             id="lets-talk-heading"
-            data-text-reveal
+            data-reveal
             className="font-display text-3xl sm:text-4xl font-semibold text-[#FFFCE1]"
           >
             {PROFILE_DATA.letsTalk.heading}
           </h2>
-          <button
-            type="button"
-            onClick={copyEmail}
-            data-cursor-label="Copy Email"
-            className="pill-btn inline-flex items-center gap-2 rounded-full border border-[#42433D] bg-[#121514] px-4 py-1.5 text-xs font-medium text-[#FFFCE1] hover:border-[#0AE448] cursor-pointer"
-          >
-            {copiedEmail ? (
-              <Check className="w-3.5 h-3.5 text-[#0AE448]" aria-hidden="true" />
-            ) : (
-              <Copy className="w-3.5 h-3.5 text-[#0AE448]" aria-hidden="true" />
-            )}
-            <span>{copiedEmail ? 'Email Copied' : SITE_META.email}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <MagneticWrap>
+              <Link
+                to="/contact"
+                className="group pill-btn inline-flex items-center gap-1.5 rounded-full border border-[#42433D] bg-[#121514] px-4 py-1.5 text-xs font-medium text-[#FFFCE1] hover:border-[#0AE448]"
+              >
+                <span>Start a Conversation</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#0AE448] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              </Link>
+            </MagneticWrap>
+            <button
+              type="button"
+              onClick={copyEmail}
+              data-cursor="copy"
+              className="pill-btn inline-flex items-center gap-2 rounded-full border border-[#42433D] bg-[#121514] px-4 py-1.5 text-xs font-medium text-[#FFFCE1] hover:border-[#0AE448] cursor-pointer"
+            >
+              {copiedEmail ? (
+                <Check className="w-3.5 h-3.5 text-[#0AE448]" aria-hidden="true" />
+              ) : (
+                <Copy className="w-3.5 h-3.5 text-[#0AE448]" aria-hidden="true" />
+              )}
+              <span>{copiedEmail ? 'Email Copied' : 'Email Me'}</span>
+            </button>
+          </div>
         </div>
 
         <div

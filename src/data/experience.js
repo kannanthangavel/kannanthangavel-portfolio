@@ -57,8 +57,8 @@ export const CERTIFICATIONS_DATA = [
 export const ABOUT_STORY = {
   heroImageSrc: resolvePortfolioAsset('about-hero-backpose.png'),
   templeImageSrc: resolvePortfolioAsset('about-temple.png'),
-  heroTitle: "You've seen the work.",
-  heroSubtitle: 'Here is how business, retail conversations, and curiosity shaped my approach to design.',
+  heroTitle: 'A little about me.',
+  heroSubtitle: 'How business foundations, retail conversations, and product curiosity shaped my approach to UI/UX design.',
   sectionEyebrow: 'Background',
   sectionSubtitle: 'From customer conversations on the sales floor to structured digital interfaces.',
   greeting: "Hello, I'm",
@@ -167,44 +167,44 @@ export const ABOUT_TIMELINE_MILESTONES = [
       'Built core foundations in user flows, wireframing, visual hierarchy, and interface design in Figma.',
   },
   {
-    year: '2025',
+    year: 'July 2025',
     eyebrow: 'Applied Practice',
-    title: 'UI/UX & Product Designer — SAN Technovation Pvt Ltd',
+    title: 'UI/UX Designer — SAN Technovation',
     description:
-      'Designed corporate websites, client industrial portals, LMS pages, IoT mobile controls, and the CareerConnect Ai portal concept.',
+      'Joined SAN Technovation as a UI/UX Designer, working across corporate websites, industrial service portals, LMS pages, IoT mobile controls, and CareerConnect Ai.',
   },
   {
     year: '2026',
     eyebrow: 'Systems & Brand Scope',
-    title: "IBM SkillsBuild & WORLDCon'27 Lead",
+    title: "Product Design & WORLDCon'27 Lead",
     description:
-      "Completed UX Design Fundamentals via IBM SkillsBuild and began leading design and marketing direction for WORLDCon'27 in Bengaluru.",
+      "Completed UX Design Fundamentals via IBM SkillsBuild and continued product design alongside Design and Marketing Lead work for WORLDCon'27 in Bengaluru.",
   },
 ]
 
 export const DESIGN_PRINCIPLES = [
   {
     number: '01',
-    title: 'Clarity earns attention faster than ornament.',
+    title: 'Clarity over complexity.',
     description:
-      'People come to digital products to finish a job or answer a question—never to admire decoration.',
+      'People come to digital products to finish a job or answer a question—never to decode unnecessary visual noise.',
   },
   {
     number: '02',
-    title: 'Structure solves the problem before visuals refine it.',
+    title: 'Function before decoration.',
     description:
-      'If information architecture and task sequence are confusing, typography and color cannot hide it.',
+      'If information architecture and task sequence are confusing, surface polish alone cannot fix usability.',
   },
   {
     number: '03',
-    title: 'Respect the user at every step.',
+    title: 'Consistency builds trust.',
     description:
-      'Asking only for what is needed right now reduces drop-off and builds trust naturally.',
+      'Predictable spacing, hierarchy, and clear language reduce hesitation across every screen and state.',
   },
   {
     number: '04',
-    title: 'Design belongs in conversation with engineering.',
+    title: 'Every interaction should have a purpose.',
     description:
-      'Clean component states, realistic spacing, and developer handoff keep the original UX intact in production.',
+      'From microcopy to motion timing and developer handoff, every choice should serve user understanding.',
   },
 ]

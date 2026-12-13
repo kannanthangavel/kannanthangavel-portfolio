@@ -16,7 +16,7 @@ import {
 import { AboutBento } from '../components/common/AboutBento'
 import { ContactSection } from '../components/common/ContactSection'
 import { MagneticWrap } from '../components/common/MagneticWrap'
-import { AmbientBackground, AnimatedDivider } from '../components/motion'
+import { RadialGlow } from '../components/motion'
 import { RESUME_DATA } from '../data/resume'
 import { SITE_META } from '../data/navigation'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -47,20 +47,17 @@ export function Resume({ onDownloadResume }) {
   return (
     <div ref={pageRef}>
       {/* Figma Resume Bento Overview */}
-      <section className="relative overflow-hidden pt-10 pb-14 md:pt-14 md:pb-16">
-        <AmbientBackground variant="emerald" pattern="grid" />
-        <div className="portfolio-container relative z-10" data-hero-visual>
+      <section className="pt-10 pb-14 md:pt-14 md:pb-16 bg-[#0E100F]">
+        <div className="portfolio-container" data-hero-visual>
           <AboutBento variant="resume" onDownloadResume={onDownloadResume} />
         </div>
       </section>
 
-      <AnimatedDivider accent="emerald" label="Full Curriculum Vitae" />
-
       {/* 01. Resume Hero Bar */}
-      <section className="relative overflow-hidden py-14 md:py-20" aria-labelledby="resume-hero-heading">
-        <AmbientBackground variant="cyan" pattern="dots" />
+      <section className="relative overflow-hidden section-divider py-14 md:py-20 bg-[#0E100F]" aria-labelledby="resume-hero-heading">
+        <RadialGlow color="green" position="75% 20%" opacity={0.055} />
         <div className="portfolio-container relative z-10">
-          <div className="glow-card rounded-[24px] border border-[#42433D]/80 bg-[#131615]/95 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="glow-card rounded-[24px] border border-[#42433D]/80 bg-[#131615] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
                 01 · Curriculum Vitae
@@ -88,7 +85,6 @@ export function Resume({ onDownloadResume }) {
                 <button
                   type="button"
                   onClick={onDownloadResume}
-                  data-cursor-label="Download PDF"
                   style={{
                     background: 'linear-gradient(90deg, #0AE448 0%, #6EE7B7 100%)',
                   }}
@@ -103,7 +99,6 @@ export function Resume({ onDownloadResume }) {
                 href={SITE_META.resumePdfPath}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor-label="Open PDF"
                 className="pill-btn inline-flex items-center gap-2 rounded-full border border-[#42433D] bg-[#0E100F] px-6 py-3 text-xs sm:text-sm font-medium text-[#FFFCE1] hover:border-[#00BAE2] hover:text-[#00BAE2]"
               >
                 <span>View Resume PDF</span>
@@ -443,13 +438,11 @@ export function Resume({ onDownloadResume }) {
       </section>
 
       {/* Dedicated A4 PDF Download CTA */}
-      <AnimatedDivider accent="emerald" />
-      <section className="relative overflow-hidden py-14 md:py-20">
-        <AmbientBackground variant="emerald" pattern="grid" />
-        <div className="portfolio-container relative z-10">
+      <section className="section-divider py-14 md:py-20 bg-[#0E100F]">
+        <div className="portfolio-container">
           <div
             data-reveal
-            className="glow-card rounded-[24px] border border-[#0AE448]/35 bg-[#121614]/95 p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+            className="glow-card rounded-[24px] border border-[#0AE448]/35 bg-[#121614] p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
           >
             <div className="max-w-xl">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#0AE448]">

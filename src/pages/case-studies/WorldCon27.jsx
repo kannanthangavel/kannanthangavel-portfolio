@@ -1,11 +1,10 @@
 import { useRef, useEffect, useState } from 'react'
-import { Calendar, Globe, Layers, MapPin, Megaphone, Sparkles, Ticket, FileText, X, Maximize2 } from 'lucide-react'
+import { Calendar, Globe, Layers, MapPin, Megaphone, Sparkles, Ticket, FileText, X, Maximize2, ArrowLeft, ArrowRight } from 'lucide-react'
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
 import { ContactSection } from '../../components/common/ContactSection'
 import { AssetFrame } from '../../components/common/AssetFrame'
-import { AmbientBackground, AnimatedDivider } from '../../components/motion'
 import { resolvePortfolioAsset } from '../../utils/assetLoader'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -24,7 +23,37 @@ export function WorldCon27() {
   )
 
   const pageRef = useRef(null)
+  const dragTrackRef = useRef(null)
+  const isDraggingRef = useRef(false)
+  const didDragMoveRef = useRef(false)
+  const dragStartXRef = useRef(0)
+  const dragScrollLeftRef = useRef(0)
   const prefersReducedMotion = useReducedMotion()
+
+  const onTrackPointerDown = (e) => {
+    if (!dragTrackRef.current || e.button !== 0) return
+    isDraggingRef.current = true
+    didDragMoveRef.current = false
+    dragStartXRef.current = e.pageX - dragTrackRef.current.offsetLeft
+    dragScrollLeftRef.current = dragTrackRef.current.scrollLeft
+  }
+
+  const onTrackPointerMove = (e) => {
+    if (!isDraggingRef.current || !dragTrackRef.current) return
+    const x = e.pageX - dragTrackRef.current.offsetLeft
+    const walk = (x - dragStartXRef.current) * 1.25
+    if (Math.abs(walk) > 6) didDragMoveRef.current = true
+    dragTrackRef.current.scrollLeft = dragScrollLeftRef.current - walk
+  }
+
+  const endTrackDrag = () => {
+    isDraggingRef.current = false
+  }
+
+  const scrollTrackBy = (delta) => {
+    if (!dragTrackRef.current) return
+    dragTrackRef.current.scrollBy({ left: delta, behavior: 'smooth' })
+  }
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -117,21 +146,16 @@ export function WorldCon27() {
         project={project}
         metadata={metadata}
         eyebrowColor="#00BAE2"
-        ambientVariant="amber"
-        pattern="dots"
       />
 
-      <AnimatedDivider accent="amber" label="Conference Context" />
-
       {/* Event Overview & Background */}
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <AmbientBackground variant="cyan" pattern="grid" />
-        <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-6" data-reveal="left">
+      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
+        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-6" data-reveal>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2]">
               Event Introduction &amp; Conference Background
             </p>
-            <h2 data-text-reveal className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
               Aligning an international medical summit across brand, web, and outreach.
             </h2>
             <p className="mt-4 text-sm text-[#BBBAA6] leading-relaxed">
@@ -143,8 +167,8 @@ export function WorldCon27() {
           </div>
 
           <div
-            className="lg:col-span-6 glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716]/95 p-6 space-y-4"
-            data-reveal="right"
+            className="lg:col-span-6 glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716] p-6 space-y-4"
+            data-reveal
           >
             <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
               Core Communication Goals
@@ -167,17 +191,14 @@ export function WorldCon27() {
         </div>
       </section>
 
-      <AnimatedDivider accent="cyan" label="My Role" />
-
       {/* Role & Responsibilities */}
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <AmbientBackground variant="emerald" pattern="dots" />
-        <div className="portfolio-container relative z-10">
+      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
+        <div className="portfolio-container">
           <div data-reveal className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
               My Role as Design &amp; Marketing Lead
             </p>
-            <h2 data-text-reveal className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
               Connecting creative direction, website UX, and campaign communication.
             </h2>
           </div>
@@ -189,7 +210,7 @@ export function WorldCon27() {
                 <div
                   key={item.title}
                   data-stagger-item
-                  className="glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716]/95 p-6"
+                  className="glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716] p-6"
                 >
                   <Icon className="w-5 h-5 text-[#00BAE2] mb-3" aria-hidden="true" />
                   <h3 className="font-display text-base font-semibold text-[#FFFCE1]">
@@ -205,37 +226,61 @@ export function WorldCon27() {
         </div>
       </section>
 
-      <AnimatedDivider accent="amber" label="Campaign Deliverables" />
+      {/* Deliverables Showcase — Genuinely Draggable Gallery (DRAG cursor) + Lightbox */}
+      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
+        <div className="portfolio-container">
+          <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#FF8709]">
+                Design Deliverables
+              </p>
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+                Website, Posters, Flyers &amp; Brochure Showcase
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-[#BBBAA6]">
+                Drag horizontally or use arrow buttons to browse deliverables; click any panel to inspect full frame.
+              </p>
+            </div>
 
-      {/* Deliverables Showcase with Lightbox Inspection */}
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <AmbientBackground variant="amber" pattern="grid" />
-        <div className="portfolio-container relative z-10">
-          <div data-reveal className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#FF8709]">
-              Design Deliverables
-            </p>
-            <h2 data-text-reveal className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
-              Website, Posters, Flyers &amp; Brochure Showcase
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm text-[#BBBAA6]">
-              Dedicated frames prepared for finalized WORLDCon&apos;27 website captures, promotional
-              posters, flyers, and brochure communication. Click any deliverable to inspect full frame.
-            </p>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => scrollTrackBy(-380)}
+                aria-label="Scroll deliverables left"
+                className="w-9 h-9 rounded-full border border-[#42433D] bg-[#141716] flex items-center justify-center text-[#FFFCE1] hover:border-[#00BAE2] cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTrackBy(380)}
+                aria-label="Scroll deliverables right"
+                className="w-9 h-9 rounded-full border border-[#42433D] bg-[#141716] flex items-center justify-center text-[#FFFCE1] hover:border-[#00BAE2] cursor-pointer"
+              >
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
-          <div data-stagger-group className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div
+            ref={dragTrackRef}
+            data-cursor="drag"
+            onMouseDown={onTrackPointerDown}
+            onMouseMove={onTrackPointerMove}
+            onMouseUp={endTrackDrag}
+            onMouseLeave={endTrackDrag}
+            className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory select-none cursor-grab active:cursor-grabbing"
+          >
             {collateralSlots.map((slot) => (
               <figure
                 key={slot.title}
-                data-stagger-item
-                data-parallax="14"
-                className="glow-card group rounded-[22px] border border-[#42433D]/70 bg-[#141716] overflow-hidden"
+                className="glow-card group snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[42%] rounded-[22px] border border-[#42433D]/70 bg-[#141716] overflow-hidden"
               >
                 <button
                   type="button"
-                  onClick={() => setLightboxSlot(slot)}
-                  data-cursor-label="Inspect"
+                  onClick={() => {
+                    if (!didDragMoveRef.current) setLightboxSlot(slot)
+                  }}
                   className="w-full text-left cursor-pointer focus-visible:outline-none"
                 >
                   <div data-image-reveal className="relative overflow-hidden">
@@ -268,9 +313,9 @@ export function WorldCon27() {
       </section>
 
       {/* Digital Marketing Approach & Learnings */}
-      <section className="section-divider py-16 md:py-24">
+      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
         <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-6" data-reveal="left">
+          <div className="lg:col-span-6" data-reveal>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2]">
               Digital Marketing Approach
             </p>
@@ -293,7 +338,7 @@ export function WorldCon27() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-6" data-reveal="right">
+          <div className="lg:col-span-6 space-y-6" data-reveal>
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[#FF8709]">
                 Website &amp; Communication Decisions
