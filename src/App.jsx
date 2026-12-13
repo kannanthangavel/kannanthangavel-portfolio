@@ -6,6 +6,7 @@ import { Navbar } from './components/common/Navbar'
 import { Footer } from './components/common/Footer'
 import { Preloader } from './components/common/Preloader'
 import { ResumeIntegrationModal } from './components/common/ResumeActionModal'
+import { ScrollProgress, PageTransition } from './components/motion'
 import { Home } from './pages/Home'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { useResumeDownload } from './hooks/useResumeDownload'
@@ -65,6 +66,9 @@ const WorldCon27 = lazy(() =>
     default: m.WorldCon27,
   }))
 )
+const Contact = lazy(() =>
+  import('./pages/Contact').then((m) => ({ default: m.Contact }))
+)
 const NotFound = lazy(() =>
   import('./pages/NotFound').then((m) => ({ default: m.NotFound }))
 )
@@ -93,6 +97,7 @@ function AppShell() {
     if (location.pathname.startsWith('/about')) return 'about'
     if (location.pathname.startsWith('/projects')) return 'projects'
     if (location.pathname.startsWith('/resume')) return 'resume'
+    if (location.pathname.startsWith('/contact')) return 'contact'
     return 'home'
   }
 
@@ -100,6 +105,7 @@ function AppShell() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0E100F] text-[#FFFCE1]">
+      <ScrollProgress />
       <Preloader />
       <CustomCursor />
       <a
@@ -112,61 +118,68 @@ function AppShell() {
       <AnnouncementBar variant={getAnnouncementVariant()} />
       <Navbar forceProjectsActive={isProjectsDetail} />
 
-      <main id="main-content" className="flex-1">
-        <Suspense
-          fallback={
-            <div className="portfolio-container py-24 text-center text-sm text-[#BBBAA6]">
-              Loading...
-            </div>
-          }
-        >
-          <Routes>
-            <Route
-              path="/"
-              element={<Home onDownloadResume={handleDownloadResume} />}
-            />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route
-              path="/projects/careerconnect-ai"
-              element={<CareerConnectAi />}
-            />
-            <Route
-              path="/projects/san-technovation-website-redesign"
-              element={<SanTechnovationRedesign />}
-            />
-            <Route
-              path="/projects/vpls-website-design"
-              element={<VplsWebsiteDesign />}
-            />
-            <Route
-              path="/projects/mobile-motor-controller-app"
-              element={<MobileMotorControllerApp />}
-            />
-            <Route
-              path="/projects/san-lms-landing-page"
-              element={<SanLmsLandingPage />}
-            />
-            <Route
-              path="/projects/careerconnect-ai-logo-identity"
-              element={<CareerConnectIdentity />}
-            />
-            <Route
-              path="/projects/sun-group-hero-section-redesign"
-              element={<SunGroupHeroRedesign />}
-            />
-            <Route
-              path="/projects/amazon-out-for-delivery-ux-redesign"
-              element={<AmazonOutForDeliveryRedesign />}
-            />
-            <Route path="/projects/worldcon27" element={<WorldCon27 />} />
-            <Route
-              path="/resume"
-              element={<Resume onDownloadResume={handleDownloadResume} />}
-            />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+      <main id="main-content" className="flex-1 flex flex-col">
+        <PageTransition>
+          <Suspense
+            fallback={
+              <div className="portfolio-container py-24 text-center text-sm text-[#BBBAA6]">
+                Loading...
+              </div>
+            }
+          >
+            <Routes>
+              <Route
+                path="/"
+                element={<Home onDownloadResume={handleDownloadResume} />}
+              />
+              <Route path="/about" element={<About />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route
+                path="/projects/careerconnect-ai"
+                element={<CareerConnectAi />}
+              />
+              <Route
+                path="/projects/san-technovation-website-redesign"
+                element={<SanTechnovationRedesign />}
+              />
+              <Route
+                path="/projects/san-technovation"
+                element={<SanTechnovationRedesign />}
+              />
+              <Route
+                path="/projects/vpls-website-design"
+                element={<VplsWebsiteDesign />}
+              />
+              <Route
+                path="/projects/mobile-motor-controller-app"
+                element={<MobileMotorControllerApp />}
+              />
+              <Route
+                path="/projects/san-lms-landing-page"
+                element={<SanLmsLandingPage />}
+              />
+              <Route
+                path="/projects/careerconnect-ai-logo-identity"
+                element={<CareerConnectIdentity />}
+              />
+              <Route
+                path="/projects/sun-group-hero-section-redesign"
+                element={<SunGroupHeroRedesign />}
+              />
+              <Route
+                path="/projects/amazon-out-for-delivery-ux-redesign"
+                element={<AmazonOutForDeliveryRedesign />}
+              />
+              <Route path="/projects/worldcon27" element={<WorldCon27 />} />
+              <Route
+                path="/resume"
+                element={<Resume onDownloadResume={handleDownloadResume} />}
+              />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </PageTransition>
       </main>
 
       <Footer />

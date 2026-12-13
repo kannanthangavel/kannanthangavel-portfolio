@@ -4,6 +4,7 @@ import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
 import { ContactSection } from '../../components/common/ContactSection'
+import { AmbientBackground, AnimatedDivider } from '../../components/motion'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap } from '../../animations/gsapConfig'
@@ -41,11 +42,14 @@ export function MobileMotorControllerApp() {
 
   return (
     <div ref={pageRef}>
-      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#0AE448" />
+      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#0AE448" ambientVariant="emerald" pattern="dots" />
+
+      <AnimatedDivider accent="emerald" />
 
       {/* Problem & Field Ergonomics */}
-      <section className="section-divider py-16 md:py-24">
-        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <AmbientBackground variant="emerald" pattern="grid" />
+        <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6" data-reveal>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
               User Pain Points

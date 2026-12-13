@@ -8,7 +8,7 @@ export function ProjectCard({ project, index }) {
   return (
     <article
       id={project.id}
-      data-reveal
+      data-reveal={isEven ? 'right' : 'left'}
       className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
     >
       {/* Text Column */}
@@ -32,6 +32,7 @@ export function ProjectCard({ project, index }) {
           <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
             <Link
               to={project.to}
+              data-cursor-label="View Case Study"
               className="hover:text-[#0AE448] transition-colors"
             >
               {project.title}
@@ -64,22 +65,28 @@ export function ProjectCard({ project, index }) {
           <div className="mt-6">
             <Link
               to={project.to}
-              className="pill-btn cta-glow inline-flex items-center gap-2 rounded-full bg-[#00BAE2] px-5 py-2.5 text-xs font-semibold text-[#0E100F] hover:brightness-110"
+              data-cursor-label="View Case Study"
+              className="group pill-btn cta-glow inline-flex items-center gap-2 rounded-full bg-[#00BAE2] px-5 py-2.5 text-xs font-semibold text-[#0E100F] hover:brightness-110"
             >
               <span>{project.ctaLabel}</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowRight
+                className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Clickable Thumbnail Column — clean native framing + rounded-[24px] corners */}
+      {/* Clickable Thumbnail Column — native aspect framing + parallax depth + View Case Study cursor */}
       <div
+        data-parallax={isEven ? '22' : '16'}
         className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}
       >
         <Link
           to={project.to}
           aria-label={`Read ${project.title} case study`}
+          data-cursor-label="View Case Study"
           className="project-card-group block rounded-[24px] focus-visible:outline-none"
         >
           <div

@@ -5,6 +5,7 @@ import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
 import { ProjectGallery } from '../../components/case-study/ProjectGallery'
 import { ContactSection } from '../../components/common/ContactSection'
+import { AmbientBackground, AnimatedDivider } from '../../components/motion'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap } from '../../animations/gsapConfig'
@@ -94,11 +95,14 @@ export function VplsWebsiteDesign() {
 
   return (
     <div ref={pageRef}>
-      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#FF8709" />
+      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#FF8709" ambientVariant="amber" pattern="grid" />
+
+      <AnimatedDivider accent="amber" />
 
       {/* Target Users & Goals */}
-      <section className="section-divider py-16 md:py-24">
-        <div className="portfolio-container">
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <AmbientBackground variant="amber" pattern="dots" />
+        <div className="portfolio-container relative z-10">
           <div data-reveal className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#FF8709]">
               Target Users &amp; Goals

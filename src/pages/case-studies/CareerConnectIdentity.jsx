@@ -3,6 +3,7 @@ import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
 import { ContactSection } from '../../components/common/ContactSection'
+import { AmbientBackground, AnimatedDivider } from '../../components/motion'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap } from '../../animations/gsapConfig'
@@ -47,11 +48,14 @@ export function CareerConnectIdentity() {
 
   return (
     <div ref={pageRef}>
-      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#F100CB" />
+      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#F100CB" ambientVariant="pink" pattern="dots" />
+
+      <AnimatedDivider accent="mixed" />
 
       {/* Brand Concept & Logo Construction */}
-      <section className="section-divider py-16 md:py-24">
-        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <AmbientBackground variant="pink" pattern="grid" />
+        <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6" data-reveal>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#F100CB]">
               Logo Concept

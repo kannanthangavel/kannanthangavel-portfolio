@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Check, ExternalLink, Loader2, Mail, Send } from 'lucide-react'
+import { Check, Copy, ExternalLink, Loader2, Mail, Send } from 'lucide-react'
 import { PROFILE_DATA } from '../../data/profile'
 import { SITE_META } from '../../data/navigation'
+import { AmbientBackground } from '../motion/AmbientBackground'
 
 function LetsTalkIllustration() {
   return (
@@ -77,6 +78,35 @@ export function ContactSection() {
   const [sending, setSending] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [needsMailFallback, setNeedsMailFallback] = useState(false)
+  const [copiedEmail, setCopiedEmail] = useState(false)
+
+  const copyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(SITE_META.email)
+      } else {
+        throw new Error('Clipboard unavailable')
+      }
+      setCopiedEmail(true)
+      setTimeout(() => setCopiedEmail(false), 2400)
+    } catch {
+      try {
+        const tmp = document.createElement('textarea')
+        tmp.value = SITE_META.email
+        tmp.setAttribute('readonly', '')
+        tmp.style.position = 'fixed'
+        tmp.style.opacity = '0'
+        document.body.appendChild(tmp)
+        tmp.select()
+        document.execCommand('copy')
+        document.body.removeChild(tmp)
+        setCopiedEmail(true)
+        setTimeout(() => setCopiedEmail(false), 2400)
+      } catch {
+        setCopiedEmail(false)
+      }
+    }
+  }
 
   const buildSubjectAndBody = () => {
     const cleanName = name.trim() || 'Portfolio Visitor'
@@ -162,16 +192,32 @@ export function ContactSection() {
     <section
       id="lets-talk"
       aria-labelledby="lets-talk-heading"
-      className="section-divider py-16 md:py-24"
+      className="relative overflow-hidden py-16 md:py-24"
     >
-      <div className="portfolio-container">
-        <h2
-          id="lets-talk-heading"
-          data-reveal
-          className="font-display text-3xl sm:text-4xl font-semibold text-[#FFFCE1] mb-8"
-        >
-          {PROFILE_DATA.letsTalk.heading}
-        </h2>
+      <AmbientBackground variant="emerald" pattern="dots" />
+      <div className="portfolio-container relative z-10">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <h2
+            id="lets-talk-heading"
+            data-text-reveal
+            className="font-display text-3xl sm:text-4xl font-semibold text-[#FFFCE1]"
+          >
+            {PROFILE_DATA.letsTalk.heading}
+          </h2>
+          <button
+            type="button"
+            onClick={copyEmail}
+            data-cursor-label="Copy Email"
+            className="pill-btn inline-flex items-center gap-2 rounded-full border border-[#42433D] bg-[#121514] px-4 py-1.5 text-xs font-medium text-[#FFFCE1] hover:border-[#0AE448] cursor-pointer"
+          >
+            {copiedEmail ? (
+              <Check className="w-3.5 h-3.5 text-[#0AE448]" aria-hidden="true" />
+            ) : (
+              <Copy className="w-3.5 h-3.5 text-[#0AE448]" aria-hidden="true" />
+            )}
+            <span>{copiedEmail ? 'Email Copied' : SITE_META.email}</span>
+          </button>
+        </div>
 
         <div
           data-reveal

@@ -4,6 +4,7 @@ import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
 import { ContactSection } from '../../components/common/ContactSection'
+import { AmbientBackground, AnimatedDivider } from '../../components/motion'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap } from '../../animations/gsapConfig'
@@ -41,11 +42,14 @@ export function AmazonOutForDeliveryRedesign() {
 
   return (
     <div ref={pageRef}>
-      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#FF8709" />
+      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#FF8709" ambientVariant="amber" pattern="dots" />
+
+      <AnimatedDivider accent="amber" />
 
       {/* Problem Gap & Mental Model */}
-      <section className="section-divider py-16 md:py-24">
-        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <AmbientBackground variant="amber" pattern="grid" />
+        <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6" data-reveal>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#FF8709]">
               The Visibility Gap

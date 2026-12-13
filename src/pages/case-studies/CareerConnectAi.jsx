@@ -5,6 +5,7 @@ import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
 import { ContactSection } from '../../components/common/ContactSection'
+import { AmbientBackground, AnimatedDivider } from '../../components/motion'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap } from '../../animations/gsapConfig'
@@ -77,6 +78,8 @@ export function CareerConnectAi() {
         project={project}
         metadata={cs.metadata}
         eyebrowColor="#0AE448"
+        ambientVariant="emerald"
+        pattern="grid"
       />
 
       {cs.disclaimer && (
@@ -87,10 +90,13 @@ export function CareerConnectAi() {
         </div>
       )}
 
+      <AnimatedDivider accent="emerald" label="Problem & Challenge" />
+
       {/* 01 The Challenge */}
-      <section className="section-divider py-16 md:py-24">
-        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6" data-reveal>
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <AmbientBackground variant="emerald" pattern="dots" />
+        <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6" data-reveal="left">
             <div className="flex items-baseline gap-3">
               <span className="font-display text-3xl sm:text-4xl font-bold text-[#FFFCE1]">
                 {cs.challenge.number}
@@ -146,10 +152,13 @@ export function CareerConnectAi() {
         </div>
       </section>
 
+      <AnimatedDivider accent="cyan" label="Objectives" />
+
       {/* 02 My Goal */}
-      <section className="section-divider py-16 md:py-24">
-        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6" data-reveal>
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <AmbientBackground variant="cyan" pattern="grid" />
+        <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6" data-reveal="left">
             <div className="flex items-baseline gap-3">
               <span className="font-display text-3xl sm:text-4xl font-bold text-[#FFFCE1]">
                 {cs.goal.number}
@@ -295,8 +304,9 @@ export function CareerConnectAi() {
       </section>
 
       {/* 05 Before vs After */}
-      <section className="section-divider py-16 md:py-24">
-        <div className="portfolio-container">
+      <section className="relative overflow-hidden section-divider py-16 md:py-24">
+        <AmbientBackground variant="mesh" pattern="dots" />
+        <div className="portfolio-container relative z-10">
           <div data-reveal className="flex items-baseline gap-3 mb-10">
             <span className="font-display text-3xl sm:text-4xl font-bold text-[#FFFCE1]">
               {cs.beforeAfter.number}
@@ -343,6 +353,7 @@ export function CareerConnectAi() {
                 <div
                   key={pair.label}
                   data-stagger-item
+                  data-parallax={idx % 2 === 0 ? '14' : '20'}
                   className="grid grid-cols-1 md:grid-cols-2 gap-5"
                 >
                   <div className="rounded-[20px] bg-[#141716] border border-[#42433D]/80 p-5 flex flex-col justify-between aspect-[16/10]">

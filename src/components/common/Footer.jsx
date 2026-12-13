@@ -31,12 +31,20 @@ export function Footer() {
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="text-xs sm:text-sm text-[#FFFCE1]/90 hover:text-[#0AE448] transition-colors"
+                      className="nav-underline text-xs sm:text-sm text-[#FFFCE1]/90 hover:text-[#0AE448] transition-colors"
                     >
                       {item.label}
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    to="/contact"
+                    className="nav-underline text-xs sm:text-sm text-[#FFFCE1]/90 hover:text-[#0AE448] transition-colors"
+                  >
+                    Contact
+                  </Link>
+                </li>
               </ul>
             </nav>
 

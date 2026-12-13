@@ -1,10 +1,11 @@
-import { useRef, useEffect } from 'react'
-import { Calendar, Globe, Layers, MapPin, Megaphone, Sparkles, Ticket, FileText } from 'lucide-react'
+import { useRef, useEffect, useState } from 'react'
+import { Calendar, Globe, Layers, MapPin, Megaphone, Sparkles, Ticket, FileText, X, Maximize2 } from 'lucide-react'
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
 import { ContactSection } from '../../components/common/ContactSection'
 import { AssetFrame } from '../../components/common/AssetFrame'
+import { AmbientBackground, AnimatedDivider } from '../../components/motion'
 import { resolvePortfolioAsset } from '../../utils/assetLoader'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -14,6 +15,7 @@ import { registerScrollReveals } from '../../animations/scrollAnimations'
 
 export function WorldCon27() {
   const project = PROJECTS_DATA.find((p) => p.slug === 'worldcon27')
+  const [lightboxSlot, setLightboxSlot] = useState(null)
 
   usePageMeta(
     "WORLDCon'27 Case Study — Design & Marketing Lead | Kannan Thangavel",
@@ -23,6 +25,14 @@ export function WorldCon27() {
 
   const pageRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxSlot(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -103,16 +113,25 @@ export function WorldCon27() {
 
   return (
     <div ref={pageRef}>
-      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#00BAE2" />
+      <CaseStudyHero
+        project={project}
+        metadata={metadata}
+        eyebrowColor="#00BAE2"
+        ambientVariant="amber"
+        pattern="dots"
+      />
 
-      {/* Event Introduction & Conference Background */}
-      <section className="section-divider py-16 md:py-24">
-        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-6" data-reveal>
+      <AnimatedDivider accent="amber" label="Conference Context" />
+
+      {/* Event Overview & Background */}
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <AmbientBackground variant="cyan" pattern="grid" />
+        <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-6" data-reveal="left">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2]">
               Event Introduction &amp; Conference Background
             </p>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+            <h2 data-text-reveal className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
               Aligning an international medical summit across brand, web, and outreach.
             </h2>
             <p className="mt-4 text-sm text-[#BBBAA6] leading-relaxed">
@@ -124,8 +143,8 @@ export function WorldCon27() {
           </div>
 
           <div
-            className="lg:col-span-6 rounded-2xl border border-[#42433D]/80 bg-[#141716] p-6 space-y-4"
-            data-reveal
+            className="lg:col-span-6 glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716]/95 p-6 space-y-4"
+            data-reveal="right"
           >
             <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
               Core Communication Goals
@@ -148,14 +167,17 @@ export function WorldCon27() {
         </div>
       </section>
 
-      {/* Role as Design & Marketing Lead */}
-      <section className="section-divider py-16 md:py-24">
-        <div className="portfolio-container">
+      <AnimatedDivider accent="cyan" label="My Role" />
+
+      {/* Role & Responsibilities */}
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <AmbientBackground variant="emerald" pattern="dots" />
+        <div className="portfolio-container relative z-10">
           <div data-reveal className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
               My Role as Design &amp; Marketing Lead
             </p>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+            <h2 data-text-reveal className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
               Connecting creative direction, website UX, and campaign communication.
             </h2>
           </div>
@@ -167,7 +189,7 @@ export function WorldCon27() {
                 <div
                   key={item.title}
                   data-stagger-item
-                  className="glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716] p-6"
+                  className="glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716]/95 p-6"
                 >
                   <Icon className="w-5 h-5 text-[#00BAE2] mb-3" aria-hidden="true" />
                   <h3 className="font-display text-base font-semibold text-[#FFFCE1]">
@@ -183,19 +205,22 @@ export function WorldCon27() {
         </div>
       </section>
 
-      {/* Design Deliverables Showcase */}
-      <section className="section-divider py-16 md:py-24">
-        <div className="portfolio-container">
+      <AnimatedDivider accent="amber" label="Campaign Deliverables" />
+
+      {/* Deliverables Showcase with Lightbox Inspection */}
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <AmbientBackground variant="amber" pattern="grid" />
+        <div className="portfolio-container relative z-10">
           <div data-reveal className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#FF8709]">
               Design Deliverables
             </p>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+            <h2 data-text-reveal className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
               Website, Posters, Flyers &amp; Brochure Showcase
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-[#BBBAA6]">
               Dedicated frames prepared for finalized WORLDCon&apos;27 website captures, promotional
-              posters, flyers, and brochure communication.
+              posters, flyers, and brochure communication. Click any deliverable to inspect full frame.
             </p>
           </div>
 
@@ -204,22 +229,38 @@ export function WorldCon27() {
               <figure
                 key={slot.title}
                 data-stagger-item
-                className="rounded-[22px] border border-[#42433D]/70 bg-[#141716] overflow-hidden"
+                data-parallax="14"
+                className="glow-card group rounded-[22px] border border-[#42433D]/70 bg-[#141716] overflow-hidden"
               >
-                <AssetFrame
-                  src={slot.src}
-                  alt={slot.title}
-                  aspectClass="aspect-[16/10]"
-                  fallbackTitle={slot.title}
-                  fallbackSubtitle={slot.caption}
-                  className="border-0 rounded-t-[22px]"
-                />
-                <figcaption className="p-4 border-t border-[#42433D]/50 flex items-center gap-2.5">
-                  <FileText className="w-4 h-4 text-[#00BAE2] shrink-0" aria-hidden="true" />
-                  <span className="text-xs sm:text-sm font-medium text-[#FFFCE1]">
-                    {slot.title}
-                  </span>
-                </figcaption>
+                <button
+                  type="button"
+                  onClick={() => setLightboxSlot(slot)}
+                  data-cursor-label="Inspect"
+                  className="w-full text-left cursor-pointer focus-visible:outline-none"
+                >
+                  <div data-image-reveal className="relative overflow-hidden">
+                    <AssetFrame
+                      src={slot.src}
+                      alt={slot.title}
+                      aspectClass="aspect-[16/10]"
+                      fallbackTitle={slot.title}
+                      fallbackSubtitle={slot.caption}
+                      className="border-0 rounded-t-[22px]"
+                    />
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0E100F]/80 border border-[#42433D] flex items-center justify-center text-[#FFFCE1] opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <figcaption className="p-4 border-t border-[#42433D]/50 flex items-center justify-between gap-2.5">
+                    <span className="flex items-center gap-2.5">
+                      <FileText className="w-4 h-4 text-[#00BAE2] shrink-0" aria-hidden="true" />
+                      <span className="text-xs sm:text-sm font-medium text-[#FFFCE1] group-hover:text-[#0AE448] transition-colors">
+                        {slot.title}
+                      </span>
+                    </span>
+                    <span className="text-[11px] font-mono text-[#BBBAA6]">Inspect</span>
+                  </figcaption>
+                </button>
               </figure>
             ))}
           </div>
@@ -229,7 +270,7 @@ export function WorldCon27() {
       {/* Digital Marketing Approach & Learnings */}
       <section className="section-divider py-16 md:py-24">
         <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-6" data-reveal>
+          <div className="lg:col-span-6" data-reveal="left">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2]">
               Digital Marketing Approach
             </p>
@@ -241,7 +282,7 @@ export function WorldCon27() {
               {campaignStages.map((stage) => (
                 <div
                   key={stage.phase}
-                  className="rounded-xl border border-[#42433D]/70 bg-[#141716] p-4"
+                  className="glow-card rounded-xl border border-[#42433D]/70 bg-[#141716] p-4"
                 >
                   <p className="text-xs font-semibold text-[#0AE448]">{stage.phase}</p>
                   <p className="mt-1.5 text-xs sm:text-sm text-[#BBBAA6] leading-relaxed">
@@ -252,7 +293,7 @@ export function WorldCon27() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-6" data-reveal>
+          <div className="lg:col-span-6 space-y-6" data-reveal="right">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[#FF8709]">
                 Website &amp; Communication Decisions
@@ -281,6 +322,46 @@ export function WorldCon27() {
           </div>
         </div>
       </section>
+
+      {/* Lightbox Modal for Deliverable Inspection */}
+      {lightboxSlot && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="worldcon-lightbox-title"
+          onClick={() => setLightboxSlot(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-3xl rounded-2xl border border-[#42433D] bg-[#141716] overflow-hidden shadow-2xl"
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#42433D]/60">
+              <h3 id="worldcon-lightbox-title" className="font-display text-sm sm:text-base font-semibold text-[#FFFCE1]">
+                {lightboxSlot.title}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setLightboxSlot(null)}
+                aria-label="Close deliverable preview"
+                className="rounded-full p-1.5 text-[#BBBAA6] hover:text-[#FFFCE1] hover:bg-white/10 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4">
+              <AssetFrame
+                src={lightboxSlot.src}
+                alt={lightboxSlot.title}
+                aspectClass="aspect-[16/10]"
+                fallbackTitle={lightboxSlot.title}
+                fallbackSubtitle={lightboxSlot.caption}
+                className="rounded-xl"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       <CaseStudyNavigation currentSlug={project.slug} />
       <ContactSection />

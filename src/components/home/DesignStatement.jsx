@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PROFILE_DATA } from '../../data/profile'
+import { AmbientBackground } from '../motion/AmbientBackground'
+import { AnimatedDivider } from '../motion/AnimatedDivider'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap, ScrollTrigger } from '../../animations/gsapConfig'
 
@@ -12,6 +14,7 @@ export function DesignStatement() {
   const [activeLine, setActiveLine] = useState(0)
 
   const lines = PROFILE_DATA.statementSequence
+  const inDesignPhase = activeLine >= 3
 
   useEffect(() => {
     if (!sectionRef.current || prefersReducedMotion) return undefined
@@ -22,7 +25,6 @@ export function DesignStatement() {
       const items = lineRefs.current.filter(Boolean)
       if (!items.length || !pinStageRef.current) return undefined
 
-      // Item 0 starts centered and visible; items 1..7 replace one another cleanly in the same center focal spot
       gsap.set(items[0], { opacity: 1, y: 0, scale: 1 })
       gsap.set(items.slice(1), { opacity: 0, y: 36, scale: 0.97 })
 
@@ -52,7 +54,6 @@ export function DesignStatement() {
         },
       })
 
-      // Hold the opening statement briefly before transitioning
       tl.to({}, { duration: 0.35 })
 
       items.slice(1).forEach((nextEl, idx) => {
@@ -96,6 +97,7 @@ export function DesignStatement() {
             y: 0,
             duration: 0.7,
             ease: 'power3.out',
+            clearProps: 'transform',
             scrollTrigger: {
               trigger: el,
               start: 'top 84%',
@@ -113,14 +115,38 @@ export function DesignStatement() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Design Manifesto"
-      className="py-12 md:py-0"
+      aria-label="Personal Story"
+      className="relative overflow-hidden py-12 md:py-0"
     >
+      <AmbientBackground
+        variant={inDesignPhase ? 'emerald' : 'amber'}
+        pattern="dots"
+        className="transition-opacity duration-500"
+      />
+
       <div
         ref={pinStageRef}
-        className="portfolio-container md:min-h-[calc(100vh-76px)] flex items-center justify-center relative py-16 md:py-12"
+        className="portfolio-container md:min-h-[calc(100vh-76px)] flex flex-col items-center justify-center relative z-10 py-16 md:py-12"
       >
-        {/* On desktop (with motion): all 8 headings share one centered grid cell so each replaces the last cleanly at full heading size */}
+        {/* Business -> Design transition badge & 2020 marker */}
+        <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#42433D]/75 bg-[#121514]/85 px-4 py-1.5 text-[11px] font-mono backdrop-blur-xs">
+          <span className="text-[#FF8709] font-semibold">2020 · Business</span>
+          <span className="w-8 h-[1.5px] bg-[#42433D] relative overflow-hidden inline-block">
+            <span
+              className="block h-full bg-gradient-to-r from-[#FF8709] to-[#0AE448] transition-all duration-300"
+              style={{ width: `${((activeLine + 1) / lines.length) * 100}%` }}
+            />
+          </span>
+          <span
+            className={`font-semibold transition-colors duration-300 ${
+              inDesignPhase ? 'text-[#0AE448]' : 'text-[#BBBAA6]'
+            }`}
+          >
+            UI/UX Design
+          </span>
+        </div>
+
+        {/* Centered 8-line editorial heading sequence */}
         <div
           className={`w-full max-w-4xl mx-auto text-center ${
             prefersReducedMotion
@@ -159,12 +185,14 @@ export function DesignStatement() {
             <div className="w-[2px] h-36 rounded-full bg-[#42433D]/60 overflow-hidden">
               <div
                 ref={progressBarRef}
-                className="w-full h-full origin-top rounded-full bg-gradient-to-b from-[#0AE448] to-[#00BAE2]"
+                className="w-full h-full origin-top rounded-full bg-gradient-to-b from-[#FF8709] via-[#0AE448] to-[#00BAE2]"
               />
             </div>
           </div>
         )}
       </div>
+
+      <AnimatedDivider accent="emerald" label="Practice in Motion" />
     </section>
   )
 }

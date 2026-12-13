@@ -15,6 +15,8 @@ import {
 } from 'lucide-react'
 import { AboutBento } from '../components/common/AboutBento'
 import { ContactSection } from '../components/common/ContactSection'
+import { MagneticWrap } from '../components/common/MagneticWrap'
+import { AmbientBackground, AnimatedDivider } from '../components/motion'
 import { RESUME_DATA } from '../data/resume'
 import { SITE_META } from '../data/navigation'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -45,16 +47,20 @@ export function Resume({ onDownloadResume }) {
   return (
     <div ref={pageRef}>
       {/* Figma Resume Bento Overview */}
-      <section className="pt-10 pb-14 md:pt-14 md:pb-16">
-        <div className="portfolio-container">
+      <section className="relative overflow-hidden pt-10 pb-14 md:pt-14 md:pb-16">
+        <AmbientBackground variant="emerald" pattern="grid" />
+        <div className="portfolio-container relative z-10" data-hero-visual>
           <AboutBento variant="resume" onDownloadResume={onDownloadResume} />
         </div>
       </section>
 
+      <AnimatedDivider accent="emerald" label="Full Curriculum Vitae" />
+
       {/* 01. Resume Hero Bar */}
-      <section className="section-divider py-14 md:py-20" aria-labelledby="resume-hero-heading">
-        <div className="portfolio-container">
-          <div className="rounded-[24px] border border-[#42433D]/80 bg-[#131615] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <section className="relative overflow-hidden py-14 md:py-20" aria-labelledby="resume-hero-heading">
+        <AmbientBackground variant="cyan" pattern="dots" />
+        <div className="portfolio-container relative z-10">
+          <div className="glow-card rounded-[24px] border border-[#42433D]/80 bg-[#131615]/95 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
                 01 · Curriculum Vitae
@@ -78,22 +84,26 @@ export function Resume({ onDownloadResume }) {
             </div>
 
             <div data-hero-action className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={onDownloadResume}
-                style={{
-                  background: 'linear-gradient(90deg, #0AE448 0%, #6EE7B7 100%)',
-                }}
-                className="pill-btn cta-glow inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold text-[#0E100F] cursor-pointer"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Download Resume PDF</span>
-              </button>
+              <MagneticWrap>
+                <button
+                  type="button"
+                  onClick={onDownloadResume}
+                  data-cursor-label="Download PDF"
+                  style={{
+                    background: 'linear-gradient(90deg, #0AE448 0%, #6EE7B7 100%)',
+                  }}
+                  className="pill-btn cta-glow inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold text-[#0E100F] cursor-pointer"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>Download Resume PDF</span>
+                </button>
+              </MagneticWrap>
 
               <a
                 href={SITE_META.resumePdfPath}
                 target="_blank"
                 rel="noreferrer"
+                data-cursor-label="Open PDF"
                 className="pill-btn inline-flex items-center gap-2 rounded-full border border-[#42433D] bg-[#0E100F] px-6 py-3 text-xs sm:text-sm font-medium text-[#FFFCE1] hover:border-[#00BAE2] hover:text-[#00BAE2]"
               >
                 <span>View Resume PDF</span>
@@ -427,6 +437,46 @@ export function Resume({ onDownloadResume }) {
                   </Link>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dedicated A4 PDF Download CTA */}
+      <AnimatedDivider accent="emerald" />
+      <section className="relative overflow-hidden py-14 md:py-20">
+        <AmbientBackground variant="emerald" pattern="grid" />
+        <div className="portfolio-container relative z-10">
+          <div
+            data-reveal
+            className="glow-card rounded-[24px] border border-[#0AE448]/35 bg-[#121614]/95 p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+          >
+            <div className="max-w-xl">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#0AE448]">
+                A4 Portrait · 2-Page PDF Document
+              </p>
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+                Take a print-ready copy offline.
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-[#BBBAA6] leading-relaxed">
+                Includes full work history, selected project briefs, design tools, education, and clickable portfolio links in a structured A4 layout.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <MagneticWrap>
+                <button
+                  type="button"
+                  onClick={onDownloadResume}
+                  data-cursor-label="Download PDF"
+                  style={{
+                    background: 'linear-gradient(90deg, #0AE448 0%, #6EE7B7 100%)',
+                  }}
+                  className="pill-btn cta-glow inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold text-[#0E100F] cursor-pointer"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>Download Resume PDF</span>
+                </button>
+              </MagneticWrap>
             </div>
           </div>
         </div>
