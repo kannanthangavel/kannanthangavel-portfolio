@@ -1,0 +1,56 @@
+/* Lightweight CSS interaction helpers */
+.pill-btn {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.pill-btn:hover {
+  transform: translateY(-1px);
+}
+
+.pill-btn:active {
+  transform: translateY(0);
+}
+
+.glow-card {
+  transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glow-card:hover {
+  border-color: rgba(10, 228, 72, 0.55);
+  box-shadow: 0 0 28px rgba(10, 228, 72, 0.12), 0 0 12px rgba(0, 186, 226, 0.08);
+}
+
+.cta-glow {
+  box-shadow: 0 0 22px rgba(10, 228, 72, 0.24);
+  transition: box-shadow 0.3s ease, transform 0.25s ease;
+}
+
+.cta-glow:hover {
+  box-shadow: 0 0 32px rgba(10, 228, 72, 0.4), 0 0 14px rgba(0, 186, 226, 0.2);
+}
+
+.project-thumb-wrap img,
+.project-thumb-wrap .thumb-inner {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card-group:hover .project-thumb-wrap img,
+.project-card-group:hover .project-thumb-wrap .thumb-inner {
+  transform: scale(1.035);
+}
+
+.reveal-mask {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill-btn,
+  .project-thumb-wrap img,
+  .project-thumb-wrap .thumb-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+}

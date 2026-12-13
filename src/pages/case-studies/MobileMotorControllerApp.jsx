@@ -1,0 +1,183 @@
+import { useRef, useEffect, useState } from 'react'
+import { Power, ShieldAlert, Sliders, Smartphone } from 'lucide-react'
+import { PROJECTS_DATA } from '../../data/projects'
+import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
+import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
+import { ContactSection } from '../../components/common/ContactSection'
+import { usePageMeta } from '../../hooks/usePageMeta'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { gsap } from '../../animations/gsapConfig'
+import { animateHeroEntrance } from '../../animations/textAnimations'
+import { registerScrollReveals } from '../../animations/scrollAnimations'
+
+export function MobileMotorControllerApp() {
+  const project = PROJECTS_DATA[3]
+  const [motorRunning, setMotorRunning] = useState(true)
+
+  usePageMeta(
+    'Mobile Motor Controller App — Case Study | Kannan Thangavel',
+    'Case study for Mobile Motor Controller App: IoT hardware control UX, safe state feedback, touch ergonomics, and mobile interface architecture.',
+    '/projects/mobile-motor-controller-app'
+  )
+
+  const pageRef = useRef(null)
+  const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      animateHeroEntrance(pageRef.current, prefersReducedMotion)
+      registerScrollReveals(pageRef.current, prefersReducedMotion)
+    }, pageRef)
+    return () => ctx.revert()
+  }, [prefersReducedMotion])
+
+  const metadata = [
+    { label: 'Role', value: 'Product & UX Designer' },
+    { label: 'Category', value: 'Mobile / IoT Utility' },
+    { label: 'Platform', value: 'iOS & Android Mobile' },
+    { label: 'Focus', value: 'Control State Clarity' },
+    { label: 'Screens', value: '4 Core Flows' },
+  ]
+
+  return (
+    <div ref={pageRef}>
+      <CaseStudyHero project={project} metadata={metadata} eyebrowColor="#0AE448" />
+
+      {/* Problem & Field Ergonomics */}
+      <section className="section-divider py-16 md:py-24">
+        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6" data-reveal>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
+              User Pain Points
+            </p>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+              Controlling physical hardware from a phone leaves zero room for ambiguity.
+            </h2>
+            <p className="mt-4 text-sm text-[#BBBAA6] leading-relaxed">
+              Operators managing remote motors often check status outdoors in bright lighting or
+              while multitasking. Ambiguous toggle icons, tiny touch targets, or delayed state
+              confirmation can lead to accidental starts or uncertainty about whether a motor is
+              actually running.
+            </p>
+          </div>
+
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4" data-stagger-group>
+            {[
+              {
+                icon: Power,
+                title: 'Unmistakable State Color',
+                body: 'Clear green active controls versus neutral idle states prevent misreading.',
+              },
+              {
+                icon: ShieldAlert,
+                title: 'Accidental Tap Guard',
+                body: 'Primary action buttons have generous spacing and clear confirmation.',
+              },
+              {
+                icon: Sliders,
+                title: 'Focused Telemetry',
+                body: 'Highlights essential runtime and timer details without dashboard clutter.',
+              },
+              {
+                icon: Smartphone,
+                title: 'Thumb-Zone Reach',
+                body: 'Key start/stop actions live in the lower half of the screen for one-hand use.',
+              },
+            ].map((card) => {
+              const Icon = card.icon
+              return (
+                <div
+                  key={card.title}
+                  data-stagger-item
+                  className="rounded-2xl border border-[#42433D]/80 bg-[#141716] p-5"
+                >
+                  <Icon className="w-5 h-5 text-[#0AE448] mb-2.5" aria-hidden="true" />
+                  <h3 className="font-display text-sm font-semibold text-[#FFFCE1]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-[#BBBAA6] leading-relaxed">
+                    {card.body}
+                  </p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive State Prototype */}
+      <section className="section-divider py-16 md:py-24">
+        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6" data-reveal>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2]">
+              Interactive State Demonstration
+            </p>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+              One glance answers: “Is the motor active right now?”
+            </h2>
+            <p className="mt-4 text-sm text-[#BBBAA6] leading-relaxed">
+              Toggle the live control mockup to inspect how typography, color contrast, and status
+              badges shift cleanly between active and standby states.
+            </p>
+          </div>
+
+          <div className="lg:col-span-6 flex justify-center" data-reveal>
+            <div className="w-full max-w-xs rounded-[28px] bg-[#F8FAFC] text-[#0E100F] p-6 border-2 border-[#0AE448]/60 shadow-[0_0_32px_rgba(10,228,72,0.16)]">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
+                <span>Pump Unit 01</span>
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                    motorRunning
+                      ? 'bg-[#0AE448]/25 text-[#065F46]'
+                      : 'bg-[#E2E8F0] text-[#334155]'
+                  }`}
+                >
+                  {motorRunning ? 'RUNNING' : 'IDLE'}
+                </span>
+              </div>
+
+              <div className="my-6 rounded-2xl bg-white border border-[#E2E8F0] p-4 text-center">
+                <p className="text-[11px] text-[#64748B]">Operating Mode</p>
+                <p className="mt-1 font-display text-xl font-bold text-[#0E100F]">
+                  {motorRunning ? 'Active Control' : 'Standby Ready'}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setMotorRunning((prev) => !prev)}
+                className={`w-full rounded-xl py-3 text-sm font-bold transition-colors cursor-pointer ${
+                  motorRunning
+                    ? 'bg-[#0AE448] text-[#0E100F] hover:brightness-105'
+                    : 'bg-[#191919] text-[#FFFCE1] hover:bg-[#2A2B27]'
+                }`}
+              >
+                {motorRunning ? 'Stop Motor' : 'Start Motor'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Learnings */}
+      <section className="section-divider py-16 md:py-24">
+        <div className="portfolio-container max-w-3xl" data-reveal>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
+            Learnings &amp; Design Reasoning
+          </p>
+          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#FFFCE1]">
+            Utility apps demand confidence over ornament.
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-[#BBBAA6] leading-relaxed">
+            Designing hardware-connected interfaces reinforced the value of high-contrast visual
+            states, concise status labels, and predictable screen hierarchy. Every visual token
+            serves immediate operational comprehension.
+          </p>
+        </div>
+      </section>
+
+      <CaseStudyNavigation currentSlug={project.slug} />
+      <ContactSection />
+    </div>
+  )
+}

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "./typography.css";
+@import "./animations.css";
+
+:root {
+  --bg-primary: #0E100F;
+  --bg-elevated: #141716;
+  --text-primary: #FFFCE1;
+  --text-secondary: #BBBAA6;
+  --text-dark: #191919;
+  --border-subtle: #42433D;
+  --accent-green: #0AE448;
+  --accent-cyan: #00BAE2;
+  --accent-light-cyan: #A6EFFF;
+  --accent-pale-green: #F3FFEE;
+  --accent-orange: #FF8709;
+  --accent-pink: #F100CB;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'PP Mori', 'Plus Jakarta Sans', 'Geist', sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 3px;
+  }
+}
+
+.portfolio-container {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .portfolio-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+.section-divider {
+  border-top: 1px solid rgba(66, 67, 61, 0.55);
+}
+
+.bento-card {
+  background-color: #FFFFFF;
+  color: #191919;
+  border-radius: 20px;
+  border: 1.5px solid rgba(0, 186, 226, 0.45);
+  box-shadow: 0 0 28px rgba(0, 186, 226, 0.08);
+}
+
+.bento-card-sm {
+  background-color: #FFFFFF;
+  color: #191919;
+  border-radius: 16px;
+  border: 1.5px solid rgba(0, 186, 226, 0.45);
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E100F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #42433D;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0AE448;
+}
