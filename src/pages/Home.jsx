@@ -17,6 +17,7 @@ import { KineticRibbon } from '../components/home/KineticRibbon'
 import { ProjectVisualPreview } from '../components/case-study/ProjectVisualPreview'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useSpotlight } from '../hooks/useSpotlight'
 import { gsap, ScrollTrigger } from '../animations/gsapConfig'
 import { animateHeroEntrance } from '../animations/textAnimations'
 import { registerScrollReveals } from '../animations/scrollAnimations'
@@ -67,6 +68,7 @@ export function Home({ onDownloadResume }) {
   const pageRef = useRef(null)
   const heroGlowRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
+  const { onMouseMove: handleSpotlightMove } = useSpotlight()
 
   useEffect(() => {
     let cleanupParallax
@@ -112,13 +114,16 @@ export function Home({ onDownloadResume }) {
 
   return (
     <div ref={pageRef}>
-      {/* Google-Caliber Hero Section — Clear 5-Second Pitch + Multi-Plane Parallax */}
+      {/* Google-Caliber Hero Section — Noise Gradient + Pointer Spotlight + Parallax */}
       <section
         data-hero-section
-        onMouseMove={handleHeroMove}
-        className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 bg-[#0E100F]"
+        onMouseMove={(e) => {
+          handleHeroMove(e)
+          handleSpotlightMove(e)
+        }}
+        className="spotlight-surface relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 bg-[#0E100F]"
       >
-        <AmbientBackground variant="hero" showGrid />
+        <AmbientBackground variant="hero" showGrid showGrain spotlight />
         <div
           ref={heroGlowRef}
           data-hero-parallax="glow"
@@ -229,12 +234,15 @@ export function Home({ onDownloadResume }) {
       <DesignStatement />
 
       {/* Selected Work Showcase */}
+      <SectionDivider />
       <section
         id="featured-projects"
-        className="section-divider py-16 md:py-24 bg-[#0E100F]"
+        onMouseMove={handleSpotlightMove}
+        className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
         aria-labelledby="featured-projects-heading"
       >
-        <div className="portfolio-container">
+        <AmbientBackground variant="projects" showGrain spotlight />
+        <div className="portfolio-container relative z-10">
           <div data-reveal className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2] mb-2">
               {PROFILE_DATA.featuredSection.eyebrow}
@@ -310,8 +318,13 @@ export function Home({ onDownloadResume }) {
 
       {/* Design Philosophy + About Bento */}
       <SectionDivider />
-      <section className="relative overflow-hidden py-16 md:py-24 bg-[#0E100F]" aria-labelledby="home-about-heading">
-        <RadialGlow color="cyan" position="80% 15%" opacity={0.04} />
+      <section
+        onMouseMove={handleSpotlightMove}
+        className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
+        aria-labelledby="home-about-heading"
+      >
+        <AmbientBackground variant="philosophy" showGrain spotlight />
+        <RadialGlow color="cyan" position="80% 15%" opacity={0.05} />
         <div className="portfolio-container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12" data-reveal>
             <div className="lg:col-span-6">
@@ -380,17 +393,22 @@ export function Home({ onDownloadResume }) {
       </section>
 
       {/* Design Journey Timeline */}
+      <SectionDivider />
       <JourneyTimeline />
 
       {/* Interactive GSAP-Style Expertise & Tools Showcase */}
+      <SectionDivider />
       <SkillsShowcase variant="home" />
 
       {/* Learning & Growth */}
+      <SectionDivider />
       <section
-        className="section-divider py-16 md:py-24 bg-[#0E100F]"
+        onMouseMove={handleSpotlightMove}
+        className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
         aria-labelledby="learning-heading"
       >
-        <div className="portfolio-container">
+        <AmbientBackground variant="learning" showGrain spotlight />
+        <div className="portfolio-container relative z-10">
           <h2
             id="learning-heading"
             data-reveal

@@ -3,7 +3,8 @@ import { Check, Copy, ExternalLink, Loader2, Mail, Send, ArrowUpRight } from 'lu
 import { Link } from 'react-router-dom'
 import { PROFILE_DATA } from '../../data/profile'
 import { SITE_META } from '../../data/navigation'
-import { RadialGlow } from '../motion'
+import { AmbientBackground, RadialGlow, SectionDivider } from '../motion'
+import { useSpotlight } from '../../hooks/useSpotlight'
 import { MagneticWrap } from './MagneticWrap'
 
 function LetsTalkIllustration() {
@@ -81,6 +82,7 @@ export function ContactSection() {
   const [submitted, setSubmitted] = useState(false)
   const [needsMailFallback, setNeedsMailFallback] = useState(false)
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const { onMouseMove } = useSpotlight()
 
   const copyEmail = async () => {
     try {
@@ -191,12 +193,16 @@ export function ContactSection() {
   )}&body=${encodeURIComponent(body)}`
 
   return (
-    <section
-      id="lets-talk"
-      aria-labelledby="lets-talk-heading"
-      className="relative overflow-hidden section-divider py-16 md:py-24 bg-[#0E100F]"
-    >
-      <RadialGlow color="green" position="50% 45%" opacity={0.07} />
+    <>
+      <SectionDivider />
+      <section
+        id="lets-talk"
+        onMouseMove={onMouseMove}
+        aria-labelledby="lets-talk-heading"
+        className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
+      >
+        <AmbientBackground variant="contact" showGrain spotlight />
+        <RadialGlow color="green" position="50% 45%" opacity={0.07} />
 
       <div className="portfolio-container relative z-10">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
@@ -401,5 +407,6 @@ export function ContactSection() {
         </div>
       </div>
     </section>
+    </>
   )
 }

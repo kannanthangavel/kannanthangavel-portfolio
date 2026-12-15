@@ -1,3 +1,5 @@
+import { GrainOverlay } from '../motion/BackgroundSystem'
+
 const TOP_TRACK_ITEMS = [
   { label: 'User Experience', accent: '#0AE448', spin: 240 },
   { label: 'Product Systems', accent: '#00BAE2', spin: -240 },
@@ -37,7 +39,8 @@ export function KineticRibbon() {
       aria-label="Design Craft Disciplines"
       className="relative overflow-hidden border-y border-[#42433D]/55 bg-[#121514] py-6 md:py-8 select-none"
     >
-      <div className="space-y-3.5 md:space-y-4">
+      <GrainOverlay opacity={0.055} />
+      <div className="relative z-10 space-y-3.5 md:space-y-4">
         {/* Track 1 — Slides Right as you scroll Down */}
         <div className="overflow-hidden">
           <div

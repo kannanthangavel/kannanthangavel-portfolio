@@ -1,4 +1,4 @@
-/* Precision animation curves & subtle ambient textures */
+/* Precision animation curves, noise textures & pointer-reactive spotlights */
 .pill-btn {
   transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.25s ease,
@@ -44,8 +44,8 @@
 
 .glow-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(10, 228, 72, 0.42);
-  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55), 0 0 24px rgba(10, 228, 72, 0.08);
+  border-color: rgba(10, 228, 72, 0.44);
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55), 0 0 26px rgba(10, 228, 72, 0.1);
 }
 
 .cta-glow {
@@ -55,7 +55,7 @@
 }
 
 .cta-glow:hover {
-  box-shadow: 0 8px 30px rgba(10, 228, 72, 0.36);
+  box-shadow: 0 8px 30px rgba(10, 228, 72, 0.38);
 }
 
 .project-thumb-wrap img,
@@ -70,13 +70,52 @@
 
 .bg-subtle-architecture {
   background-image:
-    linear-gradient(to right, rgba(255, 252, 225, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 252, 225, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 252, 225, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 252, 225, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
+html.light .bg-subtle-architecture {
+  background-image:
+    linear-gradient(to right, rgba(14, 16, 15, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 16, 15, 0.055) 1px, transparent 1px);
+}
+
+/* Tactile fine fractal noise grain to eliminate gradient banding and give surfaces organic depth */
 .bg-film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+}
+
+html.light .bg-film-grain {
+  mix-blend-mode: multiply;
+  opacity: 0.045 !important;
+}
+
+/* Reusable pointer-following radial intersection aura */
+.spotlight-surface {
+  --spot-x: 50%;
+  --spot-y: 35%;
+}
+
+.spotlight-glow-layer {
+  background: radial-gradient(
+    460px circle at var(--spot-x) var(--spot-y),
+    rgba(10, 228, 72, 0.085),
+    rgba(0, 186, 226, 0.04) 44%,
+    transparent 74%
+  );
+  transition: opacity 0.3s ease;
+}
+
+html.light .spotlight-glow-layer {
+  background: radial-gradient(
+    460px circle at var(--spot-x) var(--spot-y),
+    rgba(10, 228, 72, 0.12),
+    rgba(0, 186, 226, 0.06) 44%,
+    transparent 74%
+  );
 }
 
 @keyframes slowAmbientShift {
@@ -84,7 +123,7 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(0, -10px, 0) scale(1.03);
+    transform: translate3d(0, -12px, 0) scale(1.03);
   }
 }
 

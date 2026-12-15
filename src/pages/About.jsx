@@ -11,9 +11,10 @@ import {
 } from '../data/experience'
 import { ContactSection } from '../components/common/ContactSection'
 import { SkillsShowcase } from '../components/common/SkillsShowcase'
-import { RadialGlow } from '../components/motion'
+import { AmbientBackground, RadialGlow, SectionDivider } from '../components/motion'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useSpotlight } from '../hooks/useSpotlight'
 import { gsap } from '../animations/gsapConfig'
 import { animateHeroEntrance } from '../animations/textAnimations'
 import { registerScrollReveals } from '../animations/scrollAnimations'
@@ -28,6 +29,7 @@ export function About() {
   const pageRef = useRef(null)
   const templeGlowRef = useRef(null)
   const templeFlameRef = useRef(null)
+  const { onMouseMove } = useSpotlight()
   const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
@@ -66,7 +68,11 @@ export function About() {
   return (
     <div ref={pageRef}>
       {/* Hero Banner with Back-Pose Sketch */}
-      <section className="relative overflow-hidden py-28 md:py-40 border-b border-[#42433D]/50 bg-[#0E100F]">
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden py-28 md:py-40 bg-[#0E100F]"
+      >
+        <AmbientBackground variant="about" showGrain spotlight />
         <RadialGlow color="amber" position="50% 10%" opacity={0.055} />
         {ABOUT_STORY.heroImageSrc && (
           <div
@@ -277,12 +283,12 @@ export function About() {
             style={{
               background: 'linear-gradient(90deg, #7C3AED 0%, #A855F7 50%, #C084FC 100%)',
             }}
-            className="mt-6 rounded-2xl px-6 py-5 text-center text-[#FFFCE1]"
+            className="mt-6 rounded-2xl px-6 py-5 text-center text-white"
           >
-            <p className="font-display text-base sm:text-lg font-semibold">
+            <p className="font-display text-base sm:text-lg font-semibold text-white">
               Business Logic + User Empathy
             </p>
-            <p className="mt-1 text-xs sm:text-sm text-[#FFFCE1]/90">
+            <p className="mt-1 text-xs sm:text-sm text-white/90">
               Connecting how products create business value with how real people navigate
               interfaces.
             </p>
@@ -445,8 +451,14 @@ export function About() {
       </section>
 
       {/* Principles */}
-      <section className="section-divider py-16 md:py-24" aria-labelledby="principles-heading">
-        <div className="portfolio-container">
+      <SectionDivider />
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
+        aria-labelledby="principles-heading"
+      >
+        <AmbientBackground variant="philosophy" showGrain spotlight />
+        <div className="portfolio-container relative z-10">
           <p className="text-[11px] uppercase tracking-widest text-[#0AE448] font-medium">
             Design Philosophy
           </p>

@@ -1,10 +1,11 @@
 import { useRef, useEffect, useState } from 'react'
 import { Check, Copy, ExternalLink, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { SITE_META } from '../data/navigation'
-import { AmbientBackground, RadialGlow } from '../components/motion'
+import { AmbientBackground, RadialGlow, SectionDivider } from '../components/motion'
 import { MagneticWrap } from '../components/common/MagneticWrap'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useSpotlight } from '../hooks/useSpotlight'
 import { gsap } from '../animations/gsapConfig'
 import { animateHeroEntrance } from '../animations/textAnimations'
 import { registerScrollReveals } from '../animations/scrollAnimations'
@@ -18,6 +19,7 @@ export function Contact() {
 
   const pageRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
+  const { onMouseMove } = useSpotlight()
 
   const [copiedEmail, setCopiedEmail] = useState(false)
   const [name, setName] = useState('')
@@ -143,8 +145,11 @@ export function Contact() {
   return (
     <div ref={pageRef}>
       {/* Section 01 — Contact Hero */}
-      <section className="relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-20 bg-[#0E100F]">
-        <AmbientBackground variant="contact" showGrid />
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-20 bg-[#0E100F]"
+      >
+        <AmbientBackground variant="contact" showGrid showGrain spotlight />
         <RadialGlow color="green" position="50% 20%" opacity={0.075} />
 
         <div className="portfolio-container relative z-10 text-center max-w-3xl">
@@ -196,8 +201,13 @@ export function Contact() {
       </section>
 
       {/* Section 02 & 03 — Details + Form */}
-      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
-        <div className="portfolio-container grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <SectionDivider />
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
+      >
+        <AmbientBackground variant="story" showGrain spotlight />
+        <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-4" data-stagger-group>
             <div data-stagger-item className="glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716]/95 p-6 space-y-4">

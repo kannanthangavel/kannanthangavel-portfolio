@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { PROFILE_DATA } from '../../data/profile'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useSpotlight } from '../../hooks/useSpotlight'
 import { gsap, ScrollTrigger } from '../../animations/gsapConfig'
+import { AmbientBackground } from '../motion/BackgroundSystem'
 
 export function DesignStatement() {
   const sectionRef = useRef(null)
@@ -9,6 +11,7 @@ export function DesignStatement() {
   const progressBarRef = useRef(null)
   const lineRefs = useRef([])
   const prefersReducedMotion = useReducedMotion()
+  const { onMouseMove } = useSpotlight()
   const [activeLine, setActiveLine] = useState(0)
 
   const lines = PROFILE_DATA.statementSequence
@@ -111,12 +114,14 @@ export function DesignStatement() {
   return (
     <section
       ref={sectionRef}
+      onMouseMove={onMouseMove}
       aria-label="Personal Story"
-      className="section-divider bg-[#0E100F] py-12 md:py-0"
+      className="spotlight-surface relative overflow-hidden bg-[#0E100F] py-12 md:py-0"
     >
+      <AmbientBackground variant="story" showGrain spotlight />
       <div
         ref={pinStageRef}
-        className="portfolio-container md:min-h-[calc(100vh-76px)] flex flex-col items-center justify-center relative py-16 md:py-12"
+        className="portfolio-container relative z-10 md:min-h-[calc(100vh-76px)] flex flex-col items-center justify-center py-16 md:py-12"
       >
         <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#42433D]/70 bg-[#141716] px-4 py-1.5 text-[11px] font-mono">
           <span className="text-[#FF8709] font-semibold">2020 · Business</span>

@@ -4,9 +4,10 @@ import { ArrowUpRight } from 'lucide-react'
 import { PROJECTS_DATA, PROJECT_STATS } from '../data/projects'
 import { ProjectCard } from '../components/projects/ProjectCard'
 import { ContactSection } from '../components/common/ContactSection'
-import { AmbientBackground } from '../components/motion'
+import { AmbientBackground, SectionDivider } from '../components/motion'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useSpotlight } from '../hooks/useSpotlight'
 import { gsap, ScrollTrigger } from '../animations/gsapConfig'
 import { animateHeroEntrance } from '../animations/textAnimations'
 import { registerScrollReveals } from '../animations/scrollAnimations'
@@ -52,6 +53,7 @@ export function Projects() {
   const gridRef = useRef(null)
   const [activeCategory, setActiveCategory] = useState('all')
   const prefersReducedMotion = useReducedMotion()
+  const { onMouseMove } = useSpotlight()
 
   const filteredProjects = PROJECTS_DATA.filter((project) =>
     matchesFilter(project, activeCategory)
@@ -93,8 +95,11 @@ export function Projects() {
   return (
     <div ref={pageRef}>
       {/* Projects Hero */}
-      <section className="relative overflow-hidden pt-16 pb-14 md:pt-24 md:pb-16 text-center bg-[#0E100F]">
-        <AmbientBackground variant="projects" />
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden pt-16 pb-14 md:pt-24 md:pb-16 text-center bg-[#0E100F]"
+      >
+        <AmbientBackground variant="projects" showGrid showGrain spotlight />
 
         <div className="portfolio-container relative z-10">
           <p
@@ -160,8 +165,13 @@ export function Projects() {
       </section>
 
       {/* Alternating Zig-Zag Projects */}
-      <section className="section-divider py-16 md:py-24 bg-[#0E100F]">
-        <div ref={gridRef} className="portfolio-container space-y-20 md:space-y-28">
+      <SectionDivider />
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
+      >
+        <AmbientBackground variant="projects" showGrain spotlight />
+        <div ref={gridRef} className="portfolio-container relative z-10 space-y-20 md:space-y-28">
           {filteredProjects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
@@ -169,8 +179,13 @@ export function Projects() {
       </section>
 
       {/* End of Projects CTA */}
-      <section className="section-divider py-14 md:py-20 text-center bg-[#0E100F]">
-        <div className="portfolio-container max-w-2xl" data-reveal>
+      <SectionDivider />
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden py-14 md:py-20 text-center bg-[#0E100F]"
+      >
+        <AmbientBackground variant="contact" showGrain spotlight />
+        <div className="portfolio-container relative z-10 max-w-2xl" data-reveal>
           <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448]">
             Next Step
           </p>

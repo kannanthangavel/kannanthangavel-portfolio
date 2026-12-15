@@ -16,11 +16,12 @@ import {
 import { AboutBento } from '../components/common/AboutBento'
 import { ContactSection } from '../components/common/ContactSection'
 import { MagneticWrap } from '../components/common/MagneticWrap'
-import { RadialGlow } from '../components/motion'
+import { AmbientBackground, RadialGlow, SectionDivider } from '../components/motion'
 import { RESUME_DATA } from '../data/resume'
 import { SITE_META } from '../data/navigation'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useSpotlight } from '../hooks/useSpotlight'
 import { gsap } from '../animations/gsapConfig'
 import { animateHeroEntrance } from '../animations/textAnimations'
 import { registerScrollReveals } from '../animations/scrollAnimations'
@@ -34,6 +35,7 @@ export function Resume({ onDownloadResume }) {
 
   const pageRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
+  const { onMouseMove } = useSpotlight()
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -47,14 +49,24 @@ export function Resume({ onDownloadResume }) {
   return (
     <div ref={pageRef}>
       {/* Figma Resume Bento Overview */}
-      <section className="pt-10 pb-14 md:pt-14 md:pb-16 bg-[#0E100F]">
-        <div className="portfolio-container" data-hero-visual>
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden pt-10 pb-14 md:pt-14 md:pb-16 bg-[#0E100F]"
+      >
+        <AmbientBackground variant="resume" showGrain spotlight />
+        <div className="portfolio-container relative z-10" data-hero-visual>
           <AboutBento variant="resume" onDownloadResume={onDownloadResume} />
         </div>
       </section>
 
       {/* 01. Resume Hero Bar */}
-      <section className="relative overflow-hidden section-divider py-14 md:py-20 bg-[#0E100F]" aria-labelledby="resume-hero-heading">
+      <SectionDivider />
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden py-14 md:py-20 bg-[#0E100F]"
+        aria-labelledby="resume-hero-heading"
+      >
+        <AmbientBackground variant="resume" showGrain spotlight />
         <RadialGlow color="green" position="75% 20%" opacity={0.055} />
         <div className="portfolio-container relative z-10">
           <div className="glow-card rounded-[24px] border border-[#42433D]/80 bg-[#131615] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">

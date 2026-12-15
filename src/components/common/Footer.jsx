@@ -3,7 +3,7 @@ import { ArrowUp } from 'lucide-react'
 import { NAV_LINKS, SITE_META } from '../../data/navigation'
 import { BrandLogo } from './BrandLogo'
 import { MagneticWrap } from './MagneticWrap'
-import { RadialGlow } from '../motion/BackgroundSystem'
+import { GrainOverlay, RadialGlow } from '../motion/BackgroundSystem'
 
 export function Footer() {
   const scrollToTop = () => {
@@ -16,7 +16,8 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-[#42433D]/50 bg-[#0E100F] py-10 md:py-12">
-      <RadialGlow color="green" position="50% 100%" opacity={0.045} />
+      <RadialGlow color="green" position="50% 100%" opacity={0.06} />
+      <GrainOverlay opacity={0.05} />
 
       <div className="portfolio-container relative z-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8">

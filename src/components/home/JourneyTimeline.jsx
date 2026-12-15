@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { PROFILE_DATA } from '../../data/profile'
 import { HOME_JOURNEY_TIMELINE } from '../../data/experience'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useSpotlight } from '../../hooks/useSpotlight'
 import { gsap, ScrollTrigger } from '../../animations/gsapConfig'
+import { AmbientBackground } from '../motion/BackgroundSystem'
 
 export function JourneyTimeline() {
   const containerRef = useRef(null)
@@ -11,6 +13,7 @@ export function JourneyTimeline() {
   const lockTimerRef = useRef(null)
   const isManualJumpingRef = useRef(false)
   const prefersReducedMotion = useReducedMotion()
+  const { onMouseMove } = useSpotlight()
   const [activeIndex, setActiveIndex] = useState(0)
 
   useEffect(() => {
@@ -119,10 +122,12 @@ export function JourneyTimeline() {
 
   return (
     <section
-      className="section-divider py-20 md:py-28 bg-[#0E100F]"
+      onMouseMove={onMouseMove}
+      className="spotlight-surface relative overflow-hidden py-20 md:py-28 bg-[#0E100F]"
       aria-labelledby="home-journey-heading"
     >
-      <div className="portfolio-container">
+      <AmbientBackground variant="timeline" showGrain spotlight />
+      <div className="portfolio-container relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-10" data-reveal>
           <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448] mb-2">
             {PROFILE_DATA.journeyIntro.eyebrow}
