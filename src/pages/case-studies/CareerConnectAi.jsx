@@ -4,6 +4,7 @@ import { CAREERCONNECT_CASE_STUDY } from '../../data/caseStudy'
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
+import { CaseStudyTradeoffsSection } from '../../components/case-study/CaseStudyTradeoffsSection'
 import { ContactSection } from '../../components/common/ContactSection'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -18,7 +19,8 @@ function ScreenVisualOrSchematic({ src, alt, schematic }) {
       <img
         src={src}
         alt={alt}
-        loading="lazy"
+        loading="eager"
+        decoding="async"
         onError={() => setErr(true)}
         className="w-full h-full object-cover"
       />
@@ -498,6 +500,30 @@ export function CareerConnectAi() {
         </div>
       </section>
 
+      <CaseStudyTradeoffsSection
+        accentColor="#0AE448"
+        headline="Balancing candidate momentum with recruiter verification."
+        decisions={[
+          {
+            title: 'Deferring Full Skill Taxonomies Until After Entry',
+            decision:
+              'Moved Mechanical, IT, Embedded, and Electrical skill pickers inside the workspace instead of blocking initial sign-up, allowing candidates to browse live opportunities first.',
+            constraint: 'Needed zero friction upfront without weakening structured hiring profiles.',
+          },
+          {
+            title: 'Four-Stage Recruiter Summary vs. Dense Tables',
+            decision:
+              'Grouped active posts, new applications, shortlisted candidates, and interview invites into top-level action states rather than burying recruiters in multi-column tables.',
+            constraint: 'Must support quick daily triage across technical core-engineering roles.',
+          },
+          {
+            title: 'Plain-Language Input Rationales Over Short Labels',
+            decision:
+              'Replaced terse one-word field hints with brief explanations of why optional credentials improve shortlist accuracy and what remains private.',
+            constraint: 'Experienced engineers abandon portals when form intent appears vague.',
+          },
+        ]}
+      />
       <CaseStudyNavigation currentSlug={project.slug} />
       <ContactSection />
     </div>

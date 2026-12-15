@@ -3,6 +3,7 @@ import { ArrowRight, Compass, Factory, ShieldCheck } from 'lucide-react'
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
+import { CaseStudyTradeoffsSection } from '../../components/case-study/CaseStudyTradeoffsSection'
 import { ProjectGallery } from '../../components/case-study/ProjectGallery'
 import { ContactSection } from '../../components/common/ContactSection'
 import { usePageMeta } from '../../hooks/usePageMeta'
@@ -206,6 +207,31 @@ export function VplsWebsiteDesign() {
         </div>
       </section>
 
+      <CaseStudyTradeoffsSection
+        accentColor="#FF8709"
+        pattern="diagonal"
+        headline="Structuring industrial capabilities for fast procurement evaluation."
+        decisions={[
+          {
+            title: 'Tabbed Service Categories Over Dense Brochure Lists',
+            decision:
+              'Grouped Fabrication, Pipeline Systems, Insulation, and Boiler services into structured interactive categories so project buyers inspect relevant capabilities cleanly.',
+            constraint: 'Procurement engineers evaluate specialized scopes quickly.',
+          },
+          {
+            title: 'Safety-Orange Action Hierarchy Against Clean Plant Imagery',
+            decision:
+              'Paired high-contrast safety orange inquiry actions against clean white industrial framing so quote entry points stay unmistakable.',
+            constraint: 'Traditional industrial web pages often bury quote triggers in small text.',
+          },
+          {
+            title: 'Credibility First Before Technical Specification Depth',
+            decision:
+              'Positioned plant reliability statements and partnership proof immediately beneath the hero before detailed scope lists.',
+            constraint: 'Heavy infrastructure clients look for operational dependability immediately.',
+          },
+        ]}
+      />
       <CaseStudyNavigation currentSlug={project.slug} />
       <ContactSection />
     </div>

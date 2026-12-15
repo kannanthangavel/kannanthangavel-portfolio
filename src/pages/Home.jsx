@@ -241,7 +241,7 @@ export function Home({ onDownloadResume }) {
         className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
         aria-labelledby="featured-projects-heading"
       >
-        <AmbientBackground variant="projects" showGrain spotlight />
+        <AmbientBackground variant="projects" pattern="diagonal" showGrain spotlight />
         <div className="portfolio-container relative z-10">
           <div data-reveal className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2] mb-2">
@@ -323,7 +323,7 @@ export function Home({ onDownloadResume }) {
         className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
         aria-labelledby="home-about-heading"
       >
-        <AmbientBackground variant="philosophy" showGrain spotlight />
+        <AmbientBackground variant="philosophy" pattern="dots" showGrain spotlight />
         <RadialGlow color="cyan" position="80% 15%" opacity={0.05} />
         <div className="portfolio-container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12" data-reveal>
@@ -407,7 +407,7 @@ export function Home({ onDownloadResume }) {
         className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
         aria-labelledby="learning-heading"
       >
-        <AmbientBackground variant="learning" showGrain spotlight />
+        <AmbientBackground variant="learning" pattern="diagonal" showGrain spotlight />
         <div className="portfolio-container relative z-10">
           <h2
             id="learning-heading"

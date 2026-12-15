@@ -5,7 +5,6 @@ import {
   ABOUT_RETAIL_BRIDGE,
   ABOUT_EDUCATION_CARDS,
   ABOUT_EXPERIENCE_CARDS,
-  ABOUT_TIMELINE_MILESTONES,
   CERTIFICATIONS_DATA,
   DESIGN_PRINCIPLES,
 } from '../data/experience'
@@ -196,8 +195,14 @@ export function About() {
       </section>
 
       {/* Retail & Customer Experience Bridge */}
-      <section className="section-divider py-16 md:py-24" aria-labelledby="retail-bridge-heading">
-        <div className="portfolio-container">
+      <SectionDivider />
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
+        aria-labelledby="retail-bridge-heading"
+      >
+        <AmbientBackground variant="story" pattern="diagonal" showGrain spotlight />
+        <div className="portfolio-container relative z-10">
           <div data-reveal className="max-w-3xl mb-10">
             <p className="text-[11px] uppercase tracking-widest text-[#FF8709] font-medium">
               {ABOUT_RETAIL_BRIDGE.eyebrow}
@@ -232,82 +237,24 @@ export function About() {
         </div>
       </section>
 
-      {/* Education — Where the thinking started */}
-      <section className="section-divider py-16 md:py-24" aria-labelledby="education-heading">
-        <div className="portfolio-container">
+      {/* Experience & Verified Academic Foundation (De-duplicated Single Authoritative Flow) */}
+      <SectionDivider />
+      <section
+        onMouseMove={onMouseMove}
+        className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
+        aria-labelledby="experience-heading"
+      >
+        <AmbientBackground variant="timeline" pattern="dots" showGrain spotlight />
+        <div className="portfolio-container relative z-10">
           <p className="text-[11px] uppercase tracking-widest text-[#0AE448] font-medium">
-            Education
-          </p>
-          <h2
-            id="education-heading"
-            data-reveal
-            className="mt-1 font-display text-2xl sm:text-4xl font-semibold text-[#FFFCE1] mb-8"
-          >
-            Where the thinking started.
-          </h2>
-
-          <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {ABOUT_EDUCATION_CARDS.map((card, idx) => (
-              <article
-                key={card.institution}
-                data-stagger-item
-                className="rounded-2xl bg-[#151817] border border-[#42433D]/80 border-l-4 border-l-[#0AE448] p-5 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="w-8 h-8 rounded-full bg-white text-[#0E100F] flex items-center justify-center">
-                      {idx === 0 ? (
-                        <GraduationCap className="w-4 h-4" aria-hidden="true" />
-                      ) : (
-                        <Award className="w-4 h-4" aria-hidden="true" />
-                      )}
-                    </span>
-                    <span className="rounded-full bg-[#0AE448] px-2.5 py-0.5 text-[10px] font-semibold text-[#0E100F]">
-                      {card.badge}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-lg font-semibold text-[#FFFCE1]">
-                    {card.institution}
-                  </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-[#BBBAA6]">
-                    {card.program}
-                  </p>
-                </div>
-                <p className="mt-4 text-[11px] text-[#BBBAA6]/80">{card.year}</p>
-              </article>
-            ))}
-          </div>
-
-          <div
-            data-reveal
-            style={{
-              background: 'linear-gradient(90deg, #7C3AED 0%, #A855F7 50%, #C084FC 100%)',
-            }}
-            className="mt-6 rounded-2xl px-6 py-5 text-center text-white"
-          >
-            <p className="font-display text-base sm:text-lg font-semibold text-white">
-              Business Logic + User Empathy
-            </p>
-            <p className="mt-1 text-xs sm:text-sm text-white/90">
-              Connecting how products create business value with how real people navigate
-              interfaces.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Experience — Where the work happened */}
-      <section className="section-divider py-16 md:py-24" aria-labelledby="experience-heading">
-        <div className="portfolio-container">
-          <p className="text-[11px] uppercase tracking-widest text-[#0AE448] font-medium">
-            Experience
+            Experience &amp; Credentials
           </p>
           <h2
             id="experience-heading"
             data-reveal
             className="mt-1 font-display text-2xl sm:text-4xl font-semibold text-[#FFFCE1] mb-8"
           >
-            Where the work takes shape.
+            Where practice and education connect.
           </h2>
 
           <div data-stagger-group className="space-y-5">
@@ -315,7 +262,7 @@ export function About() {
               <article
                 key={`${exp.company}-${idx}`}
                 data-stagger-item
-                className="rounded-2xl bg-[#151817] border border-[#42433D]/80 border-l-4 border-l-[#00BAE2] p-6"
+                className="glow-card rounded-2xl bg-[#141716] border border-[#42433D]/80 border-l-4 border-l-[#00BAE2] p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-start gap-3">
@@ -348,7 +295,7 @@ export function About() {
                   {exp.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-[#42433D] px-3 py-1 text-[11px] text-[#BBBAA6]"
+                      className="rounded-full border border-[#42433D] bg-[#0E100F] px-3 py-1 text-[11px] text-[#BBBAA6]"
                     >
                       {tag}
                     </span>
@@ -357,89 +304,66 @@ export function About() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Vertical Timeline */}
-      <section className="section-divider py-16 md:py-24 bg-[#0E100F]" aria-labelledby="about-timeline-heading">
-        <div className="portfolio-container">
-          <p className="text-[11px] uppercase tracking-widest text-[#0AE448] font-medium">
-            Design Journey
-          </p>
-          <h2
-            id="about-timeline-heading"
+          <div
             data-reveal
-            className="mt-1 font-display text-2xl sm:text-4xl font-semibold text-[#FFFCE1] mb-12"
+            style={{
+              background: 'linear-gradient(90deg, #7C3AED 0%, #A855F7 50%, #C084FC 100%)',
+            }}
+            className="mt-6 rounded-2xl px-6 py-5 text-center text-white"
           >
-            How business curiosity grew into design craft.
-          </h2>
+            <p className="font-display text-base sm:text-lg font-semibold text-white">
+              Business Logic + User Empathy
+            </p>
+            <p className="mt-1 text-xs sm:text-sm text-white/90">
+              Connecting how products create business value with how real people navigate
+              interfaces.
+            </p>
+          </div>
 
-          <div className="relative pl-6 sm:pl-0 max-w-3xl" data-stagger-group>
-            {ABOUT_TIMELINE_MILESTONES.map((item, idx) => (
-              <div
-                key={item.year}
-                data-stagger-item
-                className="relative grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 pb-10 last:pb-0"
-              >
-                <div className="sm:col-span-3 flex items-center gap-4">
-                  <span className="font-display text-2xl sm:text-3xl font-bold text-[#FFFCE1]">
-                    {item.year}
+          {/* Degree & Verified Credentials (Single Clean Row) */}
+          <div data-stagger-group className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div
+              data-stagger-item
+              className="glow-card rounded-2xl bg-[#141716] border border-[#42433D]/80 p-5 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="w-7 h-7 rounded-full bg-[#0AE448]/15 text-[#0AE448] flex items-center justify-center">
+                    <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0AE448]">
+                    {ABOUT_EDUCATION_CARDS[0].badge}
                   </span>
                 </div>
-                <div className="sm:col-span-9 relative sm:pl-8">
-                  <span
-                    aria-hidden="true"
-                    className="hidden sm:block absolute left-0 top-2 w-3 h-3 rounded-full bg-[#00BAE2] ring-4 ring-[#00BAE2]/20"
-                  />
-                  {idx < ABOUT_TIMELINE_MILESTONES.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="hidden sm:block absolute left-[5px] top-6 bottom-[-34px] w-[2px] bg-[#00BAE2]/35"
-                    />
-                  )}
-                  <p className="text-[11px] uppercase tracking-wider text-[#00BAE2]">
-                    {item.eyebrow}
-                  </p>
-                  <h3 className="mt-1 font-display text-base sm:text-lg font-semibold text-[#FFFCE1]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs sm:text-sm text-[#BBBAA6] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
+                <h3 className="font-display text-sm font-semibold text-[#FFFCE1]">
+                  {ABOUT_EDUCATION_CARDS[0].institution}
+                </h3>
+                <p className="mt-1 text-xs text-[#BBBAA6]">
+                  {ABOUT_EDUCATION_CARDS[0].program}
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <p className="mt-3 text-[11px] text-[#BBBAA6]/80">
+                {ABOUT_EDUCATION_CARDS[0].year}
+              </p>
+            </div>
 
-      {/* Interactive GSAP-Style Skills & Tool System */}
-      <SkillsShowcase variant="about" />
-
-      {/* Learning & Growth Certifications */}
-      <section className="section-divider py-16 md:py-24" aria-labelledby="about-learning-heading">
-        <div className="portfolio-container">
-          <p className="text-[11px] uppercase tracking-widest text-[#0AE448] font-medium">
-            Learning &amp; Growth
-          </p>
-          <h2
-            id="about-learning-heading"
-            data-reveal
-            className="mt-1 font-display text-2xl sm:text-4xl font-semibold text-[#FFFCE1] mb-8"
-          >
-            Continuous learning and verified credentials.
-          </h2>
-
-          <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {CERTIFICATIONS_DATA.map((cert) => (
               <div
                 key={cert.issuer}
                 data-stagger-item
-                className="glow-card rounded-2xl border border-[#42433D]/80 bg-[#141716] p-5 flex flex-col justify-between"
+                className="glow-card rounded-2xl bg-[#141716] border border-[#42433D]/80 p-5 flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[11px] font-semibold text-[#00BAE2]">{cert.year}</span>
-                  <h3 className="mt-1 font-display text-base font-semibold text-[#FFFCE1]">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="w-7 h-7 rounded-full bg-[#00BAE2]/15 text-[#00BAE2] flex items-center justify-center">
+                      <Award className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <span className="text-[10px] font-mono font-semibold text-[#00BAE2]">
+                      {cert.year}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-sm font-semibold text-[#FFFCE1]">
                     {cert.title}
                   </h3>
                   <p className="mt-1 text-xs text-[#BBBAA6]">{cert.issuer}</p>
@@ -449,6 +373,10 @@ export function About() {
           </div>
         </div>
       </section>
+
+      {/* Core Capabilities & Craft Tools */}
+      <SectionDivider />
+      <SkillsShowcase variant="about" />
 
       {/* Principles */}
       <SectionDivider />

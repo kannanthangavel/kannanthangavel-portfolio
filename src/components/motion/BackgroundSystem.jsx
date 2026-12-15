@@ -1,7 +1,7 @@
 /**
- * Atmospheric Noise-Gradient & Intersection Architecture.
- * Layers calibrated multi-stop gradient washes, fine fractal grain, optional grid cues,
- * and pointer-reactive spotlight intersections across every portfolio section.
+ * Atmospheric Noise-Gradient, Geometric Pattern & Intersection Architecture.
+ * Layers calibrated multi-stop gradient washes, architectural geometric patterns,
+ * matte fractal grain, and pointer-reactive spotlight intersections across sections.
  */
 
 export function RadialGlow({
@@ -63,19 +63,26 @@ export function AnimatedGradient({ variant = 'hero', className = '' }) {
   )
 }
 
-export function AnimatedGrid({ opacity = 0.24, className = '' }) {
+export function AnimatedGrid({ opacity = 0.28, pattern = 'grid', className = '' }) {
+  const patternClass =
+    pattern === 'dots'
+      ? 'bg-pattern-dots'
+      : pattern === 'diagonal'
+      ? 'bg-pattern-diagonal'
+      : 'bg-subtle-architecture'
+
   return (
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 ${className}`}
       style={{
         opacity,
-        maskImage: 'radial-gradient(ellipse 78% 68% at 50% 30%, black 22%, transparent 92%)',
+        maskImage: 'radial-gradient(ellipse 80% 72% at 50% 42%, black 26%, transparent 94%)',
         WebkitMaskImage:
-          'radial-gradient(ellipse 78% 68% at 50% 30%, black 22%, transparent 92%)',
+          'radial-gradient(ellipse 80% 72% at 50% 42%, black 26%, transparent 94%)',
       }}
     >
-      <div className="w-full h-full bg-subtle-architecture" />
+      <div className={`w-full h-full ${patternClass}`} />
     </div>
   )
 }
@@ -114,10 +121,6 @@ export function FloatingLight({ tone = 'green', className = '' }) {
   )
 }
 
-/**
- * Architectural section intersection rule with corner crosshair ticks & central
- * scroll-rotating GSAP intersection node. Zero overlapping text across lines.
- */
 export function SectionDivider({ subtle = false }) {
   return (
     <div aria-hidden="true" className="relative portfolio-container">
@@ -162,6 +165,7 @@ export function BackgroundTransition({ toSurface = '#0E100F', className = '' }) 
 export function AmbientBackground({
   variant = 'hero',
   showGrid = false,
+  pattern = 'grid',
   showGrain = true,
   spotlight = false,
   className = '',
@@ -173,7 +177,9 @@ export function AmbientBackground({
     >
       <AnimatedGradient variant={variant} />
       {spotlight && <div className="spotlight-glow-layer absolute inset-0" />}
-      {showGrid && <AnimatedGrid opacity={0.22} />}
+      {(showGrid || pattern !== 'grid') && (
+        <AnimatedGrid pattern={pattern} opacity={pattern === 'dots' ? 0.42 : 0.28} />
+      )}
       {showGrain && <GrainOverlay opacity={0.065} />}
     </div>
   )

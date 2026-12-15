@@ -3,6 +3,7 @@ import { Bell, Clock, MapPin, PackageCheck } from 'lucide-react'
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
+import { CaseStudyTradeoffsSection } from '../../components/case-study/CaseStudyTradeoffsSection'
 import { ContactSection } from '../../components/common/ContactSection'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -204,6 +205,30 @@ export function AmazonOutForDeliveryRedesign() {
         </div>
       </section>
 
+      <CaseStudyTradeoffsSection
+        accentColor="#FF8709"
+        headline="Reducing post-dispatch customer anxiety inside existing e-commerce tracking patterns."
+        decisions={[
+          {
+            title: 'Promoting Time-Window Hierarchy to the Top Card',
+            decision:
+              'Moved the clearest expected handoff cue above secondary order metadata so customers confirm delivery timing in a two-second glance.',
+            constraint: 'Must integrate naturally inside familiar mobile order-tracking mental models.',
+          },
+          {
+            title: 'Progressive Milestone Progress Without Map Overload',
+            decision:
+              'Used clean linear stage clarity and plain delivery instructions rather than cluttering low-bandwidth screens with heavy live map controls.',
+            constraint: 'Preserve fast loading while removing “Arriving today” vagueness.',
+          },
+          {
+            title: 'Actionable Handoff Details Always Within Reach',
+            decision:
+              'Surfaced drop-off instructions and courier contact cues alongside active status so users plan absences without digging into sub-menus.',
+            constraint: 'Respect existing notification habits without spamming alerts.',
+          },
+        ]}
+      />
       <CaseStudyNavigation currentSlug={project.slug} />
       <ContactSection />
     </div>

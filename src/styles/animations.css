@@ -1,4 +1,4 @@
-/* Precision animation curves, noise textures & pointer-reactive spotlights */
+/* Precision animation curves, geometric pattern textures, solar orbit motion & spotlight glow */
 .pill-btn {
   transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.25s ease,
@@ -68,6 +68,7 @@
   transform: scale(1.03);
 }
 
+/* Architectural Geometric Patterns (Dark & Light Adaptive) */
 .bg-subtle-architecture {
   background-image:
     linear-gradient(to right, rgba(255, 252, 225, 0.05) 1px, transparent 1px),
@@ -81,7 +82,36 @@ html.light .bg-subtle-architecture {
     linear-gradient(to bottom, rgba(14, 16, 15, 0.055) 1px, transparent 1px);
 }
 
-/* Tactile fine fractal noise grain to eliminate gradient banding and give surfaces organic depth */
+.bg-pattern-dots {
+  background-image: radial-gradient(rgba(255, 252, 225, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+html.light .bg-pattern-dots {
+  background-image: radial-gradient(rgba(14, 16, 15, 0.15) 1px, transparent 1px);
+}
+
+.bg-pattern-diagonal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 252, 225, 0.035) 0px,
+    rgba(255, 252, 225, 0.035) 1px,
+    transparent 1px,
+    transparent 22px
+  );
+}
+
+html.light .bg-pattern-diagonal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(14, 16, 15, 0.04) 0px,
+    rgba(14, 16, 15, 0.04) 1px,
+    transparent 1px,
+    transparent 22px
+  );
+}
+
+/* Tactile fine fractal noise grain to give gradients matte editorial depth */
 .bg-film-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
   background-size: 160px 160px;
@@ -102,7 +132,7 @@ html.light .bg-film-grain {
 .spotlight-glow-layer {
   background: radial-gradient(
     460px circle at var(--spot-x) var(--spot-y),
-    rgba(10, 228, 72, 0.085),
+    rgba(10, 228, 72, 0.09),
     rgba(0, 186, 226, 0.04) 44%,
     transparent 74%
   );
@@ -116,6 +146,66 @@ html.light .spotlight-glow-layer {
     rgba(0, 186, 226, 0.06) 44%,
     transparent 74%
   );
+}
+
+/* Announcement bar subtle diagonal shimmer sweep */
+@keyframes announcementSheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+
+.announcement-sheen {
+  animation: announcementSheen 6.5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+/* Solar System Planetary Orbit Animations */
+@keyframes orbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.solar-orbit-cw {
+  transform-origin: center;
+  animation: orbitCW 18s linear infinite;
+}
+
+.solar-orbit-ccw {
+  transform-origin: center;
+  animation: orbitCCW 26s linear infinite;
+}
+
+.solar-orbit-outer {
+  transform-origin: center;
+  animation: orbitCW 34s linear infinite;
+}
+
+.solar-stage:hover .solar-orbit-cw {
+  animation-duration: 7s;
+}
+
+.solar-stage:hover .solar-orbit-ccw {
+  animation-duration: 10s;
+}
+
+.solar-stage:hover .solar-orbit-outer {
+  animation-duration: 13s;
 }
 
 @keyframes slowAmbientShift {
@@ -181,7 +271,11 @@ html.light .spotlight-glow-layer {
   }
   .ambient-slow-drift,
   .scroll-line-pulse,
-  .availability-pulse {
+  .availability-pulse,
+  .announcement-sheen,
+  .solar-orbit-cw,
+  .solar-orbit-ccw,
+  .solar-orbit-outer {
     animation: none !important;
   }
 }

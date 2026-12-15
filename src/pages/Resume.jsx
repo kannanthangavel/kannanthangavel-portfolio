@@ -18,6 +18,7 @@ import { ContactSection } from '../components/common/ContactSection'
 import { MagneticWrap } from '../components/common/MagneticWrap'
 import { AmbientBackground, RadialGlow, SectionDivider } from '../components/motion'
 import { RESUME_DATA } from '../data/resume'
+import { PROFILE_DATA } from '../data/profile'
 import { SITE_META } from '../data/navigation'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -294,13 +295,35 @@ export function Resume({ onDownloadResume }) {
                 <Wrench className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Tools and Technologies</span>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {RESUME_DATA.tools.map((tool) => (
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                {PROFILE_DATA.tools.map((tool) => (
+                  <div
+                    key={tool.name}
+                    className="rounded-xl border border-[#42433D]/70 bg-[#0E100F] px-2.5 py-3 flex flex-col items-center justify-center gap-1.5 text-center"
+                  >
+                    <div
+                      style={{ backgroundColor: tool.bg, color: tool.fg }}
+                      className="w-8 h-8 rounded-lg flex items-center justify-center border border-black/15"
+                    >
+                      {tool.iconSrc ? (
+                        <img src={tool.iconSrc} alt={tool.name} className="w-5 h-5 object-contain" />
+                      ) : (
+                        <span className="text-[11px] font-bold">{tool.short}</span>
+                      )}
+                    </div>
+                    <span className="text-[11px] font-medium text-[#FFFCE1]">
+                      {tool.name.replace('Adobe ', '')}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {['HTML & CSS', 'React & Tailwind Familiarity'].map((tech) => (
                   <span
-                    key={tool}
+                    key={tech}
                     className="rounded-full border border-[#00BAE2]/40 bg-[#00BAE2]/10 px-3.5 py-1 text-xs font-medium text-[#A6EFFF]"
                   >
-                    {tool}
+                    {tech}
                   </span>
                 ))}
               </div>

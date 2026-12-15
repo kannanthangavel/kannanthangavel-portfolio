@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { PROFILE_DATA } from '../../data/profile'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useSpotlight } from '../../hooks/useSpotlight'
@@ -8,14 +8,13 @@ import { AmbientBackground } from '../motion/BackgroundSystem'
 export function DesignStatement() {
   const sectionRef = useRef(null)
   const pinStageRef = useRef(null)
-  const progressBarRef = useRef(null)
+  const textLayerRef = useRef(null)
+  const patternLayerRef = useRef(null)
   const lineRefs = useRef([])
   const prefersReducedMotion = useReducedMotion()
-  const { onMouseMove } = useSpotlight()
-  const [activeLine, setActiveLine] = useState(0)
+  const { onMouseMove: handleSpotlightMove } = useSpotlight()
 
   const lines = PROFILE_DATA.statementSequence
-  const inDesignPhase = activeLine >= 3
 
   useEffect(() => {
     if (!sectionRef.current || prefersReducedMotion) return undefined
@@ -26,56 +25,54 @@ export function DesignStatement() {
       const items = lineRefs.current.filter(Boolean)
       if (!items.length || !pinStageRef.current) return undefined
 
-      gsap.set(items[0], { opacity: 1, y: 0 })
-      gsap.set(items.slice(1), { opacity: 0, y: 20 })
-
-      if (progressBarRef.current) {
-        gsap.set(progressBarRef.current, { scaleY: 1 / items.length })
-      }
+      gsap.set(items[0], { opacity: 1, y: 0, scale: 1 })
+      gsap.set(items.slice(1), { opacity: 0, y: 40, scale: 0.96 })
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: pinStageRef.current,
           start: 'top 76px',
-          end: `+=${items.length * 320}`,
-          scrub: 0.4,
+          end: `+=${items.length * 290}`,
+          scrub: 0.45,
           pin: true,
           anticipatePin: 1,
-          onUpdate: (self) => {
-            const idx = Math.min(
-              items.length - 1,
-              Math.floor(self.progress * items.length)
-            )
-            setActiveLine(idx)
-            if (progressBarRef.current) {
-              const ratio = Math.max(1 / items.length, self.progress)
-              gsap.set(progressBarRef.current, { scaleY: ratio })
-            }
-          },
         },
       })
 
-      tl.to({}, { duration: 0.25 })
+      if (patternLayerRef.current) {
+        tl.to(
+          patternLayerRef.current,
+          { yPercent: -10, scale: 1.04, ease: 'none', duration: items.length * 0.65 },
+          0
+        )
+      }
+
+      tl.to({}, { duration: 0.22 }, 0)
 
       items.slice(1).forEach((nextEl, idx) => {
         const currentEl = items[idx]
-        tl.to(currentEl, {
-          opacity: 0,
-          y: -16,
-          duration: 0.28,
-          ease: 'power2.in',
-        })
-          .to(
-            nextEl,
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.36,
-              ease: 'power3.out',
-            },
-            '>'
-          )
-          .to({}, { duration: 0.38 })
+        const stepPos = 0.25 + idx * 0.62
+        tl.to(
+          currentEl,
+          {
+            opacity: 0,
+            y: -38,
+            scale: 0.97,
+            duration: 0.24,
+            ease: 'power2.in',
+          },
+          stepPos
+        ).to(
+          nextEl,
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.3,
+            ease: 'power3.out',
+          },
+          stepPos + 0.16
+        )
       })
 
       return () => {
@@ -90,18 +87,17 @@ export function DesignStatement() {
         if (idx === 0) return
         gsap.fromTo(
           el,
-          { opacity: 0, y: 20 },
+          { opacity: 0, y: 22 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.65,
+            duration: 0.55,
             ease: 'power3.out',
             clearProps: 'transform',
             scrollTrigger: {
               trigger: el,
-              start: 'top 86%',
+              start: 'top 92%',
               once: true,
-              onEnter: () => setActiveLine(idx),
             },
           }
         )
@@ -111,40 +107,61 @@ export function DesignStatement() {
     return () => mm.revert()
   }, [prefersReducedMotion, lines.length])
 
+  const handlePointerMove = (e) => {
+    handleSpotlightMove(e)
+    if (prefersReducedMotion || !textLayerRef.current) return
+    if (typeof window !== 'undefined' && !window.matchMedia('(any-pointer: fine)').matches) return
+
+    const rect = e.currentTarget.getBoundingClientRect()
+    const offsetX = ((e.clientX - rect.left) / rect.width - 0.5) * 18
+    const offsetY = ((e.clientY - rect.top) / rect.height - 0.5) * 14
+
+    gsap.to(textLayerRef.current, {
+      x: offsetX,
+      y: offsetY,
+      duration: 0.6,
+      ease: 'power2.out',
+      overwrite: 'auto',
+    })
+  }
+
+  const handlePointerLeave = () => {
+    if (!textLayerRef.current) return
+    gsap.to(textLayerRef.current, {
+      x: 0,
+      y: 0,
+      duration: 0.7,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    })
+  }
+
   return (
     <section
       ref={sectionRef}
-      onMouseMove={onMouseMove}
+      onMouseMove={handlePointerMove}
+      onMouseLeave={handlePointerLeave}
       aria-label="Personal Story"
-      className="spotlight-surface relative overflow-hidden bg-[#0E100F] py-12 md:py-0"
+      className="spotlight-surface relative overflow-hidden bg-[#0E100F] py-14 md:py-0"
     >
-      <AmbientBackground variant="story" showGrain spotlight />
+      <div
+        ref={patternLayerRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-y-12 inset-x-0"
+      >
+        <AmbientBackground variant="story" pattern="dots" showGrain spotlight />
+      </div>
+
       <div
         ref={pinStageRef}
         className="portfolio-container relative z-10 md:min-h-[calc(100vh-76px)] flex flex-col items-center justify-center py-16 md:py-12"
       >
-        <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#42433D]/70 bg-[#141716] px-4 py-1.5 text-[11px] font-mono">
-          <span className="text-[#FF8709] font-semibold">2020 · Business</span>
-          <span className="w-8 h-[1.5px] bg-[#42433D] relative overflow-hidden inline-block">
-            <span
-              className="block h-full bg-gradient-to-r from-[#FF8709] to-[#0AE448] transition-all duration-300"
-              style={{ width: `${((activeLine + 1) / lines.length) * 100}%` }}
-            />
-          </span>
-          <span
-            className={`font-semibold transition-colors duration-300 ${
-              inDesignPhase ? 'text-[#0AE448]' : 'text-[#BBBAA6]'
-            }`}
-          >
-            UI/UX Design
-          </span>
-        </div>
-
         <div
+          ref={textLayerRef}
           className={`w-full max-w-4xl mx-auto text-center ${
             prefersReducedMotion
               ? 'space-y-12'
-              : 'space-y-20 md:space-y-0 md:grid md:place-items-center md:pr-12'
+              : 'space-y-16 md:space-y-0 md:grid md:place-items-center'
           }`}
         >
           {lines.map((sentence, idx) => {
@@ -165,23 +182,6 @@ export function DesignStatement() {
             )
           })}
         </div>
-
-        {!prefersReducedMotion && (
-          <div
-            aria-hidden="true"
-            className="hidden md:flex flex-col items-center gap-3 absolute right-8 top-1/2 -translate-y-1/2"
-          >
-            <span className="text-[11px] font-mono text-[#0AE448] tracking-wider">
-              0{activeLine + 1} / 0{lines.length}
-            </span>
-            <div className="w-[2px] h-36 rounded-full bg-[#42433D]/55 overflow-hidden">
-              <div
-                ref={progressBarRef}
-                className="w-full h-full origin-top rounded-full bg-gradient-to-b from-[#0AE448] to-[#00BAE2]"
-              />
-            </div>
-          </div>
-        )}
       </div>
     </section>
   )

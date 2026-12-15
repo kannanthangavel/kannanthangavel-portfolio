@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { ProjectVisualPreview } from './ProjectVisualPreview'
-import { RadialGlow } from '../motion'
+import { AmbientBackground, RadialGlow } from '../motion'
 
 export function CaseStudyHero({
   project,
@@ -20,7 +20,8 @@ export function CaseStudyHero({
 
   return (
     <section className="relative overflow-hidden pt-8 pb-16 md:pb-20 bg-[#0E100F]">
-      <RadialGlow color={glowColor} position="60% 10%" opacity={0.055} />
+      <AmbientBackground variant="projects" pattern="dots" showGrain />
+      <RadialGlow color={glowColor} position="60% 10%" opacity={0.075} />
       <div className="portfolio-container relative z-10">
         <nav
           aria-label="Breadcrumb"

@@ -3,6 +3,7 @@ import { BookOpen, GraduationCap, LayoutTemplate, Sparkles } from 'lucide-react'
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
+import { CaseStudyTradeoffsSection } from '../../components/case-study/CaseStudyTradeoffsSection'
 import { ProjectGallery } from '../../components/case-study/ProjectGallery'
 import { ContactSection } from '../../components/common/ContactSection'
 import { usePageMeta } from '../../hooks/usePageMeta'
@@ -177,6 +178,30 @@ export function SanLmsLandingPage() {
         </div>
       </section>
 
+      <CaseStudyTradeoffsSection
+        accentColor="#00BAE2"
+        headline="Making institutional LMS software feel welcoming to both administrators and learners."
+        decisions={[
+          {
+            title: 'Clear Role Separation Between Admin & Learner Workflows',
+            decision:
+              'Dedicated separate scannable modules for attendance/reporting oversight and student coursework navigation instead of mixing audiences in one hero paragraph.',
+            constraint: 'Both school leaders and students evaluate the software from different needs.',
+          },
+          {
+            title: 'Airy Spacing & Approachable Palette Over Dense Feature Grids',
+            decision:
+              'Used clean sky-blue tonal separation and generous card padding so non-technical educators feel confident exploring capabilities.',
+            constraint: 'First-time EdTech adopters hesitate when UI previews look overly technical.',
+          },
+          {
+            title: 'Progressive Demo Conversion Flow',
+            decision:
+              'Placed low-friction Demo Request touchpoints cleanly at the opening fold and post-overview close.',
+            constraint: 'Educators prefer understanding core modules before scheduling a walkthrough.',
+          },
+        ]}
+      />
       <CaseStudyNavigation currentSlug={project.slug} />
       <ContactSection />
     </div>

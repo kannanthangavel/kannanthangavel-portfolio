@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from 'react'
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
+import { CaseStudyTradeoffsSection } from '../../components/case-study/CaseStudyTradeoffsSection'
 import { ContactSection } from '../../components/common/ContactSection'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -176,6 +177,31 @@ export function CareerConnectIdentity() {
         </div>
       </section>
 
+      <CaseStudyTradeoffsSection
+        accentColor="#F100CB"
+        pattern="diagonal"
+        headline="Engineering a brand mark that stays sharp from 16px favicons to web headers."
+        decisions={[
+          {
+            title: 'Geometric Interlocking Monogram Over Intricate Illustrations',
+            decision:
+              'Built thick, balanced dual “C” geometry with controlled stroke weights so the logo stays unmistakable inside compact mobile navbars.',
+            constraint: 'Fine decorative marks blur at 16px–24px product UI sizes.',
+          },
+          {
+            title: 'Tested Parity Across Light & Dark Product Surfaces',
+            decision:
+              'Verified brand cobalt-violet contrast ratios over both #F5F6FA web surfaces and deep #0D0D1A dark headers during identity exploration.',
+            constraint: 'Modern hiring platforms operate across multi-surface marketing and dashboard views.',
+          },
+          {
+            title: 'Tokenized Accent System Ready for Product UI Alignment',
+            decision:
+              'Connected primary brand swatches directly to button states, focus indicators, and badge semantics across screens.',
+            constraint: 'Preventing marketing visuals from clashing with application UI hierarchy.',
+          },
+        ]}
+      />
       <CaseStudyNavigation currentSlug={project.slug} />
       <ContactSection />
     </div>

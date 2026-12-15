@@ -3,6 +3,7 @@ import { Eye, Sparkles, Type } from 'lucide-react'
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
+import { CaseStudyTradeoffsSection } from '../../components/case-study/CaseStudyTradeoffsSection'
 import { ContactSection } from '../../components/common/ContactSection'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -185,6 +186,30 @@ export function SunGroupHeroRedesign() {
         </div>
       </section>
 
+      <CaseStudyTradeoffsSection
+        accentColor="#FF8709"
+        headline="Re-architecting the opening fold around immediate comprehension and CTA clarity."
+        decisions={[
+          {
+            title: 'Eliminating Competing Visual Clutter Above the Fold',
+            decision:
+              'Replaced overlapping background banners and dense sub-navigation links with one primary statement, supporting context, and a singular CTA.',
+            constraint: 'First-time visitors needed instant orientation without scrolling down first.',
+          },
+          {
+            title: 'Typographic Scale Contrast & Controlled Surface Darkening',
+            decision:
+              'Introduced clean overlay scrims behind display headings so text legibility never fluctuates across hero media backgrounds.',
+            constraint: 'Variable brand photography otherwise lowers contrast ratios unpredictably.',
+          },
+          {
+            title: 'Mobile-Safe Responsive Stacking From 320px Upward',
+            decision:
+              'Restructured asymmetric desktop hero weights into clean single-column mobile flow preserving headline prominence above CTAs.',
+            constraint: 'Legacy absolute-positioned hero accents overlapped on narrow viewports.',
+          },
+        ]}
+      />
       <CaseStudyNavigation currentSlug={project.slug} />
       <ContactSection />
     </div>

@@ -3,6 +3,7 @@ import { Power, ShieldAlert, Sliders, Smartphone } from 'lucide-react'
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
+import { CaseStudyTradeoffsSection } from '../../components/case-study/CaseStudyTradeoffsSection'
 import { ContactSection } from '../../components/common/ContactSection'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -176,6 +177,31 @@ export function MobileMotorControllerApp() {
         </div>
       </section>
 
+      <CaseStudyTradeoffsSection
+        accentColor="#0AE448"
+        pattern="diagonal"
+        headline="Designing fail-safe mobile hardware control under real field constraints."
+        decisions={[
+          {
+            title: 'High-Contrast Explicit State Labels Over Minimal Icons',
+            decision:
+              'Replaced ambiguous toggle switches with distinct color-coded state panels and explicit Start/Stop language readable in outdoor glare.',
+            constraint: 'Misreading whether an industrial motor is running creates operational risk.',
+          },
+          {
+            title: 'Lower-Half Thumb Zone Primary Triggers',
+            decision:
+              'Anchored core hardware controls in the lower third of the viewport while keeping telemetry at the top for safe one-handed operation.',
+            constraint: 'Field operators frequently hold equipment or stand while checking runtime.',
+          },
+          {
+            title: 'Touch Separation to Guard Against Accidental Taps',
+            decision:
+              'Increased padding between primary state actions and secondary timer presets to avoid unintended triggering on bumpy job sites.',
+            constraint: 'Compact phone viewports still require fast visual status confirmation.',
+          },
+        ]}
+      />
       <CaseStudyNavigation currentSlug={project.slug} />
       <ContactSection />
     </div>

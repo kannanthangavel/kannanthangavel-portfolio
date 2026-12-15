@@ -3,6 +3,7 @@ import { Layers, Monitor, Smartphone, Tablet } from 'lucide-react'
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
+import { CaseStudyTradeoffsSection } from '../../components/case-study/CaseStudyTradeoffsSection'
 import { ProjectGallery } from '../../components/case-study/ProjectGallery'
 import { ContactSection } from '../../components/common/ContactSection'
 import { usePageMeta } from '../../hooks/usePageMeta'
@@ -318,6 +319,31 @@ export function SanTechnovationRedesign() {
         </div>
       </section>
 
+      <CaseStudyTradeoffsSection
+        accentColor="#00BAE2"
+        pattern="diagonal"
+        headline="Organizing multi-disciplinary B2B engineering without cognitive overload."
+        decisions={[
+          {
+            title: 'Modular Service Taxonomy Over Long Monolithic Scrolling',
+            decision:
+              'Grouped Web Platforms, Automation, Embedded Systems, and IoT into distinct entry points so procurement leads locate their exact domain within two clicks.',
+            constraint: 'Enterprise buyers arrive with specific technical requirements, not general curiosity.',
+          },
+          {
+            title: 'Persistent Consultation Anchors Across Technical Depth',
+            decision:
+              'Kept predictable inquiry CTAs anchored at key decision seams rather than hiding contact actions strictly inside the footer.',
+            constraint: 'Balancing scannable education with clear B2B lead routing.',
+          },
+          {
+            title: 'Responsive Parity Without Sacrificing Specs',
+            decision:
+              'Structured comparison cards into adaptive breakpoints so technical capabilities stack cleanly on tablet and mobile viewports.',
+            constraint: 'Engineering stakeholders frequently share links across mobile devices.',
+          },
+        ]}
+      />
       <CaseStudyNavigation currentSlug={project.slug} />
       <ContactSection />
     </div>

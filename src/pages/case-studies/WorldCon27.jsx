@@ -3,6 +3,7 @@ import { Calendar, Globe, Layers, MapPin, Megaphone, Sparkles, Ticket, FileText,
 import { PROJECTS_DATA } from '../../data/projects'
 import { CaseStudyHero } from '../../components/case-study/CaseStudyHero'
 import { CaseStudyNavigation } from '../../components/case-study/CaseStudyNavigation'
+import { CaseStudyTradeoffsSection } from '../../components/case-study/CaseStudyTradeoffsSection'
 import { ContactSection } from '../../components/common/ContactSection'
 import { AssetFrame } from '../../components/common/AssetFrame'
 import { resolvePortfolioAsset } from '../../utils/assetLoader'
@@ -281,7 +282,7 @@ export function WorldCon27() {
                   onClick={() => {
                     if (!didDragMoveRef.current) setLightboxSlot(slot)
                   }}
-                  className="w-full text-left cursor-pointer focus-visible:outline-none"
+                  className="block w-full text-left cursor-pointer focus-visible:outline-none"
                 >
                   <div data-image-reveal className="relative overflow-hidden">
                     <AssetFrame
@@ -296,7 +297,15 @@ export function WorldCon27() {
                       <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
                   </div>
-                  <figcaption className="p-4 border-t border-[#42433D]/50 flex items-center justify-between gap-2.5">
+                </button>
+                <figcaption className="p-4 border-t border-[#42433D]/50 flex items-center justify-between gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!didDragMoveRef.current) setLightboxSlot(slot)
+                    }}
+                    className="flex w-full items-center justify-between gap-2.5 text-left cursor-pointer focus-visible:outline-none"
+                  >
                     <span className="flex items-center gap-2.5">
                       <FileText className="w-4 h-4 text-[#00BAE2] shrink-0" aria-hidden="true" />
                       <span className="text-xs sm:text-sm font-medium text-[#FFFCE1] group-hover:text-[#0AE448] transition-colors">
@@ -304,8 +313,8 @@ export function WorldCon27() {
                       </span>
                     </span>
                     <span className="text-[11px] font-mono text-[#BBBAA6]">Inspect</span>
-                  </figcaption>
-                </button>
+                  </button>
+                </figcaption>
               </figure>
             ))}
           </div>
@@ -408,6 +417,30 @@ export function WorldCon27() {
         </div>
       )}
 
+      <CaseStudyTradeoffsSection
+        accentColor="#0AE448"
+        headline="Coordinating international medical authority across web and campaign assets."
+        decisions={[
+          {
+            title: 'Structured Track-First Information Over Poster Clutter',
+            decision:
+              'Prioritized clear venue orientation (NIMHANS Convention Centre, March 18–21, 2027), registration actions, and committee trust signals above promotional banners.',
+            constraint: 'International surgeons evaluate summit credibility quickly before booking travel.',
+          },
+          {
+            title: 'Unified Token System Across Flyers, Social & Web',
+            decision:
+              'Locked core color values, emblem clearspace, and date typography rules early so marketing campaigns and developer web layouts stayed visually cohesive.',
+            constraint: 'High-volume deliverables across print and digital timelines.',
+          },
+          {
+            title: 'Explicit Scope Transparency Across Ongoing Phases',
+            decision:
+              'Separated completed creative direction and deliverable systems from live development and event-day milestones honestly.',
+            constraint: 'Multi-stakeholder coordination leading toward the 2027 summit.',
+          },
+        ]}
+      />
       <CaseStudyNavigation currentSlug={project.slug} />
       <ContactSection />
     </div>
