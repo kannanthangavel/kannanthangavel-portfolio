@@ -25,7 +25,8 @@ export function AssetFrame({
         <img
           src={src}
           alt={alt}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           onError={() => setHasError(true)}
           className={imgClassName}
         />

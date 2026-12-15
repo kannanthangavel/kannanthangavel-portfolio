@@ -8,8 +8,8 @@ export const PROFILE_DATA = {
   hero: {
     headline: 'Design shaped by how real people actually decide.',
     intro:
-      "I'm Kannan Thangavel, a UI/UX and Product Designer shaping web platforms, job portals, and connected utilities around clear human behavior. Grounded in business and retail sales experience, I focus on interfaces that remove hesitation and help users move forward with confidence.",
-    primaryCta: 'Explore My Work',
+      "I'm Kannan Thangavel, a UI/UX & Product Designer simplifying hiring platforms, enterprise web architecture, and connected tools—bridging real business and customer insight with structured digital execution.",
+    primaryCta: 'Explore Case Studies',
     secondaryCta: 'Download Resume',
     scrollLabel: 'Scroll to explore',
   },
@@ -82,12 +82,12 @@ export const PROFILE_DATA = {
     },
   ],
   tools: [
-    { name: 'Figma', short: 'Fg', bg: '#1E1E1E', fg: '#FFFFFF', iconSrc: resolvePortfolioAsset('icons/figma.svg') },
-    { name: 'FigJam', short: 'Fj', bg: '#A259FF', fg: '#FFFFFF', iconSrc: resolvePortfolioAsset('icons/figma.svg') },
-    { name: 'Adobe XD', short: 'Xd', bg: '#470137', fg: '#FF61F6', iconSrc: resolvePortfolioAsset('icons/xd.svg') },
-    { name: 'Adobe Photoshop', short: 'Ps', bg: '#001E36', fg: '#31A8FF', iconSrc: resolvePortfolioAsset('icons/ps.svg') },
-    { name: 'Adobe Illustrator', short: 'Ai', bg: '#330000', fg: '#FF9A00', iconSrc: resolvePortfolioAsset('icons/ai.svg') },
-    { name: 'Notion', short: 'N', bg: '#191919', fg: '#FFFFFF', iconSrc: resolvePortfolioAsset('icons/notion.svg') },
+    { name: 'Figma', short: 'Fg', role: 'Interface & Systems', bg: '#1E1E1E', fg: '#FFFFFF', iconSrc: resolvePortfolioAsset('icons/figma.svg') },
+    { name: 'FigJam', short: 'Fj', role: 'Flows & Workshops', bg: '#A259FF', fg: '#FFFFFF', iconSrc: resolvePortfolioAsset('icons/figjam.svg') },
+    { name: 'Adobe XD', short: 'Xd', role: 'Screen Prototyping', bg: '#470137', fg: '#FF61F6', iconSrc: resolvePortfolioAsset('icons/xd.svg') },
+    { name: 'Adobe Photoshop', short: 'Ps', role: 'Visual Mockups', bg: '#001E36', fg: '#31A8FF', iconSrc: resolvePortfolioAsset('icons/ps.svg') },
+    { name: 'Adobe Illustrator', short: 'Ai', role: 'Brand & Vectors', bg: '#330000', fg: '#FF9A00', iconSrc: resolvePortfolioAsset('icons/ai.svg') },
+    { name: 'Notion', short: 'N', role: 'Research & Specs', bg: '#191919', fg: '#FFFFFF', iconSrc: resolvePortfolioAsset('icons/notion.svg') },
   ],
   letsTalk: {
     heading: 'Have a problem worth solving?',

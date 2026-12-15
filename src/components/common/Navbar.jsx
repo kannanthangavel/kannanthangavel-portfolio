@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { NAV_LINKS, SITE_META } from '../../data/navigation'
 import { BrandLogo } from './BrandLogo'
 import { MagneticWrap } from './MagneticWrap'
@@ -11,7 +11,7 @@ const LETS_BUILD_MAILTO = `mailto:${SITE_META.email}?subject=${encodeURIComponen
   "Let's Build — Project / Role Inquiry"
 )}`
 
-export function Navbar({ forceProjectsActive = false }) {
+export function Navbar({ forceProjectsActive = false, theme = 'dark', onToggleTheme }) {
   const [openForPath, setOpenForPath] = useState(null)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
@@ -110,7 +110,23 @@ export function Navbar({ forceProjectsActive = false }) {
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          {onToggleTheme && (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="pill-btn inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#42433D] bg-[#141716] text-[#FFFCE1] hover:border-[#0AE448] hover:text-[#0AE448] cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
+          )}
+
           <MagneticWrap>
             <a
               href={LETS_BUILD_MAILTO}

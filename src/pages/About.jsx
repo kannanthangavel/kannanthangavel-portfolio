@@ -9,8 +9,8 @@ import {
   CERTIFICATIONS_DATA,
   DESIGN_PRINCIPLES,
 } from '../data/experience'
-import { ABOUT_SKILLS_SNAPSHOT } from '../data/skills'
 import { ContactSection } from '../components/common/ContactSection'
+import { SkillsShowcase } from '../components/common/SkillsShowcase'
 import { RadialGlow } from '../components/motion'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -76,20 +76,18 @@ export function About() {
             <img
               src={ABOUT_STORY.heroImageSrc}
               alt=""
-              className="w-full max-w-6xl h-full object-cover object-center opacity-45"
+              data-parallax-y="40"
+              className="w-full max-w-6xl h-full object-cover object-center opacity-40"
             />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'radial-gradient(ellipse at 50% 62%, rgba(14,16,15,0.68) 0%, rgba(14,16,15,0.22) 55%, rgba(14,16,15,0.92) 100%)',
-              }}
-            />
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0E100F] to-transparent" />
+            <div className="about-hero-scrim absolute inset-0" />
+            <div className="about-hero-fade absolute inset-x-0 bottom-0 h-24" />
           </div>
         )}
 
-        <div className="portfolio-container relative z-10 flex flex-col items-center text-center">
+        <div
+          data-parallax-y="-20"
+          className="portfolio-container relative z-10 flex flex-col items-center text-center"
+        >
           {/* 4-petal yellow geometric mark from Figma About hero */}
           <div data-hero-action className="mb-6">
             <svg
@@ -113,7 +111,7 @@ export function About() {
           >
             {ABOUT_STORY.heroTitle}
           </h1>
-          <p data-hero-sub className="mt-3 text-sm sm:text-base text-[#BBBAA6]">
+          <p data-hero-sub className="mt-3 text-sm sm:text-base text-[#FFFCE1]/85 max-w-xl">
             {ABOUT_STORY.heroSubtitle}
           </p>
         </div>
@@ -126,7 +124,10 @@ export function About() {
           className="absolute inset-0 pointer-events-none flex items-center justify-center"
         >
           {ABOUT_STORY.templeImageSrc ? (
-            <div className="relative w-full max-w-4xl aspect-[1024/705] flex items-center justify-center">
+            <div
+              data-parallax-y="28"
+              className="relative w-full max-w-4xl aspect-[1024/705] flex items-center justify-center"
+            >
               {/* Delicate warm aura around the tiny sanctum lamp */}
               <div
                 ref={templeGlowRef}
@@ -150,9 +151,9 @@ export function About() {
               <img
                 src={ABOUT_STORY.templeImageSrc}
                 alt=""
-                className="relative z-10 w-full h-full object-contain opacity-65 brightness-125"
+                className="about-temple-art relative z-10 w-full h-full object-contain opacity-65 brightness-125"
               />
-              <div className="absolute inset-0 z-20 bg-gradient-to-b from-[#0E100F]/55 via-transparent to-[#0E100F]/85" />
+              <div className="about-temple-overlay absolute inset-0 z-20" />
             </div>
           ) : null}
         </div>
@@ -406,47 +407,8 @@ export function About() {
         </div>
       </section>
 
-      {/* Skills Snapshot */}
-      <section className="section-divider py-16 md:py-24" aria-labelledby="about-skills-heading">
-        <div className="portfolio-container">
-          <p className="text-[11px] uppercase tracking-widest text-[#0AE448] font-medium">
-            Core Capabilities
-          </p>
-          <h2
-            id="about-skills-heading"
-            data-reveal
-            className="mt-1 font-display text-2xl sm:text-4xl font-semibold text-[#FFFCE1] mb-10"
-          >
-            Skills snapshot.
-          </h2>
-
-          <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {ABOUT_SKILLS_SNAPSHOT.map((group) => (
-              <div
-                key={group.category}
-                data-stagger-item
-                className="rounded-2xl bg-[#1E2220] border border-[#0AE448]/45 p-6 shadow-[0_0_24px_rgba(10,228,72,0.06)]"
-              >
-                <h3 className="font-display text-base font-semibold text-[#FFFCE1] text-center mb-6">
-                  {group.category}
-                </h3>
-                <div className="space-y-4">
-                  {group.items.map((skill) => (
-                    <div key={skill} className="grid grid-cols-12 items-center gap-3">
-                      <span className="col-span-5 text-xs text-[#FFFCE1]/90 truncate">
-                        {skill}
-                      </span>
-                      <div className="col-span-7 h-1.5 rounded-full bg-[#42433D] overflow-hidden">
-                        <div className="h-full w-full rounded-full bg-gradient-to-r from-[#00BAE2] to-[#A6EFFF]" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Interactive GSAP-Style Skills & Tool System */}
+      <SkillsShowcase variant="about" />
 
       {/* Learning & Growth Certifications */}
       <section className="section-divider py-16 md:py-24" aria-labelledby="about-learning-heading">

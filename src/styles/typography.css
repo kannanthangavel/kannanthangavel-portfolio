@@ -2,23 +2,19 @@
  * PP Mori Font Integration Slot
  * ----------------------------
  * Licensed PP Mori .woff2 files are not included in this repository.
- * Currently using 'Plus Jakarta Sans' + 'Geist' as a documented geometric sans fallback.
- *
- * When PP Mori font files are supplied under src/assets/fonts/, uncomment and import:
- *   @font-face {
- *     font-family: 'PP Mori';
- *     src: url('../assets/fonts/PPMori-Regular.woff2') format('woff2');
- *     font-weight: 400;
- *     font-style: normal;
- *     font-display: swap;
- *   }
+ * Currently pairing Space Grotesk + Plus Jakarta Sans + Geist for crisp grotesque display proportions
+ * and JetBrains Mono for technical metadata, inspired by gsap.com typography.
  */
 
 .font-display {
-  font-family: 'PP Mori', 'Plus Jakarta Sans', 'Geist', sans-serif;
-  letter-spacing: -0.02em;
+  font-family: 'PP Mori', 'Space Grotesk', 'Plus Jakarta Sans', 'Geist', sans-serif;
+  letter-spacing: -0.028em;
 }
 
 .font-ui {
   font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }

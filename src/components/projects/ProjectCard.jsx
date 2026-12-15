@@ -13,6 +13,7 @@ export function ProjectCard({ project, index }) {
     >
       {/* Text Column */}
       <div
+        data-parallax-y={isEven ? 16 : -16}
         className={`lg:col-span-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}
       >
         <div
@@ -78,6 +79,7 @@ export function ProjectCard({ project, index }) {
 
       {/* Clickable Thumbnail Column — clean native framing + rounded-[24px] */}
       <div
+        data-parallax-y={isEven ? -18 : 18}
         className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}
       >
         <Link
@@ -88,9 +90,12 @@ export function ProjectCard({ project, index }) {
         >
           <div
             data-image-reveal
+            data-scale-in
             className="project-thumb-wrap glow-card relative rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514] p-1.5 sm:p-2"
           >
-            <ProjectVisualPreview project={project} />
+            <div data-parallax-img className="rounded-[20px] overflow-hidden">
+              <ProjectVisualPreview project={project} />
+            </div>
           </div>
           <div className="mt-3 flex items-center justify-center">
             <span className="rounded-full border border-[#42433D]/80 bg-[#151817] px-4 py-1 text-[11px] font-medium text-[#FFFCE1]/90 group-hover:border-[#0AE448]/70 group-hover:text-[#0AE448] transition-colors">

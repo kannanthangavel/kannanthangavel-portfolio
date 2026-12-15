@@ -41,17 +41,17 @@ export function JourneyTimeline() {
 
         gsap.fromTo(
           [yearEl, cardEl].filter(Boolean),
-          { y: 28, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.72,
-            stagger: 0.08,
+            duration: 0.48,
+            stagger: 0.06,
             ease: 'power3.out',
-            clearProps: 'transform',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: row,
-              start: 'top 86%',
+              start: 'top 96%',
               once: true,
             },
           }
@@ -224,8 +224,8 @@ export function JourneyTimeline() {
                     data-timeline-card
                     className={`sm:col-span-9 sm:pl-6 rounded-2xl border p-5 sm:p-6 transition-all duration-300 ${
                       isActive
-                        ? 'border-[#0AE448]/60 bg-[#141A17] shadow-[0_0_28px_rgba(10,228,72,0.08)]'
-                        : 'border-[#42433D]/60 bg-[#131615]/80 hover:border-[#42433D]'
+                        ? 'border-[#0AE448]/60 bg-[#141716] shadow-[0_0_28px_rgba(10,228,72,0.08)]'
+                        : 'border-[#42433D]/60 bg-[#121514] hover:border-[#42433D]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -236,7 +236,7 @@ export function JourneyTimeline() {
                         className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                           isActive
                             ? 'bg-[#0AE448]/15 text-[#0AE448]'
-                            : 'bg-white/5 text-[#BBBAA6]'
+                            : 'bg-[#0E100F] border border-[#42433D]/60 text-[#BBBAA6]'
                         }`}
                       >
                         0{idx + 1}

@@ -12,7 +12,8 @@ export function ProjectVisualPreview({ project, className = '', contain = false 
       <img
         src={project.imageSrc}
         alt={`${project.title} design showcase`}
-        loading="lazy"
+        loading="eager"
+        decoding="async"
         onError={() => setImgErr(true)}
         className={`block w-full rounded-[22px] thumb-inner ${
           contain ? 'h-full object-contain' : 'h-auto object-contain'
@@ -25,7 +26,7 @@ export function ProjectVisualPreview({ project, className = '', contain = false 
 
   if (slug === 'worldcon27') {
     return (
-      <div className="w-full aspect-[16/10.5] rounded-[22px] bg-gradient-to-br from-[#0F1B1D] via-[#0E100F] to-[#11241B] p-5 sm:p-6 flex flex-col justify-between text-[#FFFCE1] border border-[#00BAE2]/40 thumb-inner">
+      <div className="preserve-dark w-full aspect-[16/10.5] rounded-[22px] bg-gradient-to-br from-[#0F1B1D] via-[#0E100F] to-[#11241B] p-5 sm:p-6 flex flex-col justify-between text-[#FFFCE1] border border-[#00BAE2]/40 thumb-inner">
         <div className="flex items-center justify-between gap-2">
           <span className="rounded-full bg-[#00BAE2]/15 border border-[#00BAE2]/45 px-3 py-0.5 text-[10px] font-semibold text-[#A6EFFF]">
             March 18–21, 2027

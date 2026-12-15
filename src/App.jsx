@@ -10,6 +10,7 @@ import { ScrollProgress, PageTransition } from './components/motion'
 import { Home } from './pages/Home'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { useResumeDownload } from './hooks/useResumeDownload'
+import { useTheme } from './hooks/useTheme'
 import { ScrollTrigger } from './animations/gsapConfig'
 
 const About = lazy(() =>
@@ -76,6 +77,7 @@ const NotFound = lazy(() =>
 function AppShell() {
   const location = useLocation()
   const { modalOpen, closeModal, handleDownloadResume } = useResumeDownload()
+  const { theme, toggleTheme } = useTheme()
 
   useSmoothScroll()
 
@@ -116,7 +118,7 @@ function AppShell() {
       </a>
 
       <AnnouncementBar variant={getAnnouncementVariant()} />
-      <Navbar forceProjectsActive={isProjectsDetail} />
+      <Navbar forceProjectsActive={isProjectsDetail} theme={theme} onToggleTheme={toggleTheme} />
 
       <main id="main-content" className="flex-1 flex flex-col">
         <PageTransition>

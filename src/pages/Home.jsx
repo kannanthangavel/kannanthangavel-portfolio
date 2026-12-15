@@ -4,38 +4,22 @@ import { ArrowUpRight, Award, Compass, Layers, Sparkles } from 'lucide-react'
 import { PROFILE_DATA } from '../data/profile'
 import { PROJECTS_DATA } from '../data/projects'
 import { CERTIFICATIONS_DATA } from '../data/experience'
-import { SKILLS_GROUPS } from '../data/skills'
 import { AboutBento } from '../components/common/AboutBento'
 import { AssetFrame } from '../components/common/AssetFrame'
 import { ContactSection } from '../components/common/ContactSection'
+import { SkillsShowcase } from '../components/common/SkillsShowcase'
 import { MagneticWrap } from '../components/common/MagneticWrap'
 import { AmbientBackground, RadialGlow, SectionDivider } from '../components/motion'
 import { DesignStatement } from '../components/home/DesignStatement'
+import { HeroShowcaseStage } from '../components/home/HeroShowcaseStage'
 import { JourneyTimeline } from '../components/home/JourneyTimeline'
+import { KineticRibbon } from '../components/home/KineticRibbon'
 import { ProjectVisualPreview } from '../components/case-study/ProjectVisualPreview'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { gsap, ScrollTrigger } from '../animations/gsapConfig'
 import { animateHeroEntrance } from '../animations/textAnimations'
 import { registerScrollReveals } from '../animations/scrollAnimations'
-
-function FourPointStar() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0 text-[#FFFCE1]/80"
-    >
-      <path
-        d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"
-        fill="currentColor"
-      />
-    </svg>
-  )
-}
 
 const PHILOSOPHY_PILLARS = [
   {
@@ -67,6 +51,12 @@ const PHILOSOPHY_PILLARS = [
   },
 ]
 
+const CREDIBILITY_HIGHLIGHTS = [
+  { label: '9 End-to-End Case Studies', accent: '#0AE448' },
+  { label: 'SAN Technovation · UI/UX Designer', accent: '#00BAE2' },
+  { label: 'IBM UX & Accenture Certified', accent: '#FF8709' },
+]
+
 export function Home({ onDownloadResume }) {
   usePageMeta(
     'Kannan Thangavel — UI/UX & Product Designer | Portfolio 2026',
@@ -79,18 +69,22 @@ export function Home({ onDownloadResume }) {
   const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
+    let cleanupParallax
     const ctx = gsap.context(() => {
       animateHeroEntrance(pageRef.current, prefersReducedMotion)
-      registerScrollReveals(pageRef.current, prefersReducedMotion)
+      cleanupParallax = registerScrollReveals(pageRef.current, prefersReducedMotion)
       ScrollTrigger.refresh()
     }, pageRef)
 
-    return () => ctx.revert()
+    return () => {
+      if (cleanupParallax) cleanupParallax()
+      ctx.revert()
+    }
   }, [prefersReducedMotion])
 
   const handleHeroMove = (e) => {
     if (prefersReducedMotion || !heroGlowRef.current) return
-    if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) return
+    if (typeof window !== 'undefined' && !window.matchMedia('(any-pointer: fine)').matches) return
     const rect = e.currentTarget.getBoundingClientRect()
     const xPct = ((e.clientX - rect.left) / rect.width) * 100
     const yPct = ((e.clientY - rect.top) / rect.height) * 100
@@ -118,83 +112,118 @@ export function Home({ onDownloadResume }) {
 
   return (
     <div ref={pageRef}>
-      {/* Hero Section — Editorial Composition with Subtle Architectural Grid & Pointer Halo */}
+      {/* Google-Caliber Hero Section — Clear 5-Second Pitch + Multi-Plane Parallax */}
       <section
+        data-hero-section
         onMouseMove={handleHeroMove}
-        className="relative overflow-hidden pt-20 pb-20 md:pt-28 md:pb-28 bg-[#0E100F]"
+        className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 bg-[#0E100F]"
       >
         <AmbientBackground variant="hero" showGrid />
         <div
           ref={heroGlowRef}
+          data-hero-parallax="glow"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 55% 48% at 50% 25%, rgba(10,228,72,0.08), rgba(0,186,226,0.035) 48%, transparent 78%)',
+              'radial-gradient(ellipse 55% 48% at 32% 28%, rgba(10,228,72,0.08), rgba(0,186,226,0.035) 48%, transparent 78%)',
           }}
         />
 
-        <div className="portfolio-container relative z-10 text-center">
-          <div
-            data-hero-action
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#42433D]/65 bg-[#121514] px-4 py-1 text-[11px] font-medium text-[#BBBAA6]"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0AE448]" aria-hidden="true" />
-            <span>UI/UX &amp; Product Designer · Tamil Nadu, India</span>
+        <div className="portfolio-container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Editorial Pitch */}
+            <div data-hero-parallax="left" className="lg:col-span-6 text-left">
+              <div
+                data-hero-action
+                className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#42433D]/70 bg-[#121514] px-3.5 py-1 text-[11px] font-medium text-[#BBBAA6]"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0AE448]" aria-hidden="true" />
+                <span>UI/UX &amp; Product Designer · Portfolio 2026</span>
+              </div>
+
+              <h1
+                data-hero-title
+                className="font-display text-[32px] sm:text-[44px] lg:text-[52px] font-semibold leading-[1.12] tracking-tight text-[#FFFCE1]"
+              >
+                Design shaped by how{' '}
+                <span className="hero-gradient-highlight">
+                  real people actually decide.
+                </span>
+              </h1>
+
+              <p
+                data-hero-sub
+                className="mt-5 text-sm sm:text-base text-[#BBBAA6] leading-relaxed max-w-xl"
+              >
+                {PROFILE_DATA.hero.intro}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <MagneticWrap>
+                  <a
+                    href="#featured-projects"
+                    onClick={scrollToFeatured}
+                    data-hero-action
+                    className="pill-btn cta-glow inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[#0E100F]"
+                    style={{
+                      background: 'linear-gradient(90deg, #0AE448 0%, #6EE7B7 100%)',
+                    }}
+                  >
+                    <span>{PROFILE_DATA.hero.primaryCta}</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </MagneticWrap>
+
+                <MagneticWrap>
+                  <button
+                    type="button"
+                    onClick={onDownloadResume}
+                    data-hero-action
+                    className="pill-btn inline-flex items-center justify-center rounded-full border border-[#42433D] bg-[#0E100F] px-6 py-3 text-sm font-medium text-[#FFFCE1] hover:border-[#0AE448] hover:text-[#0AE448] cursor-pointer"
+                  >
+                    {PROFILE_DATA.hero.secondaryCta}
+                  </button>
+                </MagneticWrap>
+              </div>
+
+              {/* Factual Credibility Strip */}
+              <div
+                data-hero-action
+                className="mt-8 pt-6 border-t border-[#42433D]/45 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-medium text-[#BBBAA6]"
+              >
+                {CREDIBILITY_HIGHLIGHTS.map((item) => (
+                  <span key={item.label} className="inline-flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full shrink-0"
+                      style={{ backgroundColor: item.accent }}
+                    />
+                    <span>{item.label}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Interactive Live Case Study Stage */}
+            <div data-hero-parallax="right" className="lg:col-span-6">
+              <HeroShowcaseStage />
+            </div>
           </div>
 
-          <h1
-            data-hero-title
-            className="font-display text-[32px] sm:text-[46px] lg:text-[58px] font-semibold leading-[1.13] tracking-tight text-[#FFFCE1] max-w-4xl mx-auto"
-          >
-            {PROFILE_DATA.hero.headline}
-          </h1>
-
-          <p
-            data-hero-sub
-            className="mt-6 text-sm sm:text-base text-[#BBBAA6] leading-relaxed max-w-2xl mx-auto"
-          >
-            {PROFILE_DATA.hero.intro}
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <MagneticWrap>
-              <a
-                href="#featured-projects"
-                onClick={scrollToFeatured}
-                data-hero-action
-                className="pill-btn inline-flex items-center justify-center gap-2 rounded-full border border-[#42433D] bg-[#0E100F] px-7 py-3 text-sm font-medium text-[#FFFCE1] hover:border-[#0AE448] hover:text-[#0AE448]"
-              >
-                <span>{PROFILE_DATA.hero.primaryCta}</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </MagneticWrap>
-
-            <MagneticWrap>
-              <button
-                type="button"
-                onClick={onDownloadResume}
-                data-hero-action
-                style={{
-                  background: 'linear-gradient(90deg, #0AE448 0%, #6EE7B7 100%)',
-                }}
-                className="pill-btn cta-glow inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold text-[#0E100F] cursor-pointer"
-              >
-                {PROFILE_DATA.hero.secondaryCta}
-              </button>
-            </MagneticWrap>
-          </div>
-
           <div
             data-hero-action
-            className="mt-14 flex flex-col items-center gap-2.5 text-[10px] font-mono uppercase tracking-[0.22em] text-[#BBBAA6]/70"
+            className="mt-12 flex flex-col items-center gap-2 text-[10px] font-mono uppercase tracking-[0.22em] text-[#BBBAA6]"
             aria-hidden="true"
           >
             <span>{PROFILE_DATA.hero.scrollLabel}</span>
-            <span className="w-[1.5px] h-10 bg-gradient-to-b from-[#0AE448] to-transparent scroll-line-pulse" />
+            <span className="w-[1.5px] h-8 bg-gradient-to-b from-[#0AE448] to-transparent scroll-line-pulse" />
           </div>
         </div>
       </section>
+
+      {/* GSAP Scroll-Scrubbed Dual Typography Ribbon */}
+      <KineticRibbon />
 
       {/* Personal Story — Pinned Business-to-Design Narrative */}
       <DesignStatement />
@@ -223,44 +252,45 @@ export function Home({ onDownloadResume }) {
 
           <div
             data-stagger-group
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 lg:py-4"
           >
-            {featuredProjects.map((project) => (
-              <Link
+            {featuredProjects.map((project, idx) => (
+              <div
                 key={project.id}
-                to={project.to}
-                data-stagger-item
-                data-cursor="project"
-                className="project-card-group group block rounded-[24px] focus-visible:outline-none"
+                data-parallax-y={idx % 3 === 1 ? -22 : 18}
               >
-                <div className="project-thumb-wrap glow-card rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514] p-2.5">
-                  <div
-                    data-image-reveal
-                    className="rounded-[18px] overflow-hidden aspect-[1256/844] bg-[#0E100F] flex items-center justify-center relative"
-                  >
-                    <ProjectVisualPreview project={project} contain />
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-2.5 left-2.5 rounded-full bg-[#0E100F]/85 border border-[#42433D]/80 px-2.5 py-0.5 text-[10px] font-mono font-bold text-[#FFFCE1]"
+                <Link
+                  to={project.to}
+                  data-stagger-item
+                  data-scale-in
+                  data-cursor="project"
+                  className="project-card-group group block rounded-[24px] focus-visible:outline-none"
+                >
+                  <div className="project-thumb-wrap glow-card rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514] p-2.5">
+                    <div
+                      data-image-reveal
+                      className="rounded-[18px] overflow-hidden aspect-[1256/844] bg-[#0E100F] flex items-center justify-center relative"
                     >
-                      {project.number}
-                    </span>
-                  </div>
-                  <div className="pt-3 px-1.5 pb-1 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <span className="block text-xs font-medium text-[#FFFCE1] truncate group-hover:text-[#0AE448] transition-colors">
-                        {project.title}
-                      </span>
-                      <span className="block text-[10px] text-[#BBBAA6] truncate">
-                        {project.category} · {project.year}
+                      <div data-parallax-img className="w-full h-full flex items-center justify-center">
+                        <ProjectVisualPreview project={project} contain />
+                      </div>
+                    </div>
+                    <div className="pt-3 px-1.5 pb-1 flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <span className="block text-xs font-medium text-[#FFFCE1] truncate group-hover:text-[#0AE448] transition-colors">
+                          {project.title}
+                        </span>
+                        <span className="block text-[10px] text-[#BBBAA6] truncate">
+                          <span className="font-mono font-semibold text-[#0AE448]">{project.number}</span> · {project.category} · {project.year}
+                        </span>
+                      </div>
+                      <span className="w-7 h-7 rounded-full bg-[#0E100F] border border-[#42433D] flex items-center justify-center text-[#0AE448] shrink-0 group-hover:border-[#0AE448] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
-                    <span className="w-7 h-7 rounded-full bg-[#0E100F] border border-[#42433D] flex items-center justify-center text-[#0AE448] shrink-0 group-hover:border-[#0AE448] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </div>
             ))}
           </div>
 
@@ -303,14 +333,17 @@ export function Home({ onDownloadResume }) {
           </div>
 
           <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            {PHILOSOPHY_PILLARS.map((pillar) => {
+            {PHILOSOPHY_PILLARS.map((pillar, pIdx) => {
               const Icon = pillar.icon
               return (
                 <div
                   key={pillar.title}
-                  data-stagger-item
-                  className="glow-card rounded-2xl border border-[#42433D]/70 bg-[#121514] p-6"
+                  data-parallax-y={pIdx === 1 ? -14 : 14}
                 >
+                  <div
+                    data-stagger-item
+                    className="glow-card h-full rounded-2xl border border-[#42433D]/70 bg-[#121514] p-6"
+                  >
                   <div className="flex items-center justify-between mb-4">
                     <span
                       style={{ color: pillar.accent, backgroundColor: `${pillar.accent}1A` }}
@@ -335,11 +368,12 @@ export function Home({ onDownloadResume }) {
                     {pillar.description}
                   </p>
                 </div>
+                </div>
               )
             })}
           </div>
 
-          <div data-reveal>
+          <div data-reveal data-scale-in>
             <AboutBento variant="home" />
           </div>
         </div>
@@ -348,45 +382,8 @@ export function Home({ onDownloadResume }) {
       {/* Design Journey Timeline */}
       <JourneyTimeline />
 
-      {/* Skills Section */}
-      <section
-        className="section-divider py-16 md:py-24 bg-[#0E100F]"
-        aria-labelledby="skills-section-heading"
-      >
-        <div className="portfolio-container">
-          <div data-reveal className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#0AE448] mb-2">
-              {PROFILE_DATA.skillsSection.eyebrow}
-            </p>
-            <h2
-              id="skills-section-heading"
-              className="font-display text-2xl sm:text-4xl font-semibold text-[#FFFCE1]"
-            >
-              {PROFILE_DATA.skillsSection.headline}
-            </h2>
-          </div>
-
-          <div className="space-y-8" data-stagger-group>
-            {SKILLS_GROUPS.map((group) => (
-              <div key={group.category} data-stagger-item>
-                <h3 className="text-sm font-medium text-[#BBBAA6] mb-3.5">
-                  {group.category}
-                </h3>
-                <div className="flex flex-wrap items-center gap-3">
-                  {group.items.map((skill, index) => (
-                    <div key={skill} className="inline-flex items-center gap-3">
-                      <span className="inline-flex items-center rounded-full bg-[#0AE448] px-4 py-1.5 text-xs sm:text-[13px] font-semibold text-[#0E100F] transition-transform duration-200 hover:-translate-y-0.5">
-                        {skill}
-                      </span>
-                      {index < group.items.length - 1 && <FourPointStar />}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Interactive GSAP-Style Expertise & Tools Showcase */}
+      <SkillsShowcase variant="home" />
 
       {/* Learning & Growth */}
       <section
@@ -407,52 +404,58 @@ export function Home({ onDownloadResume }) {
 
           <div
             data-stagger-group
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:py-2"
           >
-            {CERTIFICATIONS_DATA.map((cert) => (
-              <article
+            {CERTIFICATIONS_DATA.map((cert, cIdx) => (
+              <div
                 key={cert.issuer}
-                data-stagger-item
-                className="flex flex-col items-center text-center"
+                data-parallax-y={cIdx === 1 ? -18 : 16}
               >
-                <div
-                  data-image-reveal
-                  className="w-full rounded-[20px] overflow-hidden border border-[#42433D]/70 bg-[#151817] aspect-[16/10]"
+                <article
+                  data-stagger-item
+                  className="flex flex-col items-center text-center"
                 >
-                  {cert.imageSrc ? (
-                    <AssetFrame
-                      src={cert.imageSrc}
-                      alt={`${cert.issuer} — ${cert.title}`}
-                      aspectClass="aspect-[16/10]"
-                      fallbackTitle={cert.issuer}
-                      fallbackSubtitle={`${cert.title} (${cert.year})`}
-                      className="border-0"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-[#F8FAFC] to-[#E2E8F0] p-4 flex items-center justify-center">
-                      <div className="w-full h-full rounded-xl bg-white border border-[#CBD5E1] shadow-sm p-4 flex flex-col justify-between text-left text-[#191919]">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">
-                            Verified Credential
-                          </span>
-                          <span className="w-7 h-7 rounded-full bg-[#0AE448]/15 text-[#059669] flex items-center justify-center">
-                            <Award className="w-3.5 h-3.5" aria-hidden="true" />
-                          </span>
-                        </div>
-                        <div>
-                          <p className="font-display text-sm font-bold text-[#0E100F]">
-                            {cert.issuer}
-                          </p>
-                          <p className="text-[11px] text-[#475569] mt-0.5">{cert.title}</p>
-                        </div>
-                        <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-2 text-[10px] text-[#64748B]">
-                          <span>Kannan Thangavel</span>
-                          <span className="font-semibold text-[#059669]">{cert.year}</span>
+                  <div
+                    data-image-reveal
+                    data-scale-in
+                    className="w-full rounded-[20px] overflow-hidden border border-[#42433D]/70 bg-[#151817] aspect-[16/10]"
+                  >
+                    {cert.imageSrc ? (
+                      <div data-parallax-img className="w-full h-full">
+                        <AssetFrame
+                          src={cert.imageSrc}
+                          alt={`${cert.issuer} — ${cert.title}`}
+                          aspectClass="aspect-[16/10]"
+                          fallbackTitle={cert.issuer}
+                          fallbackSubtitle={`${cert.title} (${cert.year})`}
+                          className="border-0"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-[#F8FAFC] to-[#E2E8F0] p-4 flex items-center justify-center">
+                        <div className="w-full h-full rounded-xl bg-white border border-[#CBD5E1] shadow-sm p-4 flex flex-col justify-between text-left text-[#191919]">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">
+                              Verified Credential
+                            </span>
+                            <span className="w-7 h-7 rounded-full bg-[#0AE448]/15 text-[#059669] flex items-center justify-center">
+                              <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                            </span>
+                          </div>
+                          <div>
+                            <p className="font-display text-sm font-bold text-[#0E100F]">
+                              {cert.issuer}
+                            </p>
+                            <p className="text-[11px] text-[#475569] mt-0.5">{cert.title}</p>
+                          </div>
+                          <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-2 text-[10px] text-[#64748B]">
+                            <span>Kannan Thangavel</span>
+                            <span className="font-semibold text-[#059669]">{cert.year}</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  )}
-                </div>
+                    )}
+                  </div>
                 <h3 className="mt-4 font-display text-base font-semibold text-[#FFFCE1]">
                   {cert.issuer}
                 </h3>
@@ -461,6 +464,7 @@ export function Home({ onDownloadResume }) {
                   {cert.year}
                 </p>
               </article>
+              </div>
             ))}
           </div>
         </div>

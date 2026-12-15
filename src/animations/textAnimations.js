@@ -24,8 +24,8 @@ export function animateHeroEntrance(rootElement, prefersReducedMotion) {
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.88,
-          stagger: 0.08,
+          duration: 0.62,
+          stagger: 0.06,
           ease: EDITORIAL_EASE,
           clearProps: 'transform',
         }
@@ -33,8 +33,8 @@ export function animateHeroEntrance(rootElement, prefersReducedMotion) {
     } catch {
       tl.fromTo(
         heroTitle,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.78, clearProps: 'transform' }
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.56, clearProps: 'transform' }
       )
     }
   }
@@ -42,33 +42,33 @@ export function animateHeroEntrance(rootElement, prefersReducedMotion) {
   if (heroSub) {
     tl.fromTo(
       heroSub,
-      { y: 14, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, clearProps: 'transform' },
-      '-=0.52'
+      { y: 12, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.52, clearProps: 'transform' },
+      '-=0.42'
     )
   }
 
   if (heroActions.length) {
     tl.fromTo(
       heroActions,
-      { y: 12, opacity: 0 },
+      { y: 10, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.62,
-        stagger: 0.07,
+        duration: 0.48,
+        stagger: 0.05,
         clearProps: 'transform',
       },
-      '-=0.48'
+      '-=0.38'
     )
   }
 
   if (heroVisual) {
     tl.fromTo(
       heroVisual,
-      { y: 18, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: EDITORIAL_EASE, clearProps: 'transform' },
-      '-=0.55'
+      { y: 14, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.58, ease: EDITORIAL_EASE, clearProps: 'transform' },
+      '-=0.44'
     )
   }
 }

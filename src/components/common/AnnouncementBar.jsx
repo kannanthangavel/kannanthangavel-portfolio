@@ -46,8 +46,8 @@ export function AnnouncementBar() {
       ref={barRef}
       className="relative w-full bg-[#111413]/95 border-b border-[#42433D]/55 py-2.5 px-4 text-xs sm:text-[13px] backdrop-blur-md"
     >
-      <div className="portfolio-container flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
-        <div ref={textRef} className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+      <div className="portfolio-container flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-4 gap-y-1.5">
+        <div ref={textRef} className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
           <span className="inline-flex items-center gap-2 text-[#FFFCE1] font-medium">
             <span
               aria-hidden="true"

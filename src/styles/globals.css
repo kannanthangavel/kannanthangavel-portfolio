@@ -5,6 +5,8 @@
 :root {
   --bg-primary: #0E100F;
   --bg-elevated: #141716;
+  --bg-surface: #121514;
+  --bg-glass: rgba(14, 16, 15, 0.88);
   --text-primary: #FFFCE1;
   --text-secondary: #BBBAA6;
   --text-dark: #191919;
@@ -17,12 +19,23 @@
   --accent-pink: #F100CB;
 }
 
+html.light {
+  --bg-primary: #FAF8EE;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #F2EFE2;
+  --bg-glass: rgba(250, 248, 238, 0.88);
+  --text-primary: #0E100F;
+  --text-secondary: #4A4E47;
+  --border-subtle: #D5D2C3;
+}
+
 @layer base {
   html {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     scroll-behavior: auto;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   body {
@@ -31,16 +44,185 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'PP Mori', 'Plus Jakarta Sans', 'Geist', sans-serif;
+    font-family: 'PP Mori', 'Space Grotesk', 'Plus Jakarta Sans', 'Geist', sans-serif;
   }
 
   :focus-visible {
     outline: 2px solid var(--accent-green);
     outline-offset: 3px;
   }
+}
+
+/* Warm GSAP Cream Light Mode harmonization across semantic utility surfaces */
+html.light .bg-\[\#0E100F\],
+html.light .bg-\[\#0C0E0D\],
+html.light .bg-\[\#111312\] {
+  background-color: var(--bg-primary) !important;
+}
+
+html.light .bg-\[\#0E100F\]\/96,
+html.light .bg-\[\#0E100F\]\/95,
+html.light .bg-\[\#0E100F\]\/90,
+html.light .bg-\[\#0E100F\]\/88,
+html.light .bg-\[\#0E100F\]\/85,
+html.light .bg-\[\#0E100F\]\/80,
+html.light .bg-\[\#111413\]\/95 {
+  background-color: rgba(250, 248, 238, 0.94) !important;
+}
+
+html.light .bg-\[\#141716\],
+html.light .bg-\[\#141716\]\/95,
+html.light .bg-\[\#141716\]\/90,
+html.light .bg-\[\#141716\]\/80,
+html.light .bg-\[\#141A17\],
+html.light .bg-\[\#151817\],
+html.light .bg-\[\#131615\],
+html.light .bg-\[\#131615\]\/80,
+html.light .bg-\[\#1E2220\],
+html.light .bg-\[\#121614\],
+html.light .bg-\[\#191919\] {
+  background-color: var(--bg-elevated) !important;
+}
+
+html.light .bg-white\/5 {
+  background-color: var(--bg-surface) !important;
+}
+
+html.light .bg-\[\#121514\],
+html.light .bg-\[\#121514\]\/95,
+html.light .bg-\[\#121514\]\/90 {
+  background-color: var(--bg-surface) !important;
+}
+
+html.light .text-\[\#FFFCE1\],
+html.light .text-\[\#FFFCE1\]\/90,
+html.light .text-\[\#FFFCE1\]\/85,
+html.light .text-\[\#FFFCE1\]\/80,
+html.light .text-\[\#FFFCE1\]\/75,
+html.light .text-\[\#FFFCE1\]\/70 {
+  color: var(--text-primary) !important;
+}
+
+html.light .text-\[\#BBBAA6\],
+html.light .text-\[\#BBBAA6\]\/90,
+html.light .text-\[\#BBBAA6\]\/85,
+html.light .text-\[\#BBBAA6\]\/80,
+html.light .text-\[\#BBBAA6\]\/75,
+html.light .text-\[\#BBBAA6\]\/70 {
+  color: var(--text-secondary) !important;
+}
+
+/* Preserve luminous typography inside intentionally dark editorial cards (e.g. WORLDCon'27 card) */
+html.light .preserve-dark .text-\[\#FFFCE1\],
+html.light .preserve-dark .text-\[\#FFFCE1\]\/90 {
+  color: #FFFCE1 !important;
+}
+
+html.light .preserve-dark .text-\[\#BBBAA6\] {
+  color: #BBBAA6 !important;
+}
+
+html.light .preserve-dark .text-\[\#0AE448\] {
+  color: #0AE448 !important;
+}
+
+html.light .preserve-dark .text-\[\#00BAE2\] {
+  color: #00BAE2 !important;
+}
+
+html.light .preserve-dark .text-\[\#A6EFFF\] {
+  color: #A6EFFF !important;
+}
+
+/* Hero display gradient tuned per theme for WCAG AA readability */
+.hero-gradient-highlight {
+  background-image: linear-gradient(90deg, #0AE448 0%, #A6EFFF 50%, #00BAE2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .hero-gradient-highlight {
+  background-image: linear-gradient(90deg, #047857 0%, #0284C7 55%, #0F766E 100%);
+}
+
+/* About hero adaptive scrim & bottom fade */
+.about-hero-scrim {
+  background: radial-gradient(ellipse at 50% 62%, rgba(14, 16, 15, 0.68) 0%, rgba(14, 16, 15, 0.22) 55%, rgba(14, 16, 15, 0.92) 100%);
+}
+
+html.light .about-hero-scrim {
+  background: radial-gradient(ellipse at 50% 62%, rgba(250, 248, 238, 0.88) 0%, rgba(250, 248, 238, 0.72) 55%, rgba(250, 248, 238, 0.96) 100%);
+}
+
+html.light .about-temple-art {
+  filter: invert(0.92) contrast(1.08);
+  mix-blend-mode: multiply;
+  opacity: 0.24 !important;
+}
+
+.about-temple-overlay {
+  background: linear-gradient(to bottom, rgba(14, 16, 15, 0.55) 0%, transparent 50%, rgba(14, 16, 15, 0.85) 100%);
+}
+
+html.light .about-temple-overlay {
+  background: linear-gradient(to bottom, rgba(250, 248, 238, 0.7) 0%, transparent 50%, rgba(250, 248, 238, 0.9) 100%);
+}
+
+.about-hero-fade {
+  background: linear-gradient(to top, var(--bg-primary) 0%, transparent 100%);
+}
+
+/* Prevent SplitText line masks from clipping descenders (g, p, y, q) during reveal */
+[data-hero-title] > div {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* GSAP Kinetic Ribbon outlined display stroke */
+.kinetic-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 252, 225, 0.36);
+}
+
+html.light .kinetic-outline-text {
+  -webkit-text-stroke: 1.25px rgba(14, 16, 15, 0.48);
+}
+
+html.light .text-\[\#0AE448\] {
+  color: #047857 !important;
+}
+
+html.light .text-\[\#00BAE2\] {
+  color: #0369A1 !important;
+}
+
+html.light .text-\[\#A6EFFF\] {
+  color: #0C4A6E !important;
+}
+
+html.light .border-\[\#42433D\],
+html.light .border-\[\#42433D\]\/80,
+html.light .border-\[\#42433D\]\/75,
+html.light .border-\[\#42433D\]\/70,
+html.light .border-\[\#42433D\]\/65,
+html.light .border-\[\#42433D\]\/60,
+html.light .border-\[\#42433D\]\/55,
+html.light .border-\[\#42433D\]\/50 {
+  border-color: var(--border-subtle) !important;
+}
+
+html.light .section-divider {
+  border-top: 1px solid rgba(213, 210, 195, 0.85);
+}
+
+html.light .glow-card:hover {
+  border-color: rgba(5, 150, 105, 0.55);
+  box-shadow: 0 14px 36px -12px rgba(14, 16, 15, 0.1), 0 0 20px rgba(10, 228, 72, 0.12);
 }
 
 .portfolio-container {
@@ -75,17 +257,16 @@
   border: 1.5px solid rgba(0, 186, 226, 0.45);
 }
 
-/* Custom subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0E100F;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #42433D;
+  background: var(--border-subtle);
   border-radius: 9999px;
 }
 
