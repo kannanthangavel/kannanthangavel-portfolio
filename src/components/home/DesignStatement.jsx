@@ -1,20 +1,82 @@
 import { useEffect, useRef } from 'react'
-import { PROFILE_DATA } from '../../data/profile'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useSpotlight } from '../../hooks/useSpotlight'
 import { gsap, ScrollTrigger } from '../../animations/gsapConfig'
 import { AmbientBackground } from '../motion/BackgroundSystem'
+
+/**
+ * GSAP.com `.home-animate`-inspired editorial storytelling stage combining
+ * clean grotesque headlines, tactile colored gradient sticker highlights,
+ * zero chronological clutter badges, and multi-plane scroll & pointer parallax.
+ */
+const STATEMENT_SLIDES = [
+  {
+    prefix: "I didn't start in design. I started in ",
+    sticker: 'business.',
+    suffix: '',
+    bg: 'linear-gradient(135deg, #FF8709 0%, #F7BDF8 100%)',
+    tilt: '-1.8deg',
+  },
+  {
+    prefix: 'For years, I watched why people choose, hesitate, and ',
+    sticker: 'walk away.',
+    suffix: '',
+    bg: 'linear-gradient(135deg, #FEC5FB 0%, #CD237F 100%)',
+    tilt: '1.6deg',
+  },
+  {
+    prefix: 'Those questions followed me straight into ',
+    sticker: 'digital products.',
+    suffix: '',
+    bg: 'linear-gradient(135deg, #00BAE2 0%, #FEC5FB 100%)',
+    tilt: '-1.5deg',
+  },
+  {
+    prefix: 'Why does one screen feel confusing while another earns ',
+    sticker: 'immediate trust?',
+    suffix: '',
+    bg: 'linear-gradient(135deg, #0AE448 0%, #ABFF84 100%)',
+    tilt: '1.4deg',
+  },
+  {
+    prefix: 'I began designing ',
+    sticker: 'clearer answers.',
+    suffix: '',
+    bg: 'linear-gradient(135deg, #F7BDF8 0%, #9D95FF 100%)',
+    tilt: '-1.6deg',
+  },
+  {
+    prefix: 'Today, I work where business logic meets ',
+    sticker: 'interface structure.',
+    suffix: '',
+    bg: 'linear-gradient(135deg, #00BAE2 0%, #0AE448 100%)',
+    tilt: '1.5deg',
+  },
+  {
+    prefix: 'Every screen I design carries a ',
+    sticker: 'reason to exist.',
+    suffix: '',
+    bg: 'linear-gradient(135deg, #FF8709 0%, #FFB76B 100%)',
+    tilt: '-1.4deg',
+  },
+  {
+    prefix: 'That is not a slogan. It is how I ',
+    sticker: 'practice design.',
+    suffix: '',
+    bg: 'linear-gradient(135deg, #0AE448 0%, #ABFF84 100%)',
+    tilt: '1.2deg',
+  },
+]
 
 export function DesignStatement() {
   const sectionRef = useRef(null)
   const pinStageRef = useRef(null)
   const textLayerRef = useRef(null)
   const patternLayerRef = useRef(null)
+  const decorLayerRef = useRef(null)
   const lineRefs = useRef([])
   const prefersReducedMotion = useReducedMotion()
   const { onMouseMove: handleSpotlightMove } = useSpotlight()
-
-  const lines = PROFILE_DATA.statementSequence
 
   useEffect(() => {
     if (!sectionRef.current || prefersReducedMotion) return undefined
@@ -26,7 +88,7 @@ export function DesignStatement() {
       if (!items.length || !pinStageRef.current) return undefined
 
       gsap.set(items[0], { opacity: 1, y: 0, scale: 1 })
-      gsap.set(items.slice(1), { opacity: 0, y: 40, scale: 0.96 })
+      gsap.set(items.slice(1), { opacity: 0, y: 42, scale: 0.96 })
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -43,6 +105,14 @@ export function DesignStatement() {
         tl.to(
           patternLayerRef.current,
           { yPercent: -10, scale: 1.04, ease: 'none', duration: items.length * 0.65 },
+          0
+        )
+      }
+
+      if (decorLayerRef.current) {
+        tl.to(
+          decorLayerRef.current,
+          { rotation: 180, scale: 1.06, ease: 'none', duration: items.length * 0.65 },
           0
         )
       }
@@ -105,7 +175,7 @@ export function DesignStatement() {
     })
 
     return () => mm.revert()
-  }, [prefersReducedMotion, lines.length])
+  }, [prefersReducedMotion])
 
   const handlePointerMove = (e) => {
     handleSpotlightMove(e)
@@ -152,6 +222,26 @@ export function DesignStatement() {
         <AmbientBackground variant="story" pattern="dots" showGrain spotlight />
       </div>
 
+      {/* Subtle Scroll-Scrubbed Sculptural GSAP Motif */}
+      <div
+        ref={decorLayerRef}
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute right-14 top-1/2 -translate-y-1/2 opacity-20"
+      >
+        <svg width="168" height="168" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="storyWindmill" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FF8709" />
+              <stop offset="100%" stopColor="#FEC5FB" />
+            </linearGradient>
+          </defs>
+          <path d="M8 8C20 8 30 18 30 30H8V8Z" fill="url(#storyWindmill)" />
+          <path d="M56 8C44 8 34 18 34 30H56V8Z" fill="url(#storyWindmill)" />
+          <path d="M8 56C20 56 30 46 30 34H8V56Z" fill="url(#storyWindmill)" />
+          <path d="M56 56C44 56 34 46 34 34H56V56Z" fill="url(#storyWindmill)" />
+        </svg>
+      </div>
+
       <div
         ref={pinStageRef}
         className="portfolio-container relative z-10 md:min-h-[calc(100vh-76px)] flex flex-col items-center justify-center py-16 md:py-12"
@@ -164,23 +254,29 @@ export function DesignStatement() {
               : 'space-y-16 md:space-y-0 md:grid md:place-items-center'
           }`}
         >
-          {lines.map((sentence, idx) => {
-            const isLast = idx === lines.length - 1
-
-            return (
-              <p
-                key={sentence}
-                ref={(el) => {
-                  lineRefs.current[idx] = el
+          {STATEMENT_SLIDES.map((item, idx) => (
+            <p
+              key={item.sticker}
+              ref={(el) => {
+                lineRefs.current[idx] = el
+              }}
+              className={`font-display text-2xl sm:text-4xl lg:text-[46px] font-medium leading-[1.34] tracking-tight text-[#FFFCE1] ${
+                !prefersReducedMotion ? 'md:col-start-1 md:row-start-1' : ''
+              }`}
+            >
+              <span>{item.prefix}</span>
+              <span
+                style={{
+                  background: item.bg,
+                  transform: `rotate(${item.tilt})`,
                 }}
-                className={`font-display text-2xl sm:text-4xl lg:text-[46px] font-medium leading-[1.2] tracking-tight ${
-                  !prefersReducedMotion ? 'md:col-start-1 md:row-start-1' : ''
-                } ${isLast ? 'text-[#0AE448]' : 'text-[#FFFCE1]'}`}
+                className="gsap-sticker inline-block rounded-lg px-3.5 py-0.5 sm:px-4 sm:py-1 font-semibold tracking-tight mx-1 transition-transform duration-300 hover:rotate-0 hover:scale-[1.03]"
               >
-                {sentence}
-              </p>
-            )
-          })}
+                {item.sticker}
+              </span>
+              {item.suffix && <span>{item.suffix}</span>}
+            </p>
+          ))}
         </div>
       </div>
     </section>

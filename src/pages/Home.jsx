@@ -1,14 +1,14 @@
 import { useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Award, Compass, Layers, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Award, Compass, Layers, Sparkles } from 'lucide-react'
 import { PROFILE_DATA } from '../data/profile'
 import { PROJECTS_DATA } from '../data/projects'
 import { CERTIFICATIONS_DATA } from '../data/experience'
 import { AboutBento } from '../components/common/AboutBento'
 import { AssetFrame } from '../components/common/AssetFrame'
 import { ContactSection } from '../components/common/ContactSection'
+import { FlairButton } from '../components/common/FlairButton'
 import { SkillsShowcase } from '../components/common/SkillsShowcase'
-import { MagneticWrap } from '../components/common/MagneticWrap'
 import { AmbientBackground, RadialGlow, SectionDivider } from '../components/motion'
 import { DesignStatement } from '../components/home/DesignStatement'
 import { HeroShowcaseStage } from '../components/home/HeroShowcaseStage'
@@ -137,59 +137,100 @@ export function Home({ onDownloadResume }) {
 
         <div className="portfolio-container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Editorial Pitch */}
-            <div data-hero-parallax="left" className="lg:col-span-6 text-left">
-              <div
-                data-hero-action
-                className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#42433D]/70 bg-[#121514] px-3.5 py-1 text-[11px] font-medium text-[#BBBAA6]"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0AE448]" aria-hidden="true" />
-                <span>UI/UX &amp; Product Designer · Portfolio 2026</span>
+            {/* Left Editorial Pitch with GSAP Sculptural Windmill + Curly Brace Framing */}
+            <div data-hero-parallax="left" className="relative lg:col-span-6 text-left">
+              <div className="flex items-center justify-between gap-4 mb-4">
+                <div
+                  data-hero-action
+                  className="inline-flex items-center gap-2 rounded-full border border-[#42433D]/70 bg-[#121514] px-3.5 py-1 text-[11px] font-medium text-[#BBBAA6]"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0AE448]" aria-hidden="true" />
+                  <span>UI/UX &amp; Product Designer · Portfolio 2026</span>
+                </div>
+
+                {/* GSAP 4-Petal Sculptural Gradient Windmill */}
+                <span
+                  data-hero-action
+                  data-parallax-rotate="220"
+                  aria-hidden="true"
+                  className="hidden sm:inline-flex shrink-0"
+                >
+                  <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                      <linearGradient id="heroWindmillGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#FF8709" />
+                        <stop offset="100%" stopColor="#FEC5FB" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M8 8C20 8 30 18 30 30H8V8Z" fill="url(#heroWindmillGrad)" />
+                    <path d="M56 8C44 8 34 18 34 30H56V8Z" fill="url(#heroWindmillGrad)" />
+                    <path d="M8 56C20 56 30 46 30 34H8V56Z" fill="url(#heroWindmillGrad)" />
+                    <path d="M56 56C44 56 34 46 34 34H56V56Z" fill="url(#heroWindmillGrad)" />
+                  </svg>
+                </span>
               </div>
 
-              <h1
-                data-hero-title
-                className="font-display text-[32px] sm:text-[44px] lg:text-[52px] font-semibold leading-[1.12] tracking-tight text-[#FFFCE1]"
-              >
-                Design shaped by how{' '}
-                <span className="hero-gradient-highlight">
-                  real people actually decide.
-                </span>
-              </h1>
+              <div className="relative">
+                <h1
+                  data-hero-title
+                  className="font-display text-[34px] sm:text-[46px] lg:text-[54px] font-semibold leading-[1.1] tracking-tight text-[#FFFCE1]"
+                >
+                  Design shaped by how{' '}
+                  <span className="hero-gradient-highlight">
+                    real people actually decide.
+                  </span>
+                </h1>
 
-              <p
-                data-hero-sub
-                className="mt-5 text-sm sm:text-base text-[#BBBAA6] leading-relaxed max-w-xl"
-              >
-                {PROFILE_DATA.hero.intro}
-              </p>
+                {/* Subtle GSAP Kinetic Wave Ribbon Motif */}
+                <svg
+                  width="54"
+                  height="26"
+                  viewBox="0 0 54 26"
+                  fill="none"
+                  aria-hidden="true"
+                  data-parallax-rotate="-60"
+                  className="hidden sm:block absolute -bottom-2 right-2 pointer-events-none opacity-85"
+                >
+                  <defs>
+                    <linearGradient id="heroWaveGrad" x1="0" y1="0" x2="54" y2="26" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#F7BDF8" />
+                      <stop offset="55%" stopColor="#9D95FF" />
+                      <stop offset="100%" stopColor="#2F3CC0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M4 20C10 6 16 6 22 20C28 6 34 6 40 20C44 10 48 10 50 18"
+                    stroke="url(#heroWaveGrad)"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <MagneticWrap>
-                  <a
-                    href="#featured-projects"
-                    onClick={scrollToFeatured}
-                    data-hero-action
-                    className="pill-btn cta-glow inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[#0E100F]"
-                    style={{
-                      background: 'linear-gradient(90deg, #0AE448 0%, #6EE7B7 100%)',
-                    }}
-                  >
-                    <span>{PROFILE_DATA.hero.primaryCta}</span>
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </a>
-                </MagneticWrap>
+              {/* Manifesto Framed by GSAP Curly Braces { ... } */}
+              <div data-hero-sub className="mt-6 flex items-stretch gap-3 max-w-xl">
+                <svg width="12" height="100%" viewBox="0 0 12 72" preserveAspectRatio="none" fill="none" aria-hidden="true" className="text-[#FFFCE1]/75 shrink-0 w-3">
+                  <path d="M11 2C6 2 5 6 5 14V28C5 33 2 36 1 36C2 36 5 39 5 44V58C5 66 6 70 11 70" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                </svg>
+                <p className="text-sm sm:text-base text-[#BBBAA6] leading-relaxed py-0.5">
+                  {PROFILE_DATA.hero.intro}
+                </p>
+                <svg width="12" height="100%" viewBox="0 0 12 72" preserveAspectRatio="none" fill="none" aria-hidden="true" className="text-[#FFFCE1]/75 shrink-0 w-3">
+                  <path d="M1 2C6 2 7 6 7 14V28C7 33 10 36 11 36C10 36 7 39 7 44V58C7 66 6 70 1 70" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                </svg>
+              </div>
 
-                <MagneticWrap>
-                  <button
-                    type="button"
-                    onClick={onDownloadResume}
-                    data-hero-action
-                    className="pill-btn inline-flex items-center justify-center rounded-full border border-[#42433D] bg-[#0E100F] px-6 py-3 text-sm font-medium text-[#FFFCE1] hover:border-[#0AE448] hover:text-[#0AE448] cursor-pointer"
-                  >
-                    {PROFILE_DATA.hero.secondaryCta}
-                  </button>
-                </MagneticWrap>
+              <div data-hero-action className="mt-8 flex flex-wrap items-center gap-3.5">
+                <FlairButton href="#featured-projects" onClick={scrollToFeatured} variant="primary">
+                  <span>{PROFILE_DATA.hero.primaryCta}</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </FlairButton>
+
+                <FlairButton onClick={onDownloadResume} variant="outline">
+                  <span>{PROFILE_DATA.hero.secondaryCta}</span>
+                  <ArrowDown className="w-4 h-4 rounded-full border border-current p-0.5" aria-hidden="true" />
+                </FlairButton>
               </div>
 
               {/* Factual Credibility Strip */}
@@ -303,15 +344,10 @@ export function Home({ onDownloadResume }) {
           </div>
 
           <div className="mt-12 text-center" data-reveal>
-            <MagneticWrap>
-              <Link
-                to="/projects"
-                className="pill-btn inline-flex items-center justify-center gap-2 rounded-full border border-[#42433D] bg-[#121514] px-7 py-3 text-xs sm:text-sm font-medium text-[#FFFCE1] hover:border-[#0AE448] hover:text-[#0AE448]"
-              >
-                <span>Explore All 9 Case Studies</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </MagneticWrap>
+            <FlairButton to="/projects" variant="outline">
+              <span>Explore All 9 Case Studies</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </FlairButton>
           </div>
         </div>
       </section>

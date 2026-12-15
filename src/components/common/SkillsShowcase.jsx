@@ -11,6 +11,7 @@ const PILLAR_CONFIG = [
   {
     number: '01',
     accent: '#0AE448',
+    gradient: 'linear-gradient(90deg, #0AE448 0%, #ABFF84 100%)',
     icon: Compass,
     title: 'Product & UX Strategy',
     summary:
@@ -20,6 +21,7 @@ const PILLAR_CONFIG = [
   {
     number: '02',
     accent: '#00BAE2',
+    gradient: 'linear-gradient(90deg, #00BAE2 0%, #FEC5FB 100%)',
     icon: Layers,
     title: 'UI Systems & Visual Craft',
     summary:
@@ -29,6 +31,7 @@ const PILLAR_CONFIG = [
   {
     number: '03',
     accent: '#FF8709',
+    gradient: 'linear-gradient(90deg, #FF8709 0%, #F7BDF8 100%)',
     icon: MousePointerClick,
     title: 'Prototyping & Interaction Clarity',
     summary:
@@ -37,7 +40,8 @@ const PILLAR_CONFIG = [
   },
   {
     number: '04',
-    accent: '#F100CB',
+    accent: '#9D95FF',
+    gradient: 'linear-gradient(90deg, #F7BDF8 0%, #9D95FF 55%, #2F3CC0 100%)',
     icon: Code2,
     title: 'Frontend Collaboration & Handoff',
     summary:
@@ -137,7 +141,7 @@ export function SkillsShowcase({ variant = 'home' }) {
           </p>
         </div>
 
-        {/* Executive 2x2 Capability Architecture Grid */}
+        {/* Executive 2x2 Capability Architecture with Official GSAP Top Accent Ribbons */}
         <div
           data-stagger-group
           className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6"
@@ -160,31 +164,35 @@ export function SkillsShowcase({ variant = 'home' }) {
                     isHighlightedByTool
                       ? {
                           borderColor: cfg.accent,
-                          boxShadow: `0 16px 36px -14px ${cfg.accent}40`,
+                          boxShadow: `0 16px 36px -14px ${cfg.accent}45`,
                         }
                       : undefined
                   }
                   className="glow-card relative overflow-hidden h-full rounded-[24px] border border-[#42433D]/75 bg-[#141716] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all"
                 >
+                  {/* GSAP Official Multi-Stop Top Hairline Gradient */}
+                  <span
+                    aria-hidden="true"
+                    style={{ background: cfg.gradient }}
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
+                  />
+
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-20 -right-20 w-48 h-48 rounded-full blur-3xl opacity-20"
+                    className="pointer-events-none absolute -top-20 -right-20 w-48 h-48 rounded-full blur-3xl opacity-22"
                     style={{ backgroundColor: cfg.accent }}
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-film-grain opacity-[0.04]"
+                    className="pointer-events-none absolute inset-0 bg-film-grain opacity-[0.045]"
                   />
 
-                  <div className="relative z-10">
+                  <div className="relative z-10 pt-1">
                     <div className="flex items-center justify-between gap-3 mb-4">
                       <div className="flex items-center gap-3">
                         <span
-                          style={{
-                            color: cfg.accent,
-                            backgroundColor: `${cfg.accent}1A`,
-                          }}
-                          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                          style={{ background: cfg.gradient }}
+                          className="w-10 h-10 rounded-xl flex items-center justify-center text-[#0E100F] shrink-0 shadow-sm"
                         >
                           <Icon className="w-4 h-4" aria-hidden="true" />
                         </span>
@@ -232,7 +240,7 @@ export function SkillsShowcase({ variant = 'home' }) {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-film-grain opacity-[0.04]"
+            className="pointer-events-none absolute inset-0 bg-film-grain opacity-[0.045]"
           />
 
           <div className="relative z-10">

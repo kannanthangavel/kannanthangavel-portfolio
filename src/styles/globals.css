@@ -17,6 +17,15 @@
   --accent-pale-green: #F3FFEE;
   --accent-orange: #FF8709;
   --accent-pink: #F100CB;
+  --accent-lilac: #9D95FF;
+  --accent-lt-green: #ABFF84;
+  --accent-soft-pink: #FEC5FB;
+  --gradient-macha: linear-gradient(90deg, #0AE448 0%, #ABFF84 100%);
+  --gradient-orange-crush: linear-gradient(135deg, #FF8709 0%, #F7BDF8 100%);
+  --gradient-lipstick: linear-gradient(135deg, #F7BDF8 0%, #CD237F 100%);
+  --gradient-purple-haze: linear-gradient(135deg, #F7BDF8 0%, #9D95FF 45%, #2F3CC0 100%);
+  --gradient-emerald-city: linear-gradient(135deg, #0AE448 0%, #0085D0 100%);
+  --gradient-summer-fair: linear-gradient(135deg, #00BAE2 0%, #FEC5FB 100%);
 }
 
 html.light {
@@ -259,6 +268,45 @@ html.light .glow-card:hover {
   color: #191919;
   border-radius: 16px;
   border: 1.5px solid rgba(0, 186, 226, 0.45);
+}
+
+/* Protect GSAP gradient sticker & pill contrast across both Dark and Light modes */
+.gsap-sticker {
+  color: #0E100F !important;
+  box-shadow: 0 10px 26px -10px rgba(14, 16, 15, 0.35);
+}
+
+/* GSAP Flair Button Contrast Lock for Dark & Light Mode */
+.flair-btn-primary {
+  border: 2px solid #0AE448;
+  background-color: #0AE448;
+  color: #0E100F;
+}
+.flair-btn-primary:hover {
+  color: #FFFCE1;
+}
+.flair-btn-primary .flair-fill {
+  background-color: #0E100F;
+}
+
+.flair-btn-outline {
+  border: 2px solid #0AE448;
+  background-color: #0E100F;
+  color: #FFFCE1;
+}
+.flair-btn-outline:hover {
+  color: #0E100F;
+}
+.flair-btn-outline .flair-fill {
+  background-color: #0AE448;
+}
+
+html.light .flair-btn-outline {
+  background-color: #FFFFFF;
+  color: #0E100F;
+}
+html.light .flair-btn-outline:hover {
+  color: #0E100F;
 }
 
 ::-webkit-scrollbar {
