@@ -89,18 +89,19 @@ export function CustomCursor() {
         return
       }
 
-      // Default subtle reticle
+      // Default subtle reticle adapting cleanly between dark and light themes
+      const isLightMode = document.documentElement.classList.contains('light')
       labelEl.textContent = ''
       gsap.to(labelEl, { opacity: 0, duration: 0.1, overwrite: 'auto' })
-      gsap.to(dot, { opacity: 1, scale: 1, duration: 0.18, overwrite: 'auto' })
+      gsap.to(dot, { opacity: 0.9, scale: 1, duration: 0.15, overwrite: 'auto' })
       gsap.to(pill, {
         opacity: 1,
-        width: 30,
-        height: 30,
+        width: 28,
+        height: 28,
         borderRadius: 999,
         backgroundColor: 'transparent',
-        borderColor: 'rgba(255, 252, 225, 0.3)',
-        duration: 0.22,
+        borderColor: isLightMode ? 'rgba(14, 16, 15, 0.28)' : 'rgba(255, 252, 225, 0.28)',
+        duration: 0.18,
         ease: 'power3.out',
         overwrite: 'auto',
       })

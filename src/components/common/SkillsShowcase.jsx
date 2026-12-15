@@ -159,7 +159,6 @@ export function SkillsShowcase({ variant = 'home' }) {
               >
                 <article
                   data-stagger-item
-                  data-scale-in
                   style={
                     isHighlightedByTool
                       ? {

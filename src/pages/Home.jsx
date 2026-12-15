@@ -13,7 +13,6 @@ import { AmbientBackground, RadialGlow, SectionDivider } from '../components/mot
 import { DesignStatement } from '../components/home/DesignStatement'
 import { HeroShowcaseStage } from '../components/home/HeroShowcaseStage'
 import { JourneyTimeline } from '../components/home/JourneyTimeline'
-import { KineticRibbon } from '../components/home/KineticRibbon'
 import { ProjectVisualPreview } from '../components/case-study/ProjectVisualPreview'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -137,89 +136,32 @@ export function Home({ onDownloadResume }) {
 
         <div className="portfolio-container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Editorial Pitch with GSAP Sculptural Windmill + Curly Brace Framing */}
-            <div data-hero-parallax="left" className="relative lg:col-span-6 text-left">
-              <div className="flex items-center justify-between gap-4 mb-4">
-                <div
-                  data-hero-action
-                  className="inline-flex items-center gap-2 rounded-full border border-[#42433D]/70 bg-[#121514] px-3.5 py-1 text-[11px] font-medium text-[#BBBAA6]"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0AE448]" aria-hidden="true" />
-                  <span>UI/UX &amp; Product Designer · Portfolio 2026</span>
-                </div>
+            {/* Left Editorial Pitch */}
+            <div className="lg:col-span-6 text-left">
+              <div
+                data-hero-action
+                className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#42433D]/70 bg-[#121514] px-3.5 py-1 text-[11px] font-medium text-[#BBBAA6]"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0AE448]" aria-hidden="true" />
+                <span>UI/UX &amp; Product Designer · Portfolio 2026</span>
+              </div>
 
-                {/* GSAP 4-Petal Sculptural Gradient Windmill */}
-                <span
-                  data-hero-action
-                  data-parallax-rotate="220"
-                  aria-hidden="true"
-                  className="hidden sm:inline-flex shrink-0"
-                >
-                  <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
-                    <defs>
-                      <linearGradient id="heroWindmillGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#FF8709" />
-                        <stop offset="100%" stopColor="#FEC5FB" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M8 8C20 8 30 18 30 30H8V8Z" fill="url(#heroWindmillGrad)" />
-                    <path d="M56 8C44 8 34 18 34 30H56V8Z" fill="url(#heroWindmillGrad)" />
-                    <path d="M8 56C20 56 30 46 30 34H8V56Z" fill="url(#heroWindmillGrad)" />
-                    <path d="M56 56C44 56 34 46 34 34H56V56Z" fill="url(#heroWindmillGrad)" />
-                  </svg>
+              <h1
+                data-hero-title
+                className="font-display text-[34px] sm:text-[46px] lg:text-[52px] font-semibold leading-[1.12] tracking-tight text-[#FFFCE1]"
+              >
+                Design shaped by how{' '}
+                <span className="hero-gradient-highlight">
+                  real people actually decide.
                 </span>
-              </div>
+              </h1>
 
-              <div className="relative">
-                <h1
-                  data-hero-title
-                  className="font-display text-[34px] sm:text-[46px] lg:text-[54px] font-semibold leading-[1.1] tracking-tight text-[#FFFCE1]"
-                >
-                  Design shaped by how{' '}
-                  <span className="hero-gradient-highlight">
-                    real people actually decide.
-                  </span>
-                </h1>
-
-                {/* Subtle GSAP Kinetic Wave Ribbon Motif */}
-                <svg
-                  width="54"
-                  height="26"
-                  viewBox="0 0 54 26"
-                  fill="none"
-                  aria-hidden="true"
-                  data-parallax-rotate="-60"
-                  className="hidden sm:block absolute -bottom-2 right-2 pointer-events-none opacity-85"
-                >
-                  <defs>
-                    <linearGradient id="heroWaveGrad" x1="0" y1="0" x2="54" y2="26" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stopColor="#F7BDF8" />
-                      <stop offset="55%" stopColor="#9D95FF" />
-                      <stop offset="100%" stopColor="#2F3CC0" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M4 20C10 6 16 6 22 20C28 6 34 6 40 20C44 10 48 10 50 18"
-                    stroke="url(#heroWaveGrad)"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-
-              {/* Manifesto Framed by GSAP Curly Braces { ... } */}
-              <div data-hero-sub className="mt-6 flex items-stretch gap-3 max-w-xl">
-                <svg width="12" height="100%" viewBox="0 0 12 72" preserveAspectRatio="none" fill="none" aria-hidden="true" className="text-[#FFFCE1]/75 shrink-0 w-3">
-                  <path d="M11 2C6 2 5 6 5 14V28C5 33 2 36 1 36C2 36 5 39 5 44V58C5 66 6 70 11 70" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-                </svg>
-                <p className="text-sm sm:text-base text-[#BBBAA6] leading-relaxed py-0.5">
-                  {PROFILE_DATA.hero.intro}
-                </p>
-                <svg width="12" height="100%" viewBox="0 0 12 72" preserveAspectRatio="none" fill="none" aria-hidden="true" className="text-[#FFFCE1]/75 shrink-0 w-3">
-                  <path d="M1 2C6 2 7 6 7 14V28C7 33 10 36 11 36C10 36 7 39 7 44V58C7 66 6 70 1 70" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-                </svg>
-              </div>
+              <p
+                data-hero-sub
+                className="mt-5 text-sm sm:text-base text-[#BBBAA6] leading-relaxed max-w-xl"
+              >
+                {PROFILE_DATA.hero.intro}
+              </p>
 
               <div data-hero-action className="mt-8 flex flex-wrap items-center gap-3.5">
                 <FlairButton href="#featured-projects" onClick={scrollToFeatured} variant="primary">
@@ -229,7 +171,7 @@ export function Home({ onDownloadResume }) {
 
                 <FlairButton onClick={onDownloadResume} variant="outline">
                   <span>{PROFILE_DATA.hero.secondaryCta}</span>
-                  <ArrowDown className="w-4 h-4 rounded-full border border-current p-0.5" aria-hidden="true" />
+                  <ArrowDown className="w-4 h-4" aria-hidden="true" />
                 </FlairButton>
               </div>
 
@@ -252,7 +194,7 @@ export function Home({ onDownloadResume }) {
             </div>
 
             {/* Right Interactive Live Case Study Stage */}
-            <div data-hero-parallax="right" className="lg:col-span-6">
+            <div className="lg:col-span-6">
               <HeroShowcaseStage />
             </div>
           </div>
@@ -268,10 +210,8 @@ export function Home({ onDownloadResume }) {
         </div>
       </section>
 
-      {/* GSAP Scroll-Scrubbed Dual Typography Ribbon */}
-      <KineticRibbon />
-
-      {/* Personal Story — Pinned Business-to-Design Narrative */}
+      {/* Personal Philosophy — Scroll-Illuminated Perspective */}
+      <SectionDivider />
       <DesignStatement />
 
       {/* Selected Work Showcase */}
@@ -306,23 +246,17 @@ export function Home({ onDownloadResume }) {
             {featuredProjects.map((project, idx) => (
               <div
                 key={project.id}
-                data-parallax-y={idx % 3 === 1 ? -22 : 18}
+                data-parallax-y={idx % 3 === 1 ? -14 : 12}
               >
                 <Link
                   to={project.to}
                   data-stagger-item
-                  data-scale-in
                   data-cursor="project"
                   className="project-card-group group block rounded-[24px] focus-visible:outline-none"
                 >
                   <div className="project-thumb-wrap glow-card rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514] p-2.5">
-                    <div
-                      data-image-reveal
-                      className="rounded-[18px] overflow-hidden aspect-[1256/844] bg-[#0E100F] flex items-center justify-center relative"
-                    >
-                      <div data-parallax-img className="w-full h-full flex items-center justify-center">
-                        <ProjectVisualPreview project={project} contain />
-                      </div>
+                    <div className="rounded-[18px] overflow-hidden aspect-[1256/844] bg-[#0E100F] flex items-center justify-center relative">
+                      <ProjectVisualPreview project={project} contain />
                     </div>
                     <div className="pt-3 px-1.5 pb-1 flex items-center justify-between gap-2">
                       <div className="min-w-0">
@@ -422,7 +356,7 @@ export function Home({ onDownloadResume }) {
             })}
           </div>
 
-          <div data-reveal data-scale-in>
+          <div data-reveal>
             <AboutBento variant="home" />
           </div>
         </div>
@@ -469,22 +403,16 @@ export function Home({ onDownloadResume }) {
                   data-stagger-item
                   className="flex flex-col items-center text-center"
                 >
-                  <div
-                    data-image-reveal
-                    data-scale-in
-                    className="w-full rounded-[20px] overflow-hidden border border-[#42433D]/70 bg-[#151817] aspect-[16/10]"
-                  >
+                  <div className="w-full rounded-[20px] overflow-hidden border border-[#42433D]/70 bg-[#151817] aspect-[16/10]">
                     {cert.imageSrc ? (
-                      <div data-parallax-img className="w-full h-full">
-                        <AssetFrame
-                          src={cert.imageSrc}
-                          alt={`${cert.issuer} — ${cert.title}`}
-                          aspectClass="aspect-[16/10]"
-                          fallbackTitle={cert.issuer}
-                          fallbackSubtitle={`${cert.title} (${cert.year})`}
-                          className="border-0"
-                        />
-                      </div>
+                      <AssetFrame
+                        src={cert.imageSrc}
+                        alt={`${cert.issuer} — ${cert.title}`}
+                        aspectClass="aspect-[16/10]"
+                        fallbackTitle={cert.issuer}
+                        fallbackSubtitle={`${cert.title} (${cert.year})`}
+                        className="border-0"
+                      />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-[#F8FAFC] to-[#E2E8F0] p-4 flex items-center justify-center">
                         <div className="w-full h-full rounded-xl bg-white border border-[#CBD5E1] shadow-sm p-4 flex flex-col justify-between text-left text-[#191919]">

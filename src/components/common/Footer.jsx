@@ -25,20 +25,12 @@ export function Footer() {
 
       <div className="portfolio-container relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12">
-          {/* Brand Column + GSAP-Style Curly Brace Tagline */}
+          {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
             <BrandLogo />
-            <div className="inline-flex items-center gap-2 text-xs text-[#BBBAA6]">
-              <svg width="10" height="28" viewBox="0 0 10 28" fill="none" aria-hidden="true" className="text-[#0AE448] shrink-0">
-                <path d="M9 1C5 1 4 3 4 7V11C4 13 2 14 1 14C2 14 4 15 4 17V21C4 25 5 27 9 27" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-              <span className="max-w-xs leading-relaxed">
-                UI/UX &amp; Product Designer shaping structured workflows and calm digital products.
-              </span>
-              <svg width="10" height="28" viewBox="0 0 10 28" fill="none" aria-hidden="true" className="text-[#0AE448] shrink-0">
-                <path d="M1 1C5 1 6 3 6 7V11C6 13 8 14 9 14C8 14 6 15 6 17V21C6 25 5 27 1 27" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-            </div>
+            <p className="text-xs text-[#BBBAA6] max-w-xs leading-relaxed">
+              UI/UX &amp; Product Designer shaping structured workflows and calm digital products.
+            </p>
             <p className="text-[11px] font-medium text-[#0AE448] flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0AE448] availability-pulse" aria-hidden="true" />
               <span>{SITE_META.announcementLead}</span>

@@ -12,6 +12,7 @@ export function HeroShowcaseStage() {
   const [activeIdx, setActiveIdx] = useState(0)
   const [paused, setPaused] = useState(false)
   const visualWrapRef = useRef(null)
+  const progressRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
 
   const activeProject = HERO_CASES[activeIdx] || HERO_CASES[0]
@@ -20,7 +21,7 @@ export function HeroShowcaseStage() {
     if (paused || prefersReducedMotion) return undefined
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % HERO_CASES.length)
-    }, 4500)
+    }, 4600)
     return () => clearInterval(timer)
   }, [paused, prefersReducedMotion])
 
@@ -29,13 +30,12 @@ export function HeroShowcaseStage() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         visualWrapRef.current,
-        { opacity: 0.45, y: 8, scale: 0.985 },
+        { opacity: 0.45, y: 10 },
         {
           opacity: 1,
           y: 0,
-          scale: 1,
-          duration: 0.48,
-          ease: 'expo.out',
+          duration: 0.5,
+          ease: 'power3.out',
           clearProps: 'transform,opacity',
         }
       )
@@ -43,17 +43,43 @@ export function HeroShowcaseStage() {
     return () => ctx.revert()
   }, [activeIdx, prefersReducedMotion])
 
+  useEffect(() => {
+    if (prefersReducedMotion || !progressRef.current) return undefined
+    gsap.killTweensOf(progressRef.current)
+    if (paused) {
+      gsap.set(progressRef.current, { scaleX: 1, opacity: 0.45 })
+      return undefined
+    }
+    const tween = gsap.fromTo(
+      progressRef.current,
+      { scaleX: 0, opacity: 0.9 },
+      { scaleX: 1, opacity: 0.9, duration: 4.5, ease: 'none' }
+    )
+    return () => tween.kill()
+  }, [activeIdx, paused, prefersReducedMotion])
+
   return (
     <div
       data-hero-visual
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="rounded-[24px] border border-[#42433D]/75 bg-[#121514] p-4 sm:p-5 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.45)]"
+      className="relative overflow-hidden rounded-[24px] border border-[#42433D]/75 bg-[#121514] p-4 sm:p-5 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.45)]"
     >
+      {/* Subtle Live Cycle Indicator Bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#42433D]/35"
+      >
+        <div
+          ref={progressRef}
+          className="h-full w-full origin-left bg-gradient-to-r from-[#0AE448] to-[#00BAE2]"
+        />
+      </div>
+
       {/* Interactive Top Selector Tabs */}
-      <div className="flex items-center justify-between gap-2 mb-3.5">
+      <div className="flex items-center justify-between gap-2 mb-3.5 pt-1">
         <span className="text-[11px] font-mono uppercase tracking-wider text-[#BBBAA6]">
-          Featured Work Preview
+          Selected Case Preview
         </span>
         <div role="tablist" aria-label="Featured Hero Case Studies" className="flex items-center gap-1.5">
           {HERO_CASES.map((proj, idx) => {

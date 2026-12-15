@@ -88,14 +88,8 @@ export function ProjectCard({ project, index }) {
           data-cursor="project"
           className="project-card-group block rounded-[24px] focus-visible:outline-none"
         >
-          <div
-            data-image-reveal
-            data-scale-in
-            className="project-thumb-wrap glow-card relative rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514] p-1.5 sm:p-2"
-          >
-            <div data-parallax-img className="rounded-[20px] overflow-hidden">
-              <ProjectVisualPreview project={project} />
-            </div>
+          <div className="project-thumb-wrap glow-card relative rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514] p-1.5 sm:p-2">
+            <ProjectVisualPreview project={project} />
           </div>
           <div className="mt-3 flex items-center justify-center">
             <span className="rounded-full border border-[#42433D]/80 bg-[#151817] px-4 py-1 text-[11px] font-medium text-[#FFFCE1]/90 group-hover:border-[#0AE448]/70 group-hover:text-[#0AE448] transition-colors">
