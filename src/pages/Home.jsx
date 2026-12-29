@@ -9,7 +9,7 @@ import { AssetFrame } from '../components/common/AssetFrame'
 import { ContactSection } from '../components/common/ContactSection'
 import { FlairButton } from '../components/common/FlairButton'
 import { SkillsShowcase } from '../components/common/SkillsShowcase'
-import { AmbientBackground, RadialGlow, SectionDivider } from '../components/motion'
+import { AmbientBackground, RadialGlow, SectionDivider, ShinyText, TiltedCard } from '../components/motion'
 import { DesignStatement } from '../components/home/DesignStatement'
 import { HeroShowcaseStage } from '../components/home/HeroShowcaseStage'
 import { JourneyTimeline } from '../components/home/JourneyTimeline'
@@ -122,7 +122,7 @@ export function Home({ onDownloadResume }) {
         }}
         className="spotlight-surface relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 bg-[#0E100F]"
       >
-        <AmbientBackground variant="hero" showGrid showGrain spotlight />
+        <AmbientBackground variant="hero" interactive="squares" showGrain spotlight />
         <div
           ref={heroGlowRef}
           data-hero-parallax="glow"
@@ -226,7 +226,7 @@ export function Home({ onDownloadResume }) {
         <div className="portfolio-container relative z-10">
           <div data-reveal className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2] mb-2">
-              {PROFILE_DATA.featuredSection.eyebrow}
+              <ShinyText>{PROFILE_DATA.featuredSection.eyebrow}</ShinyText>
             </p>
             <h2
               id="featured-projects-heading"
@@ -248,31 +248,33 @@ export function Home({ onDownloadResume }) {
                 key={project.id}
                 data-parallax-y={idx % 3 === 1 ? -14 : 12}
               >
-                <Link
-                  to={project.to}
-                  data-stagger-item
-                  data-cursor="project"
-                  className="project-card-group group block rounded-[24px] focus-visible:outline-none"
-                >
-                  <div className="project-thumb-wrap glow-card rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514] p-2.5">
-                    <div className="rounded-[18px] overflow-hidden aspect-[1256/844] bg-[#0E100F] flex items-center justify-center relative">
-                      <ProjectVisualPreview project={project} contain />
-                    </div>
-                    <div className="pt-3 px-1.5 pb-1 flex items-center justify-between gap-2">
-                      <div className="min-w-0">
-                        <span className="block text-xs font-medium text-[#FFFCE1] truncate group-hover:text-[#0AE448] transition-colors">
-                          {project.title}
-                        </span>
-                        <span className="block text-[10px] text-[#BBBAA6] truncate">
-                          <span className="font-mono font-semibold text-[#0AE448]">{project.number}</span> · {project.category} · {project.year}
+                <TiltedCard maxTilt={4.5} scaleOnHover={1.018} className="rounded-[24px]">
+                  <Link
+                    to={project.to}
+                    data-stagger-item
+                    data-cursor="project"
+                    className="project-card-group group block rounded-[24px] focus-visible:outline-none"
+                  >
+                    <div className="project-thumb-wrap glow-card rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514] p-2.5">
+                      <div className="rounded-[18px] overflow-hidden aspect-[1256/844] bg-[#0E100F] flex items-center justify-center relative">
+                        <ProjectVisualPreview project={project} contain />
+                      </div>
+                      <div className="pt-3 px-1.5 pb-1 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="block text-xs font-medium text-[#FFFCE1] truncate group-hover:text-[#0AE448] transition-colors">
+                            {project.title}
+                          </span>
+                          <span className="block text-[10px] text-[#BBBAA6] truncate">
+                            <span className="font-mono font-semibold text-[#0AE448]">{project.number}</span> · {project.category} · {project.year}
+                          </span>
+                        </div>
+                        <span className="w-7 h-7 rounded-full bg-[#0E100F] border border-[#42433D] flex items-center justify-center text-[#0AE448] shrink-0 group-hover:border-[#0AE448] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </span>
                       </div>
-                      <span className="w-7 h-7 rounded-full bg-[#0E100F] border border-[#42433D] flex items-center justify-center text-[#0AE448] shrink-0 group-hover:border-[#0AE448] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </span>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
+                </TiltedCard>
               </div>
             ))}
           </div>

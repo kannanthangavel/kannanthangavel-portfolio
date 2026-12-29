@@ -1,3 +1,5 @@
+import { InteractiveCanvasBg } from './InteractiveCanvasBg'
+
 /**
  * Atmospheric Noise-Gradient, Geometric Pattern & Intersection Architecture.
  * Layers calibrated multi-stop gradient washes, architectural geometric patterns,
@@ -166,6 +168,8 @@ export function AmbientBackground({
   variant = 'hero',
   showGrid = false,
   pattern = 'grid',
+  interactive = null,
+  accentColor = '#0AE448',
   showGrain = true,
   spotlight = false,
   className = '',
@@ -177,8 +181,12 @@ export function AmbientBackground({
     >
       <AnimatedGradient variant={variant} />
       {spotlight && <div className="spotlight-glow-layer absolute inset-0" />}
-      {(showGrid || pattern !== 'grid') && (
-        <AnimatedGrid pattern={pattern} opacity={pattern === 'dots' ? 0.42 : 0.28} />
+      {interactive ? (
+        <InteractiveCanvasBg mode={interactive} accentColor={accentColor} />
+      ) : (
+        (showGrid || pattern !== 'grid') && (
+          <AnimatedGrid pattern={pattern} opacity={pattern === 'dots' ? 0.42 : 0.28} />
+        )
       )}
       {showGrain && <GrainOverlay opacity={0.065} />}
     </div>

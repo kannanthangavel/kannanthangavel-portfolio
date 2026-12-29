@@ -57,7 +57,7 @@ export function DesignStatement() {
       aria-label="Design Perspective"
       className="spotlight-surface relative overflow-hidden py-20 md:py-28 bg-[#0E100F]"
     >
-      <AmbientBackground variant="story" pattern="dots" showGrain spotlight />
+      <AmbientBackground variant="story" interactive="dots" showGrain spotlight />
 
       <div className="portfolio-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Sticky Editorial Anchor Column */}

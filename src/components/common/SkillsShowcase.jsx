@@ -6,6 +6,8 @@ import { gsap } from '../../animations/gsapConfig'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useSpotlight } from '../../hooks/useSpotlight'
 import { AmbientBackground } from '../motion/BackgroundSystem'
+import { SpotlightCard } from '../motion/ReactBitsCards'
+import { ShinyText } from '../motion/ReactBitsText'
 
 const PILLAR_CONFIG = [
   {
@@ -110,7 +112,7 @@ export function SkillsShowcase({ variant = 'home' }) {
       className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
       aria-labelledby={`skills-heading-${variant}`}
     >
-      <AmbientBackground variant="skills" pattern="dots" showGrain spotlight />
+      <AmbientBackground variant="skills" interactive="dots" showGrain spotlight />
 
       <div className="portfolio-container relative z-10">
         <div
@@ -120,11 +122,11 @@ export function SkillsShowcase({ variant = 'home' }) {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#0AE448] mb-2">
               <SparkleGlyph color="#0AE448" spinRef={starRef} />
-              <span>
+              <ShinyText>
                 {variant === 'about'
                   ? 'Core Disciplines'
                   : PROFILE_DATA.skillsSection.eyebrow}
-              </span>
+              </ShinyText>
             </div>
             <h2
               id={`skills-heading-${variant}`}
@@ -157,8 +159,9 @@ export function SkillsShowcase({ variant = 'home' }) {
                 key={group.category}
                 data-parallax-y={idx % 2 === 1 ? 14 : -14}
               >
-                <article
+                <SpotlightCard
                   data-stagger-item
+                  spotlightColor={`${cfg.accent}24`}
                   style={
                     isHighlightedByTool
                       ? {
@@ -167,7 +170,7 @@ export function SkillsShowcase({ variant = 'home' }) {
                         }
                       : undefined
                   }
-                  className="glow-card relative overflow-hidden h-full rounded-[24px] border border-[#42433D]/75 bg-[#141716] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all"
+                  className="glow-card h-full rounded-[24px] border border-[#42433D]/75 bg-[#141716] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all"
                 >
                   {/* GSAP Official Multi-Stop Top Hairline Gradient */}
                   <span
@@ -226,7 +229,7 @@ export function SkillsShowcase({ variant = 'home' }) {
                       </span>
                     ))}
                   </div>
-                </article>
+                </SpotlightCard>
               </div>
             )
           })}

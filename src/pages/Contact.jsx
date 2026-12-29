@@ -149,7 +149,7 @@ export function Contact() {
         onMouseMove={onMouseMove}
         className="spotlight-surface relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-20 bg-[#0E100F]"
       >
-        <AmbientBackground variant="contact" showGrid showGrain spotlight />
+        <AmbientBackground variant="contact" interactive="squares" showGrain spotlight />
         <RadialGlow color="green" position="50% 20%" opacity={0.075} />
 
         <div className="portfolio-container relative z-10 text-center max-w-3xl">

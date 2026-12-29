@@ -1,4 +1,4 @@
-import { AmbientBackground, SectionDivider } from '../motion'
+import { AmbientBackground, SectionDivider, SpotlightCard } from '../motion'
 
 /**
  * Senior UX Trade-Offs & Product Decisions band tailored uniquely to each case study,
@@ -17,7 +17,7 @@ export function CaseStudyTradeoffsSection({
     <>
       <SectionDivider />
       <section className="relative overflow-hidden py-16 md:py-22 bg-[#0E100F]">
-        <AmbientBackground variant="projects" pattern={pattern} showGrain />
+        <AmbientBackground variant="projects" interactive={pattern === 'dots' ? 'dots' : undefined} pattern={pattern} showGrain />
         <div className="portfolio-container relative z-10">
           <div data-reveal className="max-w-3xl mb-10">
             <p
@@ -33,10 +33,11 @@ export function CaseStudyTradeoffsSection({
 
           <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {decisions.map((item, idx) => (
-              <article
+              <SpotlightCard
                 key={item.title}
                 data-stagger-item
-                className="glow-card relative overflow-hidden rounded-[22px] border border-[#42433D]/80 bg-[#141716] p-6 flex flex-col justify-between gap-4"
+                spotlightColor={`${accentColor}24`}
+                className="glow-card rounded-[22px] border border-[#42433D]/80 bg-[#141716] p-6 flex flex-col justify-between gap-4"
               >
                 <div
                   aria-hidden="true"
@@ -63,7 +64,7 @@ export function CaseStudyTradeoffsSection({
                     {item.constraint}
                   </p>
                 </div>
-              </article>
+              </SpotlightCard>
             ))}
           </div>
         </div>

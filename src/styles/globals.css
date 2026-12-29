@@ -129,7 +129,28 @@ html.light .text-\[\#BBBAA6\]\/70 {
   color: var(--text-secondary) !important;
 }
 
-/* Preserve luminous typography inside intentionally dark editorial cards (e.g. WORLDCon'27 card) */
+html.light .preserve-dark {
+  background-color: #121514 !important;
+  color: #FFFCE1 !important;
+  border-color: rgba(66, 67, 61, 0.85) !important;
+}
+
+html.light .preserve-dark .bg-\[\#0E100F\],
+html.light .preserve-dark .bg-\[\#0E100F\]\/85,
+html.light .preserve-dark .bg-\[\#0E100F\]\/90,
+html.light .preserve-dark .bg-\[\#0E100F\]\/92 {
+  background-color: #0E100F !important;
+}
+
+html.light .preserve-dark .bg-\[\#141716\] {
+  background-color: #141716 !important;
+}
+
+html.light .preserve-dark .text-\[\#0E100F\] {
+  color: #0E100F !important;
+}
+
+/* Preserve luminous typography inside intentionally dark editorial cards & game modal */
 html.light .preserve-dark .text-\[\#FFFCE1\],
 html.light .preserve-dark .text-\[\#FFFCE1\]\/90 {
   color: #FFFCE1 !important;

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { PROJECTS_DATA } from '../../data/projects'
 import { ProjectVisualPreview } from '../case-study/ProjectVisualPreview'
+import { TiltedCard } from '../motion/ReactBitsCards'
 import { gsap } from '../../animations/gsapConfig'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
@@ -59,12 +60,13 @@ export function HeroShowcaseStage() {
   }, [activeIdx, paused, prefersReducedMotion])
 
   return (
-    <div
-      data-hero-visual
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden rounded-[24px] border border-[#42433D]/75 bg-[#121514] p-4 sm:p-5 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.45)]"
-    >
+    <TiltedCard maxTilt={3.5} scaleOnHover={1.012} className="rounded-[24px]">
+      <div
+        data-hero-visual
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className="relative overflow-hidden rounded-[24px] border border-[#42433D]/75 bg-[#121514] p-4 sm:p-5 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.45)]"
+      >
       {/* Subtle Live Cycle Indicator Bar */}
       <div
         aria-hidden="true"
@@ -135,5 +137,6 @@ export function HeroShowcaseStage() {
         </div>
       </Link>
     </div>
+    </TiltedCard>
   )
 }

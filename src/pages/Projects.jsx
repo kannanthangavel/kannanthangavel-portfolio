@@ -99,7 +99,7 @@ export function Projects() {
         onMouseMove={onMouseMove}
         className="spotlight-surface relative overflow-hidden pt-16 pb-14 md:pt-24 md:pb-16 text-center bg-[#0E100F]"
       >
-        <AmbientBackground variant="projects" showGrid showGrain spotlight />
+        <AmbientBackground variant="projects" interactive="squares" accentColor="#00BAE2" showGrain spotlight />
 
         <div className="portfolio-container relative z-10">
           <p

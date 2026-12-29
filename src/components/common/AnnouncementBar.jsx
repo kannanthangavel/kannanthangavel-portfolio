@@ -1,17 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Gamepad2 } from 'lucide-react'
 import { gsap } from '../../animations/gsapConfig'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
-/**
- * Maps each core page route to one of the portfolio's four brand accent colors:
- * Home (/) -> Green (#0AE448)
- * About (/about) -> Cyan (#00BAE2)
- * Projects & Case Studies (/projects*) -> Orange (#FF8709)
- * Resume (/resume) -> Pink (#F100CB)
- * Contact (/contact) -> Emerald/Cyan blend (#0AE448)
- */
 const PAGE_THEMES = {
   home: {
     accent: '#0AE448',
@@ -58,7 +50,7 @@ function getRouteTheme(pathname) {
   return PAGE_THEMES.home
 }
 
-export function AnnouncementBar() {
+export function AnnouncementBar({ gameOpen = false, onToggleGame }) {
   const { pathname } = useLocation()
   const barRef = useRef(null)
   const itemRef = useRef(null)
@@ -104,9 +96,9 @@ export function AnnouncementBar() {
 
       <div
         ref={itemRef}
-        className="portfolio-container relative z-10 flex items-center justify-center sm:justify-between gap-4"
+        className="portfolio-container relative z-10 flex items-center justify-between gap-3"
       >
-        <div className="inline-flex items-center gap-2.5">
+        <div className="inline-flex items-center gap-2.5 min-w-0">
           <span
             aria-hidden="true"
             style={{
@@ -115,25 +107,58 @@ export function AnnouncementBar() {
             }}
             className="w-2 h-2 rounded-full shrink-0 transition-colors duration-500"
           />
-          <span className="font-medium text-[#FFFCE1] tracking-tight">
+          <span className="font-medium text-[#FFFCE1] tracking-tight truncate">
             Available for New Opportunities
           </span>
         </div>
 
-        <Link
-          to="/contact"
-          style={{
-            backgroundColor: theme.accent,
-            color: theme.ctaText,
-          }}
-          className="group inline-flex items-center gap-1 rounded-full px-3 py-0.5 font-mono text-[11px] font-semibold tracking-wider hover:brightness-110 transition-all duration-300 shrink-0"
-        >
-          <span>Let&apos;s Talk</span>
-          <ArrowUpRight
-            className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          />
-        </Link>
+        <div className="flex items-center gap-2.5 shrink-0">
+          {/* Interactive Game Switch Pill */}
+          {onToggleGame && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={gameOpen}
+              onClick={onToggleGame}
+              className="group inline-flex items-center gap-2 rounded-full border border-[#42433D]/80 bg-[#0E100F]/85 px-2.5 py-0.5 text-[11px] font-medium text-[#FFFCE1] hover:border-[#0AE448] transition-colors cursor-pointer"
+            >
+              <Gamepad2
+                className="w-3.5 h-3.5 shrink-0"
+                style={{ color: theme.accent }}
+                aria-hidden="true"
+              />
+              <span className="hidden xs:inline">UX Game</span>
+              <span
+                aria-hidden="true"
+                className="relative inline-flex h-3.5 w-6 items-center rounded-full transition-colors duration-300"
+                style={{
+                  backgroundColor: gameOpen ? theme.accent : 'rgba(66, 67, 61, 0.8)',
+                }}
+              >
+                <span
+                  className={`inline-block h-2.5 w-2.5 rounded-full bg-[#FFFCE1] shadow transition-transform duration-300 ${
+                    gameOpen ? 'translate-x-3' : 'translate-x-0.5'
+                  }`}
+                />
+              </span>
+            </button>
+          )}
+
+          <Link
+            to="/contact"
+            style={{
+              backgroundColor: theme.accent,
+              color: theme.ctaText,
+            }}
+            className="group inline-flex items-center gap-1 rounded-full px-3 py-0.5 font-mono text-[11px] font-semibold tracking-wider hover:brightness-110 transition-all duration-300 shrink-0"
+          >
+            <span>Let&apos;s Talk</span>
+            <ArrowUpRight
+              className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
       </div>
     </div>
   )
