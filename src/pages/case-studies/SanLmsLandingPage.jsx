@@ -186,19 +186,42 @@ export function SanLmsLandingPage() {
             title: 'Clear Role Separation Between Admin & Learner Workflows',
             decision:
               'Dedicated separate scannable modules for attendance/reporting oversight and student coursework navigation instead of mixing audiences in one hero paragraph.',
+            rejected: 'Combining principal dashboards and student homework views into one undifferentiated screenshot collage.',
             constraint: 'Both school leaders and students evaluate the software from different needs.',
           },
           {
             title: 'Airy Spacing & Approachable Palette Over Dense Feature Grids',
             decision:
               'Used clean sky-blue tonal separation and generous card padding so non-technical educators feel confident exploring capabilities.',
+            rejected: 'Dark SaaS bento grids packed with micro badges and developer-oriented terminology.',
             constraint: 'First-time EdTech adopters hesitate when UI previews look overly technical.',
           },
           {
             title: 'Progressive Demo Conversion Flow',
             decision:
               'Placed low-friction Demo Request touchpoints cleanly at the opening fold and post-overview close.',
+            rejected: 'Blocking overview scrolling with aggressive mid-page sales popups.',
             constraint: 'Educators prefer understanding core modules before scheduling a walkthrough.',
+          },
+        ]}
+        systemsChecks={[
+          {
+            label: 'Dual-Audience Routing',
+            condition: 'Both a college principal and an IT coordinator scan the hero within the same week.',
+            systemResponse: 'Plain outcome framing in the opening fold speaks to institutional clarity first, then branches cleanly to specific feature cards.',
+            surfaceRipple: 'Shortens evaluation friction before filling the walkthrough request form.',
+          },
+          {
+            label: 'Tablet & Laptop Scaling',
+            condition: 'School staff preview the page on older 1366px classroom laptops or budget tablets.',
+            systemResponse: 'Controlled font scale steps and generous vertical card breathing room prevent crowded headline wrapping.',
+            surfaceRipple: 'Keeps CTA buttons visible above or cleanly near the fold on shorter 768px displays.',
+          },
+          {
+            label: 'Form Friction Minimization',
+            condition: 'Busy educator clicks Request Demo between classes.',
+            systemResponse: 'Predictable minimal inquiry path (institution name + contact) rather than a 12-field enterprise qualification form.',
+            surfaceRipple: 'Aligns landing-page promise of simplicity directly with its first conversion touchpoint.',
           },
         ]}
       />

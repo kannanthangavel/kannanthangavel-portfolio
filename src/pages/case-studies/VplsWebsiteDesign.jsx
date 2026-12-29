@@ -216,19 +216,42 @@ export function VplsWebsiteDesign() {
             title: 'Tabbed Service Categories Over Dense Brochure Lists',
             decision:
               'Grouped Fabrication, Pipeline Systems, Insulation, and Boiler services into structured interactive categories so project buyers inspect relevant capabilities cleanly.',
+            rejected: 'Six consecutive static bullet walls requiring heavy scrolling before reaching quote inquiries.',
             constraint: 'Procurement engineers evaluate specialized scopes quickly.',
           },
           {
             title: 'Safety-Orange Action Hierarchy Against Clean Plant Imagery',
             decision:
               'Paired high-contrast safety orange inquiry actions against clean white industrial framing so quote entry points stay unmistakable.',
+            rejected: 'Muted monochrome secondary buttons easily lost beside industrial photography.',
             constraint: 'Traditional industrial web pages often bury quote triggers in small text.',
           },
           {
             title: 'Credibility First Before Technical Specification Depth',
             decision:
               'Positioned plant reliability statements and partnership proof immediately beneath the hero before detailed scope lists.',
+            rejected: 'Leading with generic "About Founded in..." prose before showing live sector execution capability.',
             constraint: 'Heavy infrastructure clients look for operational dependability immediately.',
+          },
+        ]}
+        systemsChecks={[
+          {
+            label: 'Dark Orange Contrast',
+            condition: 'Bright industrial white cards paired with #FF8709 orange CTA labels under varied office displays.',
+            systemResponse: 'Enforced high-contrast dark label sizing or deep ink button treatment where small helper copy sits near orange fills.',
+            surfaceRipple: 'Maintains readable contrast across navigation buttons, active service tabs, and RFQ inquiry cards.',
+          },
+          {
+            label: 'Single-Column RFQ Stack',
+            condition: 'Site superintendent inspects vpls.in service capabilities from a phone directly on plant premises.',
+            systemResponse: 'Six-service tab switcher collapses cleanly into thumb-friendly accordion/pills with zero clipped tables.',
+            surfaceRipple: 'Phone click-to-call and quote entry stay reachable without zooming.',
+          },
+          {
+            label: 'Deep-Link Service State',
+            condition: 'Sales sends a prospective client specifically to Boiler or Insulation scope details.',
+            systemResponse: 'Category framing allows scannable jumping right into specific operational divisions rather than reading everything.',
+            surfaceRipple: 'Reduces pre-call clarification steps for the VPLS estimation team.',
           },
         ]}
       />

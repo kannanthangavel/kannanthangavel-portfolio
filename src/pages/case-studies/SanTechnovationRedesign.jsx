@@ -328,19 +328,42 @@ export function SanTechnovationRedesign() {
             title: 'Modular Service Taxonomy Over Long Monolithic Scrolling',
             decision:
               'Grouped Web Platforms, Automation, Embedded Systems, and IoT into distinct entry points so procurement leads locate their exact domain within two clicks.',
+            rejected: 'A single long vertical "About & Everything We Do" showcase page hiding capability boundaries.',
             constraint: 'Enterprise buyers arrive with specific technical requirements, not general curiosity.',
           },
           {
             title: 'Persistent Consultation Anchors Across Technical Depth',
             decision:
               'Kept predictable inquiry CTAs anchored at key decision seams rather than hiding contact actions strictly inside the footer.',
+            rejected: 'Forcing visitors back to the top navbar or bottom footer after reading technical service breakdowns.',
             constraint: 'Balancing scannable education with clear B2B lead routing.',
           },
           {
             title: 'Responsive Parity Without Sacrificing Specs',
             decision:
               'Structured comparison cards into adaptive breakpoints so technical capabilities stack cleanly on tablet and mobile viewports.',
+            rejected: 'Truncating engineering capability bullets on mobile breakpoints to squeeze vertical height.',
             constraint: 'Engineering stakeholders frequently share links across mobile devices.',
+          },
+        ]}
+        systemsChecks={[
+          {
+            label: 'Mobile & 320px Flow',
+            condition: 'Procurement engineer opens a shared capability link on a narrow Android viewport.',
+            systemResponse: 'Service specification blocks reflow cleanly into vertical full-width cards without horizontal tables.',
+            surfaceRipple: 'Preserves identical CTA ordering and 44px+ tap clearance across Desktop, Tablet, and Mobile.',
+          },
+          {
+            label: 'Zero-Overlap Navigation',
+            condition: 'Non-technical founder visits looking only for an overview rather than deep IoT specs.',
+            systemResponse: 'Opening positioning + plain-language capability summary settles core scope before diving into technical tiers.',
+            surfaceRipple: 'Consistent section-level consultation triggers ensure both technical and executive buyers convert cleanly.',
+          },
+          {
+            label: 'WCAG Surface Contrast',
+            condition: 'High-brightness office screens vs dark portfolio viewing modes.',
+            systemResponse: 'Specification cards sit inside crisp high-contrast panels (#F8FAFC / #0E100F) with #0284C7 / #00BAE2 action contrast.',
+            surfaceRipple: 'Matches component token ratios across footer inquiry routes and case documentation.',
           },
         ]}
       />

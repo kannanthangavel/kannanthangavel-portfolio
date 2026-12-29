@@ -186,19 +186,42 @@ export function CareerConnectIdentity() {
             title: 'Geometric Interlocking Monogram Over Intricate Illustrations',
             decision:
               'Built thick, balanced dual “C” geometry with controlled stroke weights so the logo stays unmistakable inside compact mobile navbars.',
+            rejected: 'Detailed node-and-circuit emblems that muddy into grey blobs at 20px icon scale.',
             constraint: 'Fine decorative marks blur at 16px–24px product UI sizes.',
           },
           {
             title: 'Tested Parity Across Light & Dark Product Surfaces',
             decision:
               'Verified brand cobalt-violet contrast ratios over both #F5F6FA web surfaces and deep #0D0D1A dark headers during identity exploration.',
+            rejected: 'Designing logo lockups strictly on a stark white deck background without dark-chrome testing.',
             constraint: 'Modern hiring platforms operate across multi-surface marketing and dashboard views.',
           },
           {
             title: 'Tokenized Accent System Ready for Product UI Alignment',
             decision:
               'Connected primary brand swatches directly to button states, focus indicators, and badge semantics across screens.',
+            rejected: 'Choosing arbitrary marketing colors unrelated to dashboard focus rings and active states.',
             constraint: 'Preventing marketing visuals from clashing with application UI hierarchy.',
+          },
+        ]}
+        systemsChecks={[
+          {
+            label: 'Micro-Scale 16px Parity',
+            condition: 'Monogram renders inside a cramped browser tab favicon or compact 24px mobile drawer.',
+            systemResponse: 'Negative space gap between interlocking "C" curves remains wide enough to hold distinct silhouette separation.',
+            surfaceRipple: 'Avoids maintaining two completely different "mini" vs "hero" brand icons.',
+          },
+          {
+            label: 'Monochrome Print Backup',
+            condition: 'Brand mark appears in grayscale recruitment invoices, PDF resumes, or single-ink signage.',
+            systemResponse: 'Clear shape overlap does not depend solely on blue-vs-violet color distinction to read as dual C forms.',
+            surfaceRipple: 'Preserves identity recognition across web UI, social avatars, and printed hiring briefs.',
+          },
+          {
+            label: 'UI Focus & State Tokens',
+            condition: 'Engineering maps brand swatches into interactive buttons and status pills inside CareerConnect Ai.',
+            systemResponse: 'Palette hierarchy distinguishes Primary Action (#2C25C4) from secondary highlights and neutral surface grays.',
+            surfaceRipple: 'Eliminates visual tug-of-war between brand identity colors and semantic validation badges.',
           },
         ]}
       />

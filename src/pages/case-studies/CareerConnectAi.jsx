@@ -508,19 +508,42 @@ export function CareerConnectAi() {
             title: 'Deferring Full Skill Taxonomies Until After Entry',
             decision:
               'Moved Mechanical, IT, Embedded, and Electrical skill pickers inside the workspace instead of blocking initial sign-up, allowing candidates to browse live opportunities first.',
+            rejected: 'Mandatory 4-step resume parser + full skill matrix wall prior to viewing role quality.',
             constraint: 'Needed zero friction upfront without weakening structured hiring profiles.',
           },
           {
             title: 'Four-Stage Recruiter Summary vs. Dense Tables',
             decision:
               'Grouped active posts, new applications, shortlisted candidates, and interview invites into top-level action states rather than burying recruiters in multi-column tables.',
+            rejected: 'Spreadsheet-style 12-column applicant grids forcing horizontal scroll on laptops.',
             constraint: 'Must support quick daily triage across technical core-engineering roles.',
           },
           {
             title: 'Plain-Language Input Rationales Over Short Labels',
             decision:
               'Replaced terse one-word field hints with brief explanations of why optional credentials improve shortlist accuracy and what remains private.',
+            rejected: 'Unexplained asterisk-heavy validation errors appearing only on final form submit.',
             constraint: 'Experienced engineers abandon portals when form intent appears vague.',
+          },
+        ]}
+        systemsChecks={[
+          {
+            label: 'Empty Filter State',
+            condition: 'Candidate applies a narrow combination (e.g., Embedded Linux + specific salary band + city) returning 0 jobs.',
+            systemResponse: 'Instead of a blank dead-end canvas, surfaces relaxed adjacent role suggestions and a one-click filter reset action.',
+            surfaceRipple: 'Preserves search criteria state so users do not re-enter location and seniority from scratch.',
+          },
+          {
+            label: 'Incomplete Profile Entry',
+            condition: 'User completes the 3-field entry and exits before tagging core engineering domain skills.',
+            systemResponse: 'Dashboard remains fully browsable with a non-blocking progress banner nudging 60-second skill tagging when applying.',
+            surfaceRipple: 'Recruiter views display verified baseline fields honestly without empty "N/A" clutter.',
+          },
+          {
+            label: 'Focus & Keyboard Forms',
+            condition: 'Screen-reader or keyboard user tabs through registration and multi-chip domain pickers.',
+            systemResponse: 'Visible high-contrast focus outlines, inline error placement next to offending inputs, and semantic fieldsets.',
+            surfaceRipple: 'Consistent validation patterns shared between candidate onboarding and employer post-a-job flows.',
           },
         ]}
       />

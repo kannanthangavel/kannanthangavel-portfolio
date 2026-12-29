@@ -2,9 +2,11 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { ProjectVisualPreview } from '../case-study/ProjectVisualPreview'
 import { SpotlightCard } from '../motion/ReactBitsCards'
+import { getProjectPov } from '../../data/projects'
 
 export function ProjectCard({ project, index }) {
   const isEven = index % 2 === 1
+  const pov = getProjectPov(project.slug)
 
   return (
     <article
@@ -47,6 +49,17 @@ export function ProjectCard({ project, index }) {
           <p className="mt-3 text-xs sm:text-sm text-[#BBBAA6] leading-relaxed max-w-md">
             {project.description}
           </p>
+
+          {pov && (
+            <p className="mt-3 text-[11px] text-[#FFFCE1]/90 leading-relaxed max-w-md border-l-2 pl-3 py-0.5"
+              style={{ borderColor: project.accentColor || '#0AE448' }}
+            >
+              <span className="font-semibold uppercase tracking-wider text-[10px] mr-1.5" style={{ color: project.accentColor || '#0AE448' }}>
+                Design POV:
+              </span>
+              {pov.shortPov}
+            </p>
+          )}
 
           <div
             className={`mt-4 flex flex-wrap gap-2 ${

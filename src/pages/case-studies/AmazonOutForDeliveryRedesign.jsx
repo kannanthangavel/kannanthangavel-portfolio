@@ -213,19 +213,42 @@ export function AmazonOutForDeliveryRedesign() {
             title: 'Promoting Time-Window Hierarchy to the Top Card',
             decision:
               'Moved the clearest expected handoff cue above secondary order metadata so customers confirm delivery timing in a two-second glance.',
+            rejected: 'Adding expandable modal popups requiring an extra tap before revealing delivery status context.',
             constraint: 'Must integrate naturally inside familiar mobile order-tracking mental models.',
           },
           {
             title: 'Progressive Milestone Progress Without Map Overload',
             decision:
               'Used clean linear stage clarity and plain delivery instructions rather than cluttering low-bandwidth screens with heavy live map controls.',
+            rejected: 'Always-on GPS truck map embeds that stall on weak cellular connections.',
             constraint: 'Preserve fast loading while removing “Arriving today” vagueness.',
           },
           {
             title: 'Actionable Handoff Details Always Within Reach',
             decision:
               'Surfaced drop-off instructions and courier contact cues alongside active status so users plan absences without digging into sub-menus.',
+            rejected: 'Nesting "Delivery Instructions" inside bottom-of-page Order Details links.',
             constraint: 'Respect existing notification habits without spamming alerts.',
+          },
+        ]}
+        systemsChecks={[
+          {
+            label: 'Delayed / Route Slip Edge',
+            condition: 'Evening traffic delays an expected afternoon window past the initially shown time slot.',
+            systemResponse: 'Progress card shifts smoothly into an updated plain-language status note explaining delay rather than sticking on a stale countdown.',
+            surfaceRipple: 'Synchronizes top-card state with push alert expectations so the screen never contradicts notifications.',
+          },
+          {
+            label: 'Poor Cellular Bandwidth',
+            condition: 'Customer opens order tracking inside an elevator, basement, or weak mobile zone.',
+            systemResponse: 'Lightweight typographic progress bar + cached text ETA render immediately without blocking on heavy vector map tiles.',
+            surfaceRipple: 'Fast time-to-clarity reduces frustrated pull-to-refresh spikes.',
+          },
+          {
+            label: 'Scannability at 2 Seconds',
+            condition: 'Busy recipient glances at lock-screen or quick-open tracking between meetings.',
+            systemResponse: 'Two-level contrast hierarchy isolates "Expected Window" + "Drop-off Note" above itemized order receipts.',
+            surfaceRipple: 'Reduces unnecessary support ticket opens asking "Where is my order today?"',
           },
         ]}
       />

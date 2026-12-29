@@ -186,19 +186,42 @@ export function MobileMotorControllerApp() {
             title: 'High-Contrast Explicit State Labels Over Minimal Icons',
             decision:
               'Replaced ambiguous toggle switches with distinct color-coded state panels and explicit Start/Stop language readable in outdoor glare.',
+            rejected: 'Subtle iOS-style switch pills relying strictly on accent fill differences.',
             constraint: 'Misreading whether an industrial motor is running creates operational risk.',
           },
           {
             title: 'Lower-Half Thumb Zone Primary Triggers',
             decision:
               'Anchored core hardware controls in the lower third of the viewport while keeping telemetry at the top for safe one-handed operation.',
+            rejected: 'Placing Start/Stop switches inside top app bars requiring risky grip changes outdoors.',
             constraint: 'Field operators frequently hold equipment or stand while checking runtime.',
           },
           {
             title: 'Touch Separation to Guard Against Accidental Taps',
             decision:
               'Increased padding between primary state actions and secondary timer presets to avoid unintended triggering on bumpy job sites.',
+            rejected: 'Compact circular icon clusters grouped edge-to-edge on the same row.',
             constraint: 'Compact phone viewports still require fast visual status confirmation.',
+          },
+        ]}
+        systemsChecks={[
+          {
+            label: 'Offline & Sync Latency',
+            condition: 'GSM/IoT signal drops momentarily in rural pump zones right after tapping Start/Stop Motor.',
+            systemResponse: 'Controls show deterministic "Command Sent — Awaiting Hardware Confirmation" state instead of optimistically lying about motor status.',
+            surfaceRipple: 'Prevents double-tap start/stop loops across cellular handshakes.',
+          },
+          {
+            label: 'Outdoor Glare & Colorblindness',
+            condition: 'Operator inspects motor runtime under harsh midday sun or with red-green color deficiency.',
+            systemResponse: 'Pairs green/charcoal state fills with explicit bold text labels ("RUNNING" / "STOPPED") and distinct icon weights.',
+            surfaceRipple: 'Zero reliance on hue alone across telemetry tiles, power status cards, and schedule logs.',
+          },
+          {
+            label: 'Accidental Pocket Triggers',
+            condition: 'User carries an unlocked phone while walking near machinery.',
+            systemResponse: 'Generous vertical gutters around the primary bottom-sheet trigger separate schedule adjustments from live relay actuation.',
+            surfaceRipple: 'Reduces miss-tap hazards between timer editing and hardware shutdown.',
           },
         ]}
       />

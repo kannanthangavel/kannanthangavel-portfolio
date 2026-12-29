@@ -425,19 +425,42 @@ export function WorldCon27() {
             title: 'Structured Track-First Information Over Poster Clutter',
             decision:
               'Prioritized clear venue orientation (NIMHANS Convention Centre, March 18–21, 2027), registration actions, and committee trust signals above promotional banners.',
+            rejected: 'Auto-advancing hero carousels packed with sponsor logos that push venue and date answers below the fold.',
             constraint: 'International surgeons evaluate summit credibility quickly before booking travel.',
           },
           {
             title: 'Unified Token System Across Flyers, Social & Web',
             decision:
               'Locked core color values, emblem clearspace, and date typography rules early so marketing campaigns and developer web layouts stayed visually cohesive.',
+            rejected: 'Treating social flyers and website UI as separate visual worlds with ad-hoc campaign fonts.',
             constraint: 'High-volume deliverables across print and digital timelines.',
           },
           {
             title: 'Explicit Scope Transparency Across Ongoing Phases',
             decision:
               'Separated completed creative direction and deliverable systems from live development and event-day milestones honestly.',
+            rejected: 'Presenting pre-event design deliverables as post-summit attendance metrics.',
             constraint: 'Multi-stakeholder coordination leading toward the 2027 summit.',
+          },
+        ]}
+        systemsChecks={[
+          {
+            label: 'Print-to-Web Parity',
+            condition: 'Print conference flyers, LinkedIn announcements, and responsive registration pages run concurrently.',
+            systemResponse: 'Shared emblem geometry, headline scale, and Bengaluru venue block remain locked across PDF posters and web sections.',
+            surfaceRipple: 'Reduces developer interpretation drift and keeps visiting international faculty oriented.',
+          },
+          {
+            label: 'Incomplete Asset Fallbacks',
+            condition: 'Additional scientific track schedules or speaker headshots are phased in iteratively ahead of March 2027.',
+            systemResponse: 'Clean lightbox slots and labeled milestone containers preserve spatial balance even when final deliverables are pending.',
+            surfaceRipple: 'Prevents awkward broken frames or unlabelled "lorem" placeholders across stakeholder reviews.',
+          },
+          {
+            label: 'Keyboard & Lightbox Modal',
+            condition: 'Medical committee reviewer inspects high-res campaign posters on desktop via keyboard.',
+            systemResponse: 'Full Escape-key dismissal and focus-safe modal wrapping around high-aspect asset previews.',
+            surfaceRipple: 'Accessible inspection path across track posters, brochures, and web previews.',
           },
         ]}
       />

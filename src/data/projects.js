@@ -179,3 +179,64 @@ export const PROJECTS_DATA = [
     aspectLabel: 'Sun Group Before vs After Hero Exploration',
   },
 ]
+
+export const DESIGN_POV_BY_SLUG = {
+  'careerconnect-ai': {
+    shortPov: 'Earning commitment before asking for data stops registration drop-off.',
+    statusQuo: 'Most hiring portals front-load 15+ profile and CV fields before letting candidates gauge role fit.',
+    thesis: 'Experienced engineers abandon slow portals because high friction precedes zero value proof.',
+    shift: 'Collapsed signup to 3 essential fields and deferred deep skills/preferences to post-entry dashboard prompts.',
+  },
+  'san-technovation-website-redesign': {
+    shortPov: 'Grouping capabilities by buyer intent outperforms marketing brochures.',
+    statusQuo: 'Engineering agencies bury software, IoT, and automation inside vague service paragraphs.',
+    thesis: 'B2B technical buyers arrive to qualify domain fit in under 30 seconds — not to read company slogans.',
+    shift: 'Rebuilt IA into modular two-click service taxonomies paired with persistent inquiry anchors at decision seams.',
+  },
+  worldcon27: {
+    shortPov: 'Clinical authority and venue clarity convert international surgeons faster than hype.',
+    statusQuo: 'Medical conference sites overload above-the-fold sliders with decorative crests before venue or dates.',
+    thesis: 'International surgeons validate dates, city logistics, and committee credibility before registering.',
+    shift: 'Anchored NIMHANS Bengaluru, March 18–21, 2027, and a unified token system across web, print, and social.',
+  },
+  'vpls-website-design': {
+    shortPov: 'Heavy industrial brands win RFQs with consumer-grade whitespace and hierarchy.',
+    statusQuo: 'Infrastructure contractors settle for cramped multi-column tables and low-contrast brochure layouts.',
+    thesis: 'Treating heavy engineering as "less deserving of visual clarity" silently costs enterprise trust.',
+    shift: 'Framed real plant credibility beside clean 6-tab service exploration and safety-orange RFQ entry cues.',
+  },
+  'mobile-motor-controller-app': {
+    shortPov: 'In physical hardware control, certainty under sunlight matters more than minimalism.',
+    statusQuo: 'Minimalist IoT apps mimic consumer media toggles with subtle icons and hairline states.',
+    thesis: 'Controlling an industrial motor under outdoor glare with one wet hand leaves zero margin for ambiguous UI.',
+    shift: 'Moved explicit Run/Stop triggers to the lower thumb zone and enforced color + label + delay safety guards.',
+  },
+  'amazon-out-for-delivery-ux-redesign': {
+    shortPov: 'Tracking anxiety stems from vague timing windows, not lack of map trivia.',
+    statusQuo: 'Post-dispatch screens show broad "Arriving by 10 PM" strings while hiding actionable handoff context.',
+    thesis: 'Customers refresh tracking apps repeatedly not for entertainment, but to plan their physical availability.',
+    shift: 'Elevated arrival-window hierarchy and plain scannable handoff milestones directly inside the top card.',
+  },
+  'san-lms-landing-page': {
+    shortPov: 'Separating school admin oversight from student comfort builds non-technical buyer trust.',
+    statusQuo: 'EdTech landing pages cram admin analytics and student coursework into one dense feature matrix.',
+    thesis: 'School leaders reject platforms whose preview UI looks like complex developer tooling.',
+    shift: 'Split messaging cleanly by audience role with airy tonal separation and a progressive demo walkthrough path.',
+  },
+  'careerconnect-ai-logo-identity': {
+    shortPov: 'A B2B product mark must survive a 16px dark navbar before a keynote slide.',
+    statusQuo: 'Early identities optimize for large presentation gradients that collapse into blurs at favicon scale.',
+    thesis: 'Recruitment platforms live across dense dashboards and tiny tabs where stroke balance decides legibility.',
+    shift: 'Constructed geometric interlocking "C" forms verified across light/dark product chrome down to 16px.',
+  },
+  'sun-group-hero-section-redesign': {
+    shortPov: 'Removing competing sidebars rescues brand authority faster than adding visuals.',
+    statusQuo: 'Conglomerate homepages pack promotional banners, news boxes, and tickers into one noisy first fold.',
+    thesis: 'When five hero elements shout equally for attention, first-time visitors remember none of them.',
+    shift: 'Isolated a singular narrative headline over controlled dark contrast and one primary exploration action.',
+  },
+}
+
+export function getProjectPov(slug) {
+  return DESIGN_POV_BY_SLUG[slug] || null
+}

@@ -194,19 +194,42 @@ export function SunGroupHeroRedesign() {
             title: 'Eliminating Competing Visual Clutter Above the Fold',
             decision:
               'Replaced overlapping background banners and dense sub-navigation links with one primary statement, supporting context, and a singular CTA.',
+            rejected: 'Keeping three right-rail promo boxes alongside an auto-rotating slideshow.',
             constraint: 'First-time visitors needed instant orientation without scrolling down first.',
           },
           {
             title: 'Typographic Scale Contrast & Controlled Surface Darkening',
             decision:
               'Introduced clean overlay scrims behind display headings so text legibility never fluctuates across hero media backgrounds.',
+            rejected: 'Dropping raw white headline copy over bright un-toned corporate photography.',
             constraint: 'Variable brand photography otherwise lowers contrast ratios unpredictably.',
           },
           {
             title: 'Mobile-Safe Responsive Stacking From 320px Upward',
             decision:
               'Restructured asymmetric desktop hero weights into clean single-column mobile flow preserving headline prominence above CTAs.',
+            rejected: 'Translating absolute-positioned floating side cards via tiny viewport percentages.',
             constraint: 'Legacy absolute-positioned hero accents overlapped on narrow viewports.',
+          },
+        ]}
+        systemsChecks={[
+          {
+            label: 'Image Swap Resilience',
+            condition: 'Marketing swaps dark industrial hero photography with a brighter outdoor building shot.',
+            systemResponse: 'Controlled gradient scrim layer maintains compliant luminance separation behind #FFFCE1 display type automatically.',
+            surfaceRipple: 'Prevents contrast regressions when CMS editors refresh seasonal imagery.',
+          },
+          {
+            label: 'Single-Focal Reading Order',
+            condition: 'Keyboard or screen-reader user lands on the opening fold.',
+            systemResponse: 'Linear DOM order follows Eyebrow → Core Value Statement → Context → Single Primary Action with zero sidebar noise.',
+            surfaceRipple: 'Aligns visual priority cleanly with semantic screen-reader landmarks.',
+          },
+          {
+            label: 'Short Viewport Protection',
+            condition: 'Viewed on a 1280x720 laptop where tall padding pushes primary actions off-screen.',
+            systemResponse: 'Trimmed redundant promo widgets and tightened vertical rhythm so headline + primary CTA stay visible on load.',
+            surfaceRipple: 'Eliminates accidental below-the-fold orphan buttons.',
           },
         ]}
       />
