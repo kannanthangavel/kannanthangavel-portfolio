@@ -9,7 +9,7 @@ import { AssetFrame } from '../components/common/AssetFrame'
 import { ContactSection } from '../components/common/ContactSection'
 import { FlairButton } from '../components/common/FlairButton'
 import { SkillsShowcase } from '../components/common/SkillsShowcase'
-import { AmbientBackground, RadialGlow, SectionDivider, ShinyText, TiltedCard } from '../components/motion'
+import { AmbientBackground, RadialGlow, SpotlightCard } from '../components/motion'
 import { DesignStatement } from '../components/home/DesignStatement'
 import { HeroShowcaseStage } from '../components/home/HeroShowcaseStage'
 import { JourneyTimeline } from '../components/home/JourneyTimeline'
@@ -211,11 +211,9 @@ export function Home({ onDownloadResume }) {
       </section>
 
       {/* Personal Philosophy — Scroll-Illuminated Perspective */}
-      <SectionDivider />
       <DesignStatement />
 
       {/* Selected Work Showcase */}
-      <SectionDivider />
       <section
         id="featured-projects"
         onMouseMove={handleSpotlightMove}
@@ -226,7 +224,7 @@ export function Home({ onDownloadResume }) {
         <div className="portfolio-container relative z-10">
           <div data-reveal className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#00BAE2] mb-2">
-              <ShinyText>{PROFILE_DATA.featuredSection.eyebrow}</ShinyText>
+              {PROFILE_DATA.featuredSection.eyebrow}
             </p>
             <h2
               id="featured-projects-heading"
@@ -248,7 +246,10 @@ export function Home({ onDownloadResume }) {
                 key={project.id}
                 data-parallax-y={idx % 3 === 1 ? -14 : 12}
               >
-                <TiltedCard maxTilt={4.5} scaleOnHover={1.018} className="rounded-[24px]">
+                <SpotlightCard
+                  spotlightColor={`${project.accentColor || '#0AE448'}1E`}
+                  className="rounded-[24px]"
+                >
                   <Link
                     to={project.to}
                     data-stagger-item
@@ -274,7 +275,7 @@ export function Home({ onDownloadResume }) {
                       </div>
                     </div>
                   </Link>
-                </TiltedCard>
+                </SpotlightCard>
               </div>
             ))}
           </div>
@@ -289,7 +290,6 @@ export function Home({ onDownloadResume }) {
       </section>
 
       {/* Design Philosophy + About Bento */}
-      <SectionDivider />
       <section
         onMouseMove={handleSpotlightMove}
         className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
@@ -365,15 +365,12 @@ export function Home({ onDownloadResume }) {
       </section>
 
       {/* Design Journey Timeline */}
-      <SectionDivider />
       <JourneyTimeline />
 
-      {/* Interactive GSAP-Style Expertise & Tools Showcase */}
-      <SectionDivider />
+      {/* Interactive Expertise & Tools Showcase */}
       <SkillsShowcase variant="home" />
 
       {/* Learning & Growth */}
-      <SectionDivider />
       <section
         onMouseMove={handleSpotlightMove}
         className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"

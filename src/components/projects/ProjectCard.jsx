@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { ProjectVisualPreview } from '../case-study/ProjectVisualPreview'
-import { TiltedCard } from '../motion/ReactBitsCards'
+import { SpotlightCard } from '../motion/ReactBitsCards'
 
 export function ProjectCard({ project, index }) {
   const isEven = index % 2 === 1
@@ -89,11 +89,12 @@ export function ProjectCard({ project, index }) {
           data-cursor="project"
           className="project-card-group block rounded-[24px] focus-visible:outline-none"
         >
-          <TiltedCard maxTilt={4.5} scaleOnHover={1.015} className="rounded-[24px]">
-            <div className="project-thumb-wrap glow-card relative rounded-[24px] overflow-hidden border border-[#42433D]/55 bg-[#121514] p-1.5 sm:p-2">
-              <ProjectVisualPreview project={project} />
-            </div>
-          </TiltedCard>
+          <SpotlightCard
+            spotlightColor={`${project.accentColor || '#0AE448'}20`}
+            className="project-thumb-wrap glow-card rounded-[24px] border border-[#42433D]/55 bg-[#121514] p-1.5 sm:p-2"
+          >
+            <ProjectVisualPreview project={project} />
+          </SpotlightCard>
           <div className="mt-3 flex items-center justify-center">
             <span className="rounded-full border border-[#42433D]/80 bg-[#151817] px-4 py-1 text-[11px] font-medium text-[#FFFCE1]/90 group-hover:border-[#0AE448]/70 group-hover:text-[#0AE448] transition-colors">
               {project.badgeLabel}

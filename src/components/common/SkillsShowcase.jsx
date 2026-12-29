@@ -7,7 +7,6 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useSpotlight } from '../../hooks/useSpotlight'
 import { AmbientBackground } from '../motion/BackgroundSystem'
 import { SpotlightCard } from '../motion/ReactBitsCards'
-import { ShinyText } from '../motion/ReactBitsText'
 
 const PILLAR_CONFIG = [
   {
@@ -122,11 +121,11 @@ export function SkillsShowcase({ variant = 'home' }) {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#0AE448] mb-2">
               <SparkleGlyph color="#0AE448" spinRef={starRef} />
-              <ShinyText>
+              <span>
                 {variant === 'about'
                   ? 'Core Disciplines'
                   : PROFILE_DATA.skillsSection.eyebrow}
-              </ShinyText>
+              </span>
             </div>
             <h2
               id={`skills-heading-${variant}`}

@@ -1,9 +1,8 @@
 export { ScrollProgress } from './ScrollProgress'
 export { PageTransition } from './PageTransition'
-export { ClickSpark } from './ClickSpark'
 export { InteractiveCanvasBg } from './InteractiveCanvasBg'
-export { SpotlightCard, TiltedCard } from './ReactBitsCards'
-export { ShinyText, BlurText } from './ReactBitsText'
+export { SpotlightCard } from './ReactBitsCards'
+export { BlurText } from './ReactBitsText'
 export {
   AmbientBackground,
   AnimatedGradient,
@@ -12,7 +11,6 @@ export {
   GrainOverlay,
   SpotlightEffect,
   FloatingLight,
-  SectionDivider,
   BackgroundTransition,
 } from './BackgroundSystem'
 export { AnimatedDivider } from './AnimatedDivider'

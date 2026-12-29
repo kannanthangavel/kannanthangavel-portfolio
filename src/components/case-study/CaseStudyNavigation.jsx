@@ -14,7 +14,7 @@ export function CaseStudyNavigation({ currentSlug }) {
   return (
     <section
       aria-label="Case study pagination"
-      className="section-divider py-12 md:py-16 bg-[#0E100F]"
+      className="py-12 md:py-16 bg-[#0E100F]"
     >
       <div className="portfolio-container">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch" data-stagger-group>

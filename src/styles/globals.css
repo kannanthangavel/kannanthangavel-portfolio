@@ -250,8 +250,13 @@ html.light .border-\[\#42433D\]\/50 {
   border-color: var(--border-subtle) !important;
 }
 
+/* Smooth seamless section flow — horizontal dividers intentionally removed */
+.section-divider {
+  border-top: none;
+}
+
 html.light .section-divider {
-  border-top: 1px solid rgba(213, 210, 195, 0.85);
+  border-top: none;
 }
 
 html.light .glow-card:hover {
@@ -272,9 +277,7 @@ html.light .glow-card:hover {
   }
 }
 
-.section-divider {
-  border-top: 1px solid rgba(66, 67, 61, 0.55);
-}
+/* section-divider spacing rule above */
 
 .bento-card {
   background-color: #FFFFFF;

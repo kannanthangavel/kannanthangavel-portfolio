@@ -260,39 +260,6 @@ html.light .spotlight-glow-layer {
   overflow: hidden;
 }
 
-/* React Bits ShinyText subtle sweep */
-@keyframes rbShine {
-  0% {
-    background-position: 120% 0;
-  }
-  100% {
-    background-position: -120% 0;
-  }
-}
-
-.rb-shiny-text {
-  background-image: linear-gradient(
-    120deg,
-    currentColor 35%,
-    rgba(255, 255, 255, 0.92) 50%,
-    currentColor 65%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: rbShine 5.2s linear infinite;
-}
-
-html.light .rb-shiny-text {
-  background-image: linear-gradient(
-    120deg,
-    currentColor 35%,
-    rgba(255, 255, 255, 0.72) 50%,
-    currentColor 65%
-  );
-}
-
 @media (prefers-reduced-motion: reduce) {
   .pill-btn,
   .glow-card,

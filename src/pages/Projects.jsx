@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { PROJECTS_DATA, PROJECT_STATS } from '../data/projects'
 import { ProjectCard } from '../components/projects/ProjectCard'
 import { ContactSection } from '../components/common/ContactSection'
-import { AmbientBackground, SectionDivider } from '../components/motion'
+import { AmbientBackground } from '../components/motion'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useSpotlight } from '../hooks/useSpotlight'
@@ -165,7 +165,6 @@ export function Projects() {
       </section>
 
       {/* Alternating Zig-Zag Projects */}
-      <SectionDivider />
       <section
         onMouseMove={onMouseMove}
         className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
@@ -179,7 +178,6 @@ export function Projects() {
       </section>
 
       {/* End of Projects CTA */}
-      <SectionDivider />
       <section
         onMouseMove={onMouseMove}
         className="spotlight-surface relative overflow-hidden py-14 md:py-20 text-center bg-[#0E100F]"

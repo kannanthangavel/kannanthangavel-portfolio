@@ -1,4 +1,4 @@
-import { AmbientBackground, SectionDivider, SpotlightCard } from '../motion'
+import { AmbientBackground, SpotlightCard } from '../motion'
 
 /**
  * Senior UX Trade-Offs & Product Decisions band tailored uniquely to each case study,
@@ -14,10 +14,8 @@ export function CaseStudyTradeoffsSection({
   if (!decisions.length) return null
 
   return (
-    <>
-      <SectionDivider />
-      <section className="relative overflow-hidden py-16 md:py-22 bg-[#0E100F]">
-        <AmbientBackground variant="projects" interactive={pattern === 'dots' ? 'dots' : undefined} pattern={pattern} showGrain />
+    <section className="relative overflow-hidden py-16 md:py-22 bg-[#0E100F]">
+      <AmbientBackground variant="projects" interactive={pattern === 'dots' ? 'dots' : undefined} pattern={pattern} showGrain />
         <div className="portfolio-container relative z-10">
           <div data-reveal className="max-w-3xl mb-10">
             <p
@@ -69,6 +67,5 @@ export function CaseStudyTradeoffsSection({
           </div>
         </div>
       </section>
-    </>
   )
 }

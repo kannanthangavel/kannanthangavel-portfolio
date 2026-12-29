@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AnnouncementBar } from './components/common/AnnouncementBar'
 import { CustomCursor } from './components/common/CustomCursor'
@@ -6,8 +6,7 @@ import { Navbar } from './components/common/Navbar'
 import { Footer } from './components/common/Footer'
 import { Preloader } from './components/common/Preloader'
 import { ResumeIntegrationModal } from './components/common/ResumeActionModal'
-import { UxDinoGameModal } from './components/common/UxDinoGameModal'
-import { ClickSpark, ScrollProgress, PageTransition } from './components/motion'
+import { ScrollProgress, PageTransition } from './components/motion'
 import { Home } from './pages/Home'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { useResumeDownload } from './hooks/useResumeDownload'
@@ -77,7 +76,6 @@ const NotFound = lazy(() =>
 
 function AppShell() {
   const location = useLocation()
-  const [gameOpen, setGameOpen] = useState(false)
   const { modalOpen, closeModal, handleDownloadResume } = useResumeDownload()
   const { theme, toggleTheme } = useTheme()
 
@@ -112,7 +110,6 @@ function AppShell() {
       <ScrollProgress />
       <Preloader />
       <CustomCursor />
-      <ClickSpark />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-[#0AE448] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#0E100F]"
@@ -120,11 +117,7 @@ function AppShell() {
         Skip to content
       </a>
 
-      <AnnouncementBar
-        variant={getAnnouncementVariant()}
-        gameOpen={gameOpen}
-        onToggleGame={() => setGameOpen((prev) => !prev)}
-      />
+      <AnnouncementBar variant={getAnnouncementVariant()} />
       <Navbar forceProjectsActive={isProjectsDetail} theme={theme} onToggleTheme={toggleTheme} />
 
       <main id="main-content" className="flex-1 flex flex-col">
@@ -194,7 +187,6 @@ function AppShell() {
       <Footer />
 
       <ResumeIntegrationModal open={modalOpen} onClose={closeModal} />
-      <UxDinoGameModal open={gameOpen} onClose={() => setGameOpen(false)} />
     </div>
   )
 }

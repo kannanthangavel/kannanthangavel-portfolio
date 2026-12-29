@@ -16,7 +16,7 @@ import {
 import { AboutBento } from '../components/common/AboutBento'
 import { ContactSection } from '../components/common/ContactSection'
 import { MagneticWrap } from '../components/common/MagneticWrap'
-import { AmbientBackground, RadialGlow, SectionDivider } from '../components/motion'
+import { AmbientBackground, RadialGlow } from '../components/motion'
 import { RESUME_DATA } from '../data/resume'
 import { PROFILE_DATA } from '../data/profile'
 import { SITE_META } from '../data/navigation'
@@ -61,7 +61,6 @@ export function Resume({ onDownloadResume }) {
       </section>
 
       {/* 01. Resume Hero Bar */}
-      <SectionDivider />
       <section
         onMouseMove={onMouseMove}
         className="spotlight-surface relative overflow-hidden py-14 md:py-20 bg-[#0E100F]"

@@ -3,16 +3,7 @@ import { gsap } from '../../animations/gsapConfig'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /**
- * React Bits–inspired ShinyText: subtle specular sheen sweeping smoothly across
- * eyebrow labels and accent captions in Dark & Light modes.
- */
-export function ShinyText({ children, className = '' }) {
-  return <span className={`rb-shiny-text ${className}`}>{children}</span>
-}
-
-/**
- * React Bits–inspired BlurText: word-by-word blur-to-sharp reveal driven by
- * GSAP ScrollTrigger inside a clean unmount context.
+ * Clean word-by-word entrance reveal driven by GSAP ScrollTrigger.
  */
 export function BlurText({ text, as: Tag = 'h2', className = '' }) {
   const elRef = useRef(null)
@@ -27,15 +18,14 @@ export function BlurText({ text, as: Tag = 'h2', className = '' }) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         wordEls,
-        { opacity: 0, y: 12, filter: 'blur(7px)' },
+        { opacity: 0, y: 10 },
         {
           opacity: 1,
           y: 0,
-          filter: 'blur(0px)',
-          duration: 0.55,
-          stagger: 0.045,
+          duration: 0.45,
+          stagger: 0.035,
           ease: 'power3.out',
-          clearProps: 'transform,opacity,filter',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: elRef.current,
             start: 'top 92%',

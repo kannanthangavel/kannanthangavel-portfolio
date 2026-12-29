@@ -3,7 +3,7 @@ import { Check, Copy, ExternalLink, Loader2, Mail, Send, ArrowUpRight } from 'lu
 import { Link } from 'react-router-dom'
 import { PROFILE_DATA } from '../../data/profile'
 import { SITE_META } from '../../data/navigation'
-import { AmbientBackground, RadialGlow, SectionDivider } from '../motion'
+import { AmbientBackground, RadialGlow } from '../motion'
 import { useSpotlight } from '../../hooks/useSpotlight'
 import { MagneticWrap } from './MagneticWrap'
 
@@ -193,15 +193,13 @@ export function ContactSection() {
   )}&body=${encodeURIComponent(body)}`
 
   return (
-    <>
-      <SectionDivider />
-      <section
-        id="lets-talk"
-        onMouseMove={onMouseMove}
-        aria-labelledby="lets-talk-heading"
-        className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
-      >
-        <AmbientBackground variant="contact" showGrain spotlight />
+    <section
+      id="lets-talk"
+      onMouseMove={onMouseMove}
+      aria-labelledby="lets-talk-heading"
+      className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
+    >
+      <AmbientBackground variant="contact" showGrain spotlight />
         <RadialGlow color="green" position="50% 45%" opacity={0.07} />
 
       <div className="portfolio-container relative z-10">
@@ -407,6 +405,5 @@ export function ContactSection() {
         </div>
       </div>
     </section>
-    </>
   )
 }

@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import { Check, Copy, ExternalLink, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { SITE_META } from '../data/navigation'
-import { AmbientBackground, RadialGlow, SectionDivider } from '../components/motion'
+import { AmbientBackground, RadialGlow } from '../components/motion'
 import { MagneticWrap } from '../components/common/MagneticWrap'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -201,7 +201,6 @@ export function Contact() {
       </section>
 
       {/* Section 02 & 03 — Details + Form */}
-      <SectionDivider />
       <section
         onMouseMove={onMouseMove}
         className="spotlight-surface relative overflow-hidden py-16 md:py-24 bg-[#0E100F]"
